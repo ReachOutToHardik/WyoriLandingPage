@@ -114,13 +114,16 @@ const comparisonSections = [
       { feature: 'Email support', lite: false, core: true, plus: true, max: true, tooltip: 'Direct email to support team' },
       { feature: 'Response time', lite: '72h', core: '24h', plus: '12h', max: '4h', tooltip: 'Guaranteed first response' },
       { feature: 'Priority support', lite: false, core: false, plus: false, max: true, tooltip: 'Jump the queue' },
-      { feature: 'Dedicated account manager', lite: false, core: false, plus: false, max: 'Add-on', tooltip: 'Named point of contact' },
+      { feature: 'Dedicated account manager', lite: false, core: false, plus: false, max: 'Add-on', tooltip: "Named point of contact" },
       { feature: 'Uptime SLA', lite: '99.9%', core: '99.9%', plus: '99.99%', max: '99.99%', tooltip: 'Guaranteed availability' },
       { feature: 'Status page', lite: true, core: true, plus: true, max: true, tooltip: 'Real-time system status' },
     ],
   },
 ]
 
+export default function PricingPage() {
+  return (
+    <>
       {/* Full Feature Comparison */}
       <section className="py-24">
         <div className="max-w-7xl mx-auto px-4 md:px-6">
@@ -133,38 +136,137 @@ const comparisonSections = [
         </div>
       </section>
 
-      {/* Enterprise */}
-      <section className="py-20 bg-charcoal">
-        <div className="max-w-5xl mx-auto px-6">
-          <div className="text-center mb-10">
-            <h2 className="text-2xl md:text-[36px] font-extrabold tracking-tight text-white mb-3">Business & Enterprise</h2>
-            <p className="text-[15px] text-[#999] max-w-lg mx-auto">Custom pricing for teams that need more. Everything in Max, plus enterprise-grade features and support.</p>
+      {/* Enterprise Section (Premium Redesign with Glassmorphism, Badges, and Icons) */}
+      <section className="py-24 relative overflow-hidden bg-neutral-950 text-white">
+        {/* Glow Effects */}
+        <div className="absolute top-0 left-1/4 w-[400px] h-[300px] bg-[#FF5A00]/10 rounded-full blur-[120px] pointer-events-none"></div>
+        <div className="absolute bottom-0 right-1/4 w-[400px] h-[300px] bg-blue-500/5 rounded-full blur-[120px] pointer-events-none"></div>
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808003_1px,transparent_1px),linear-gradient(to_bottom,#80808003_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none"></div>
+
+        <div className="max-w-7xl mx-auto px-6 relative z-10">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FF5A00]/10 border border-[#FF5A00]/25 text-[#FF5A00] text-[11px] font-bold tracking-widest uppercase mb-4">
+              Scale without limits
+            </span>
+            <h2 className="text-3xl md:text-[46px] font-serif font-extrabold tracking-tight text-white mb-4 leading-tight">
+              Business & Enterprise
+            </h2>
+            <p className="text-[16px] text-neutral-400 max-w-xl mx-auto leading-relaxed">
+              Custom-tailored link infrastructure, advanced workspace controls, and dedicated support for growing teams and agencies.
+            </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
             {[
-              { title: 'White-label', desc: 'Remove all Wyori branding. Fully white-labeled experience for your clients.' },
-              { title: 'Unlimited everything', desc: 'No limits on links, clicks, domains, team members, or workspaces.' },
-              { title: 'SSO / SAML', desc: 'Single sign-on with your identity provider. Okta, Azure AD, Google Workspace.' },
-              { title: 'Invoice billing', desc: 'Pay by invoice with NET-30 terms. PO numbers and custom billing contacts.' },
-              { title: 'SLA guarantee', desc: '99.99% uptime with financial SLA. Credits if we do not meet it.' },
-              { title: 'Dedicated support', desc: 'Named account manager. Priority queue. Slack Connect channel.' },
-              { title: 'Custom integrations', desc: 'We\'ll build custom integrations for your internal tools and workflows.' },
-              { title: 'Data residency', desc: 'Choose where your data lives. EU, US, or Asia-Pacific regions.' },
-              { title: 'Audit logs', desc: 'Complete audit trail of every action. Export for compliance needs.' },
+              { 
+                title: 'White-labeling', 
+                desc: 'Remove all Wyori branding. Deliver a fully brand-aligned link experience to clients and target audiences.',
+                icon: (
+                  <svg className="w-5 h-5 text-[#FF5A00]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.905 0-5.64-.5-8.125-1.418m16.25 0A8.986 8.986 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.508-8.861-1.436m0 0A8.986 8.986 0 013 12c0-.778.099-1.533.284-2.253" />
+                  </svg>
+                )
+              },
+              { 
+                title: 'Unlimited volume', 
+                desc: 'Never worry about usage caps. Create unlimited links and capture millions of clicks with zero redirection throttling.',
+                icon: (
+                  <svg className="w-5 h-5 text-[#FF5A00]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                )
+              },
+              { 
+                title: 'SAML SSO Integration', 
+                desc: 'Secure client onboarding. Manage workspace access with Okta, Azure AD, Ping Identity, or Google Workspace.',
+                icon: (
+                  <svg className="w-5 h-5 text-[#FF5A00]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                  </svg>
+                )
+              },
+              { 
+                title: 'Flexible Billing', 
+                desc: 'Consolidated accounts payable. Clean invoicing support, customized billing schedules, and net terms.',
+                icon: (
+                  <svg className="w-5 h-5 text-[#FF5A00]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                )
+              },
+              { 
+                title: 'Redirection SLA', 
+                desc: '99.99% core application availability. Redundant global edge infrastructure promises minimal response times.',
+                icon: (
+                  <svg className="w-5 h-5 text-[#FF5A00]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10a2 2 0 01-2 2h-2a2 2 0 01-2-2zm9-1v-6a2 2 0 00-2-2h-2a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2z" />
+                  </svg>
+                )
+              },
+              { 
+                title: 'Dedicated Support Desk', 
+                desc: 'Accelerated problem solving. Premium direct support line, active account manager, and Slack Connect channels.',
+                icon: (
+                  <svg className="w-5 h-5 text-[#FF5A00]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
+                  </svg>
+                )
+              },
+              { 
+                title: 'Custom API Integrations', 
+                desc: 'Build workflows. Connect CRM, programmatic marketing loops, and analytics with customized REST endpoints.',
+                icon: (
+                  <svg className="w-5 h-5 text-[#FF5A00]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                  </svg>
+                )
+              },
+              { 
+                title: 'Regional Data Residency', 
+                desc: 'Comply with regulations. Choose dedicated hosting instances located across EU, US, or APAC regions.',
+                icon: (
+                  <svg className="w-5 h-5 text-[#FF5A00]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                  </svg>
+                )
+              },
+              { 
+                title: 'Security Compliance Logs', 
+                desc: 'Complete administrative transparency. Maintain real-time activity metrics and exportable security logs.',
+                icon: (
+                  <svg className="w-5 h-5 text-[#FF5A00]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+                  </svg>
+                )
+              },
             ].map((f) => (
-              <div key={f.title} className="bg-white/[0.04] border border-white/[0.08] rounded-xl p-5">
-                <h4 className="text-[14px] font-bold text-white mb-1.5">{f.title}</h4>
-                <p className="text-[12px] text-[#888] leading-relaxed">{f.desc}</p>
+              <div 
+                key={f.title} 
+                className="relative bg-white/[0.02] border border-white/[0.06] rounded-2xl p-6 backdrop-blur-sm group hover:border-[#FF5A00]/30 transition-all duration-300 shadow-[inset_0_1px_1px_rgba(255,255,255,0.02)]"
+              >
+                <div className="w-10 h-10 rounded-xl bg-white/[0.04] flex items-center justify-center mb-4 border border-white/[0.08] group-hover:border-[#FF5A00]/20 group-hover:bg-[#FF5A00]/10 transition-colors">
+                  {f.icon}
+                </div>
+                <h4 className="text-[16px] font-bold text-white mb-2 tracking-tight">{f.title}</h4>
+                <p className="text-[13px] text-[#A3A3A3] leading-relaxed group-hover:text-neutral-300 transition-colors">{f.desc}</p>
               </div>
             ))}
           </div>
 
-          <div className="text-center">
-            <Link href="/contact" className="inline-block px-8 py-3.5 bg-white text-charcoal font-semibold rounded-xl hover:shadow-lg transition-all text-[15px]">
-              Talk to sales
-            </Link>
-            <p className="text-[12px] text-[#666] mt-3">Custom pricing based on your needs. Usually responds within 4 hours.</p>
+          <div className="relative bg-gradient-to-r from-white/[0.03] to-white/[0.01] border border-white/[0.08] rounded-3xl p-8 max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 shadow-[0_20px_50px_rgba(0,0,0,0.3)]">
+            <div className="absolute inset-0 bg-gradient-to-r from-[#FF5A00]/5 to-blue-500/5 opacity-50 rounded-3xl pointer-events-none"></div>
+            <div className="text-center md:text-left relative z-10">
+              <h4 className="text-xl font-bold text-white mb-1.5">Configure custom features</h4>
+              <p className="text-[13.5px] text-[#A3A3A3]">Need a dedicated setup or SLA terms? We usually respond inside 4 hours.</p>
+            </div>
+            <div className="relative z-10 shrink-0">
+              <Link 
+                href="/contact" 
+                className="inline-block px-7 py-3 bg-[#FF5A00] hover:bg-[#E65100] text-white font-bold rounded-xl transition-all text-[14px]"
+              >
+                Talk to sales
+              </Link>
+            </div>
           </div>
         </div>
       </section>

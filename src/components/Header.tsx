@@ -5,11 +5,11 @@ import Image from 'next/image'
 import { useState, useEffect } from 'react'
 
 const navLinks = [
-  { href: '/features', label: 'Features' },
   { href: '/pricing', label: 'Pricing' },
-  { href: '/url-shortener', label: 'URL Shortener' },
+  { href: '/features', label: 'Features' },
+  { href: '/blog', label: 'Blogs' },
   { href: '/docs', label: 'Docs' },
-  { href: '/blog', label: 'Blog' },
+  { href: '/contact', label: 'Contact' },
 ]
 
 export default function Header() {
@@ -18,7 +18,7 @@ export default function Header() {
   const [theme, setTheme] = useState('light')
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 15)
+    const handleScroll = () => setScrolled(window.scrollY > 20)
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
@@ -45,33 +45,37 @@ export default function Header() {
   }
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-50 flex justify-center px-6 pt-4 pointer-events-none select-none">
-      <header className={`w-full max-w-7xl rounded-2xl transition-all duration-300 pointer-events-auto ${
-        scrolled 
-          ? 'bg-white/85 dark:bg-[#0B0B0C]/85 border border-border dark:border-white/[0.08] shadow-[0_12px_40px_rgba(0,0,0,0.08)] backdrop-blur-md' 
-          : 'bg-transparent border border-transparent'
+    <div className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      scrolled ? 'pt-3 px-4 md:px-8' : 'pt-2 px-0'
+    }`}>
+      <header className={`mx-auto transition-all duration-300 ${
+        scrolled
+          ? 'max-w-6xl rounded-2xl bg-white/90 dark:bg-[#080809]/90 border border-neutral-200 dark:border-neutral-800 shadow-xl backdrop-blur-md'
+          : 'w-full max-w-7xl bg-transparent border-b border-transparent'
       }`}>
-        <div className="px-8 h-[64px] flex items-center justify-between">
-          <div className="flex items-center gap-2">
+        <div className={`px-6 md:px-8 flex items-center justify-between transition-all duration-300 ${
+          scrolled ? 'h-[64px]' : 'h-[72px]'
+        }`}>
+          <div className="flex items-center gap-3">
             <Link href="/" className="flex items-center gap-2">
               <Image
                 src="/wyori-logo-lightmode.png"
                 alt="Wyori Logo"
-                width={120}
-                height={32}
-                className="h-8 w-auto object-contain dark:hidden"
+                width={130}
+                height={36}
+                className="h-9 w-auto object-contain dark:hidden"
                 priority
               />
               <Image
                 src="/wyori-logo-darkmode.png"
                 alt="Wyori Logo"
-                width={120}
-                height={32}
-                className="h-8 w-auto object-contain hidden dark:block"
+                width={130}
+                height={36}
+                className="h-9 w-auto object-contain hidden dark:block"
                 priority
               />
             </Link>
-            <span className="text-[9px] font-bold px-2 py-0.5 rounded bg-[#FF5A00]/10 text-[#FF5A00] uppercase tracking-wider scale-90">Beta</span>
+            <span className="text-[10px] font-extrabold px-2 py-0.5 rounded bg-[#FF5A00]/10 text-[#FF5A00] uppercase tracking-wider">Beta</span>
           </div>
 
           <nav className="hidden md:flex items-center gap-8">
@@ -79,10 +83,9 @@ export default function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-[13.5px] font-semibold text-medium-gray hover:text-charcoal transition-colors relative py-1 group"
+                className="text-[14px] font-bold text-neutral-600 dark:text-neutral-300 hover:text-[#FF5A00] dark:hover:text-[#FF5A00] transition-colors relative py-1"
               >
                 {link.label}
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#FF5A00] transition-all group-hover:w-full"></span>
               </Link>
             ))}
           </nav>
@@ -91,15 +94,15 @@ export default function Header() {
             {/* Theme Toggle Button */}
             <button
               onClick={toggleTheme}
-              className="p-2 rounded-lg text-medium-gray hover:text-charcoal hover:bg-light-gray dark:hover:bg-white/[0.04] transition-all cursor-pointer"
+              className="p-2 rounded-lg text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800/60 transition-all cursor-pointer"
               aria-label="Toggle Theme"
             >
               {theme === 'light' ? (
-                <svg className="w-[18px] h-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
                 </svg>
               ) : (
-                <svg className="w-[18px] h-[18px] text-[#FF5A00]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                <svg className="w-5 h-5 text-[#FF5A00]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M14 12a2 2 0 11-4 0 2 2 0 014 0z" />
                 </svg>
               )}
@@ -107,57 +110,57 @@ export default function Header() {
 
             <Link
               href="/coming-soon"
-              className="text-[13.5px] font-medium text-dark-gray px-4 py-2 rounded-lg hover:bg-light-gray dark:hover:bg-white/[0.04] transition-all"
+              className="text-[13.5px] font-bold text-neutral-700 dark:text-neutral-200 px-4 py-2 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800/60 transition-all"
             >
               Log in
             </Link>
             <Link
               href="/coming-soon"
-              className="text-[13.5px] font-bold text-white px-5 py-2.5 rounded-lg bg-[#FF5A00] hover:bg-[#E65100] transition-all shadow-[0_4px_12px_rgba(255,90,0,0.15)] hover:shadow-[0_4px_16px_rgba(255,90,0,0.25)]"
+              className="text-[13.5px] font-bold text-white px-5 py-2.5 rounded-xl bg-[#FF5A00] hover:bg-[#E65100] transition-all"
             >
               Get started
             </Link>
           </div>
 
           <button
-            className="md:hidden p-2 text-charcoal"
+            className="md:hidden p-2 text-neutral-900 dark:text-white"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle menu"
           >
             <div className="space-y-1.5">
-              <span className={`block w-5 h-0.5 bg-charcoal rounded transition-all ${mobileOpen ? 'rotate-45 translate-y-2' : ''}`} />
-              <span className={`block w-5 h-0.5 bg-charcoal rounded transition-all ${mobileOpen ? 'opacity-0' : ''}`} />
-              <span className={`block w-5 h-0.5 bg-charcoal rounded transition-all ${mobileOpen ? '-rotate-45 -translate-y-2' : ''}`} />
+              <span className={`block w-5 h-0.5 bg-current rounded transition-all ${mobileOpen ? 'rotate-45 translate-y-2' : ''}`} />
+              <span className={`block w-5 h-0.5 bg-current rounded transition-all ${mobileOpen ? 'opacity-0' : ''}`} />
+              <span className={`block w-5 h-0.5 bg-current rounded transition-all ${mobileOpen ? '-rotate-45 -translate-y-2' : ''}`} />
             </div>
           </button>
         </div>
 
         {mobileOpen && (
-          <div className="md:hidden border-t border-border dark:border-white/[0.08] bg-white dark:bg-[#0B0B0C] rounded-b-2xl px-6 py-5 space-y-1 animate-in fade-in slide-in-from-top-2 duration-200 pointer-events-auto">
+          <div className="md:hidden border-t border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#080809] px-6 py-5 space-y-1 rounded-b-2xl">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="block text-[14px] font-medium text-medium-gray py-2.5 hover:text-charcoal transition-colors"
+                className="block text-[14px] font-bold text-neutral-700 dark:text-neutral-200 py-2.5 hover:text-[#FF5A00] transition-colors"
                 onClick={() => setMobileOpen(false)}
               >
                 {link.label}
               </Link>
             ))}
-            <div className="pt-4 mt-2 border-t border-border dark:border-white/[0.08] space-y-2.5">
+            <div className="pt-4 mt-2 border-t border-neutral-200 dark:border-neutral-800 space-y-2.5">
               <div className="flex items-center justify-between py-2">
-                <span className="text-[14px] font-medium text-medium-gray">Theme</span>
+                <span className="text-[14px] font-bold text-neutral-700 dark:text-neutral-200">Theme</span>
                 <button
                   onClick={toggleTheme}
-                  className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-border dark:border-white/[0.08] hover:bg-light-gray dark:hover:bg-white/[0.04] text-charcoal transition-all"
+                  className="text-xs font-bold px-3 py-1.5 rounded-lg border border-neutral-200 dark:border-neutral-800 text-neutral-800 dark:text-white transition-all"
                 >
                   {theme === 'light' ? 'Dark Mode 🌙' : 'Light Mode ☀️'}
                 </button>
               </div>
-              <Link href="/coming-soon" onClick={() => setMobileOpen(false)} className="block text-[14px] font-medium text-center text-charcoal py-2 rounded-lg border border-border dark:border-white/[0.08] hover:bg-light-gray transition-all">
+              <Link href="/coming-soon" onClick={() => setMobileOpen(false)} className="block text-[14px] font-bold text-center text-neutral-800 dark:text-white py-2 rounded-lg border border-neutral-200 dark:border-neutral-800">
                 Log in
               </Link>
-              <Link href="/coming-soon" onClick={() => setMobileOpen(false)} className="block text-[14px] font-semibold text-center text-white py-2 rounded-lg bg-[#FF5A00] hover:bg-[#E65100] transition-all">
+              <Link href="/coming-soon" onClick={() => setMobileOpen(false)} className="block text-[14px] font-bold text-center text-white py-2 rounded-lg bg-[#FF5A00]">
                 Get started free
               </Link>
             </div>

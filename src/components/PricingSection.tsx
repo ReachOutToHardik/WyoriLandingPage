@@ -200,9 +200,9 @@ export default function PricingSection() {
 
               <Link
                 href="/coming-soon"
-                className={`block w-full text-center text-xs font-semibold py-2.5 rounded-lg transition-all ${
+                className={`block w-full text-center text-xs font-bold py-2.5 rounded-lg transition-all ${
                   isPrimaryCTA
-                    ? 'bg-[#FF5A00] hover:bg-[#E65100] text-white shadow-[0_4px_12px_rgba(255,90,0,0.15)]'
+                    ? 'bg-[#FF5A00] hover:bg-[#E65100] text-white'
                     : 'bg-light-gray dark:bg-white/[0.04] border border-border/60 dark:border-white/[0.08] hover:bg-light-gray/60 dark:hover:bg-white/[0.08] text-charcoal dark:text-white'
                 }`}
               >

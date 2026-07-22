@@ -6,9 +6,15 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
+        disallow: ['/api/', '/dashboard/', '/login', '/signup', '/coming-soon'],
+      },
+      {
+        userAgent: 'Googlebot',
+        allow: '/',
         disallow: ['/api/', '/dashboard/', '/login', '/signup'],
       },
     ],
     sitemap: 'https://wyori.app/sitemap.xml',
+    host: 'https://wyori.app',
   }
 }

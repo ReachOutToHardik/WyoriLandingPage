@@ -45,8 +45,8 @@ export default function Footer() {
                 className="h-12 md:h-14 w-auto object-contain hidden dark:block"
               />
             </Link>
-            <p className="mt-3 text-[13px] text-medium-gray leading-relaxed max-w-[260px]">
-              The link intelligence platform for modern creators and teams. Shorten, track, and grow.
+            <p className="mt-3 text-[13px] text-medium-gray leading-relaxed max-w-[280px]">
+              Create, share, and track branded short links that look professional and reveal who is clicking.
             </p>
             {/* Social Media Icons */}
             <div className="flex items-center gap-3 mt-5">

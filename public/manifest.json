@@ -1,11 +1,14 @@
 {
-  "name": "Wyori — Link Intelligence Platform",
+  "name": "Wyori — Short Links, Custom Domains & Click Analytics",
   "short_name": "Wyori",
-  "description": "The link management platform for modern creators and teams. Shorten, track, and grow.",
+  "description": "Shorten, brand, and track every link you share. Custom domains, real-time click analytics, QR codes, and team workspaces.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#FFFFFF",
   "theme_color": "#FF5A00",
+  "orientation": "portrait-primary",
+  "categories": ["productivity", "business", "utilities"],
+  "lang": "en",
   "icons": [
     {
       "src": "/icon-192.png",

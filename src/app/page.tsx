@@ -13,17 +13,58 @@ import BrandsMarquee from '@/components/BrandsMarquee'
 
 export const metadata: Metadata = {
   title: 'Wyori — Short Links That Drive Growth | URL Shortener & Link Management',
-  description: 'The link management platform for modern teams. Create branded short links, dynamic QR codes, custom domains, and track every click with real-time analytics. Free to start.',
+  description: 'Create, share, and track branded short links that look professional and help you understand exactly who is clicking your content. Custom domains, real-time analytics, and team workspaces.',
   alternates: { canonical: 'https://wyori.app' },
+  keywords: [
+    'url shortener',
+    'link shortener',
+    'short links',
+    'branded links',
+    'custom domain short links',
+    'link analytics',
+    'click tracking',
+    'free url shortener',
+    'best url shortener India',
+    'link management platform',
+    'short url creator',
+    'branded short URLs',
+    'wyori',
+  ],
 }
 
 export default function HomePage() {
   return (
     <div className="relative overflow-hidden antialiased">
-      {/* Decorative Grid Background (Sleek developer aesthetic) */}
-      <div className="absolute inset-0 -z-10 bg-transparent">
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808006_1px,transparent_1px),linear-gradient(to_bottom,#80808006_1px,transparent_1px)] bg-[size:16px_16px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"></div>
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-gradient-to-b from-[#FF5A00]/5 to-transparent rounded-full blur-[100px] pointer-events-none"></div>
+      {/* Decorative SVG Glow + Noisy/Dithered Texture Background */}
+      <div className="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
+        {/* SVG Radial Glow */}
+        <svg
+          className="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[1000px] h-[650px] opacity-70 dark:opacity-50 blur-[80px]"
+          viewBox="0 0 1000 650"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <ellipse cx="500" cy="250" rx="380" ry="200" fill="url(#hero-glow-grad)" />
+          <defs>
+            <radialGradient id="hero-glow-grad" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(500 250) rotate(90) scale(200 380)">
+              <stop stopColor="#FF5A00" stopOpacity="0.45" />
+              <stop offset="0.5" stopColor="#FF5A00" stopOpacity="0.15" />
+              <stop offset="1" stopColor="#FF5A00" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+        </svg>
+
+        {/* SVG Noise / Dither Texture Filter Overlay */}
+        <svg className="absolute inset-0 w-full h-full opacity-[0.06] dark:opacity-[0.12] mix-blend-overlay">
+          <filter id="noiseFilter">
+            <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" />
+            <feColorMatrix type="saturate" values="0" />
+          </filter>
+          <rect width="100%" height="100%" filter="url(#noiseFilter)" />
+        </svg>
+
+        {/* Grid pattern overlay */}
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"></div>
       </div>
 
       {/* Hero Section (Notus layout inspired, refined sizing & margins) */}
@@ -43,9 +84,9 @@ export default function HomePage() {
             </span>
           </h1>
 
-          {/* Subtitle (Reduced size and adjusted max-width for better reading flow) */}
-          <p className="text-[15px] md:text-[17px] text-medium-gray max-w-xl mx-auto mb-8 leading-[1.6]">
-            Empowering developers, marketing agencies, and scaling businesses to run trusted short URLs, dynamic QR codes, and real-time click tracking at the edge.
+          {/* Subtitle (Optimized for Conversion & SEO) */}
+          <p className="text-[15.5px] md:text-[18px] text-medium-gray max-w-xl mx-auto mb-8 leading-[1.6]">
+            Create, share, and track branded short links that look professional and help you understand exactly who is clicking your content.
           </p>
 
           {/* CTA Buttons */}
@@ -132,115 +173,252 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Developer Features Bento Grid */}
-      <section className="py-16 md:py-24 bg-neutral-950 text-white relative overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-[#FF5A00]/5 rounded-full blur-[100px] pointer-events-none"></div>
+      {/* Features Bento Grid (Pinterest / Masonry Style) */}
+      <section className="py-20 md:py-28 bg-[#000000] text-white relative overflow-hidden">
+        {/* Glow Effects */}
+        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-[#FF5A00]/5 rounded-full blur-[120px] pointer-events-none"></div>
 
         <div className="max-w-7xl mx-auto px-6 relative z-10">
           <div className="max-w-3xl mx-auto text-center mb-16">
-            <span className="text-[#FF5A00] font-bold text-[10px] uppercase tracking-wider bg-[#FF5A00]/10 px-3 py-1 rounded-full border border-[#FF5A00]/20">Built for Growth</span>
-            <h2 className="text-2xl md:text-[36px] font-serif font-extrabold tracking-tight leading-[1.15] mt-3 mb-4">
-              Everything you need to grow your brand
+            <span className="text-[#FF5A00] font-bold text-[10px] uppercase tracking-wider bg-[#FF5A00]/10 px-3.5 py-1 rounded-full border border-[#FF5A00]/20">
+              Advanced Capabilities
+            </span>
+            <h2 className="text-3xl md:text-[44px] font-serif font-extrabold tracking-tight leading-[1.12] mt-4 mb-4">
+              Smart redirection & edge intelligence
             </h2>
-            <p className="text-[14px] text-[#A3A3A3] leading-relaxed max-w-md mx-auto">
-              Create fast, trusted short links that stand out, track real-time audience analytics, and automate your daily workflow.
+            <p className="text-[15px] text-[#A3A3A3] leading-relaxed max-w-lg mx-auto">
+              Every link works smarter. Route traffic based on device OS, country, or app store with near-zero latency.
             </p>
           </div>
 
-          <div className="grid lg:grid-cols-3 gap-5 items-stretch">
-            {/* Edge Node Card with 3D Globe */}
-            <EdgeBentoGlobe />
-
-            {/* Custom Domain Card */}
-            <div className="bg-white/[0.02] border border-white/[0.06] rounded-2xl p-6 backdrop-blur-sm flex flex-col justify-between relative overflow-hidden group hover:border-[#FF5A00]/30 transition-all duration-300 shadow-[inset_0_1px_1px_rgba(255,255,255,0.02)] h-full min-h-[215px]">
-              <div className="absolute top-0 right-0 w-[120px] h-[120px] bg-[#FF5A00]/5 rounded-full blur-[40px] pointer-events-none"></div>
-              <div>
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-9 h-9 rounded-xl bg-[#FF5A00]/10 flex items-center justify-center shadow-[inset_0_1px_1px_rgba(255,90,0,0.2)]">
-                    <svg className="w-4 h-4 text-[#FF5A00]" fill="none" viewBox="0 0 20 20" stroke="currentColor" strokeWidth="2"><circle cx="10" cy="10" r="8"/><path d="M2 10h16M10 2a12 12 0 014 8 12 12 0 01-4 8 12 12 0 01-4-8 12 12 0 014-8z"/></svg>
-                  </div>
-                  <h3 className="text-[16px] font-bold text-white tracking-tight">Your Brand, Your Trust</h3>
-                </div>
-                <p className="text-[13px] text-[#A3A3A3] leading-relaxed mb-6">
-                  Use your own custom domain names (like <code className="text-white bg-white/5 px-1 py-0.5 rounded font-mono text-xs">go.yourbrand.com</code>) to look professional and boost trust.
-                </p>
-              </div>
-              <div className="space-y-2 relative z-10">
-                {['links.brand.com', 'go.startup.io'].map((d) => (
-                  <div key={d} className="flex items-center justify-between bg-black/30 border border-white/[0.03] rounded-lg px-3 py-2 text-[11px] font-mono text-[#A3A3A3] transition-all group-hover:border-white/[0.08]">
-                    <span>{d}</span>
-                    <span className="text-green-400 font-medium flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>Secure & Active
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className="grid lg:grid-cols-3 gap-5 mt-5 items-stretch">
-            {/* Dashboard Cutout Bento Card */}
-            <div className="bg-white/[0.02] border border-white/[0.06] rounded-2xl p-6 backdrop-blur-sm lg:col-span-2 text-white overflow-hidden h-[360px] relative group hover:border-[#FF5A00]/30 transition-all duration-300 shadow-[inset_0_1px_1px_rgba(255,255,255,0.02)]">
-              <div className="absolute top-0 left-1/3 w-[250px] h-[150px] bg-[#FF5A00]/5 rounded-full blur-[80px] pointer-events-none"></div>
+          {/* Pinterest-style Masonry Grid */}
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+            
+            {/* Tile 1: Dashboard Interactive Preview (Spanning 2 columns) */}
+            <div className="bg-[#080809] border border-neutral-800 rounded-3xl p-7 flex flex-col justify-between group hover:border-[#FF5A00]/30 transition-all duration-300 shadow-xl lg:col-span-2 overflow-hidden relative min-h-[380px]">
               <div className="mb-4 relative z-10">
-                <h3 className="text-[16px] font-bold text-white tracking-tight">Your Complete Link Hub</h3>
-                <p className="text-[11px] text-[#A3A3A3] mt-0.5 max-w-lg">Create custom short links, design dynamic QR codes, and see where your audience is coming from on a clean dashboard built for simplicity.</p>
+                <span className="text-[10px] font-bold text-[#FF5A00] uppercase tracking-wider block mb-1">Unified Control</span>
+                <h3 className="text-[20px] font-extrabold text-white tracking-tight">Your Complete Link Hub</h3>
+                <p className="text-[13px] text-[#A3A3A3] mt-1 max-w-lg leading-relaxed">Create custom short links, design dynamic QR codes, and view real-time audience metrics on a clean dashboard built for simplicity.</p>
               </div>
-              <div className="absolute top-[85px] left-6 right-6 h-[400px] overflow-hidden rounded-t-xl opacity-75 group-hover:opacity-100 group-hover:translate-y-[-8px] transition-all duration-500 shadow-2xl border border-white/[0.04]">
-                <div className="pointer-events-none scale-[0.82] origin-top">
+              <div className="relative mt-3 h-[240px] overflow-hidden rounded-xl opacity-90 group-hover:opacity-100 transition-all duration-500 w-full">
+                <div className="pointer-events-none scale-[0.62] sm:scale-[0.72] md:scale-[0.78] lg:scale-[0.82] origin-top-left w-[130%]">
                   <DashboardMockup />
                 </div>
+                {/* Dark Gradient Fade from bottom */}
+                <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#080809] via-[#080809]/80 to-transparent pointer-events-none z-20"></div>
               </div>
             </div>
 
-            {/* API Integration Card */}
-            <div className="bg-white/[0.02] border border-white/[0.06] rounded-2xl p-6 backdrop-blur-sm flex flex-col justify-between relative overflow-hidden group hover:border-[#FF5A00]/30 transition-all duration-300 shadow-[inset_0_1px_1px_rgba(255,255,255,0.02)] h-[360px]">
-              <div className="absolute bottom-0 right-0 w-[120px] h-[120px] bg-blue-500/5 rounded-full blur-[40px] pointer-events-none"></div>
+            {/* Tile 2: Device Targeting */}
+            <div className="bg-[#080809] border border-neutral-800 rounded-3xl p-7 flex flex-col justify-between group hover:border-[#FF5A00]/30 transition-all duration-300 shadow-xl min-h-[380px]">
               <div>
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-9 h-9 rounded-xl bg-[#FF5A00]/10 flex items-center justify-center shadow-[inset_0_1px_1px_rgba(255,90,0,0.2)]">
-                    <span className="text-[#FF5A00] font-mono font-bold text-xs">&#123;&#125;</span>
-                  </div>
-                  <h3 className="text-[16px] font-bold text-white tracking-tight">Automations Made Simple</h3>
-                </div>
+                <span className="text-[10px] font-bold text-[#FF5A00] uppercase tracking-wider block mb-1">Smart Routing</span>
+                <h3 className="text-[18px] font-extrabold text-white mb-2 tracking-tight">Device Targeting</h3>
                 <p className="text-[13px] text-[#A3A3A3] leading-relaxed mb-6">
-                  Connect your daily apps. Automatically shorten URLs when publishing posts, and sync results instantly.
+                  Automatically send iOS users to App Store, Android users to Google Play, and desktop visitors to your main website.
                 </p>
               </div>
-              <div className="bg-black/30 border border-white/[0.03] rounded-xl p-4 md:p-5 font-mono text-[12px] md:text-[13px] leading-relaxed text-[#A3A3A3] transition-all group-hover:border-white/[0.08] relative z-10 mb-2">
-                <div><span className="text-[#737373]">const</span> link = <span className="text-[#737373]">await</span> wyori.<span className="text-[#FF5A00]">create</span>({`{`}</div>
-                <div className="pl-4">url: <span className="text-green-400">'https://site.com'</span>,</div>
-                <div className="pl-4">slug: <span className="text-green-400">'launch'</span></div>
-                <div>{`}`})</div>
+
+              {/* Visual Demo Box */}
+              <div className="space-y-2.5 bg-[#121215] border border-neutral-800/80 rounded-2xl p-4">
+                <div className="flex items-center justify-between text-[12px] bg-black/50 p-2.5 rounded-xl border border-white/[0.04]">
+                  <span className="flex items-center gap-2 font-medium text-neutral-200">iPhone OS</span>
+                  <span className="text-[#FF5A00] font-mono text-[11px] font-bold">App Store →</span>
+                </div>
+                <div className="flex items-center justify-between text-[12px] bg-black/50 p-2.5 rounded-xl border border-white/[0.04]">
+                  <span className="flex items-center gap-2 font-medium text-neutral-200">Android OS</span>
+                  <span className="text-green-400 font-mono text-[11px] font-bold">Google Play →</span>
+                </div>
+                <div className="flex items-center justify-between text-[12px] bg-black/50 p-2.5 rounded-xl border border-white/[0.04]">
+                  <span className="flex items-center gap-2 font-medium text-neutral-200">Desktop Web</span>
+                  <span className="text-blue-400 font-mono text-[11px] font-bold">Main Website →</span>
+                </div>
               </div>
             </div>
+
+            {/* Tile 3: Sub-50ms Zero Delay (Large Hero Card) */}
+            <div className="bg-[#080809] border border-neutral-800 rounded-3xl p-7 flex flex-col justify-between group hover:border-[#FF5A00]/30 transition-all duration-300 shadow-xl lg:col-span-2">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                <div>
+                  <span className="text-[10px] font-bold text-[#FF5A00] uppercase tracking-wider block mb-1">Global Edge Network</span>
+                  <h3 className="text-[20px] font-extrabold text-white tracking-tight">Near-Zero Redirection Lag</h3>
+                </div>
+                <div className="bg-[#FF5A00]/10 border border-[#FF5A00]/20 rounded-2xl px-4 py-2 text-right shrink-0">
+                  <span className="text-2xl font-black text-[#FF5A00] font-mono block">42ms</span>
+                  <span className="text-[10px] text-neutral-400 font-bold uppercase">Average Global Latency</span>
+                </div>
+              </div>
+              <p className="text-[13.5px] text-[#A3A3A3] leading-relaxed mb-6 max-w-xl">
+                Wyori processes redirects directly at the edge in over 280+ cities worldwide. Visitors get redirected instantly without annoying loading screens.
+              </p>
+
+              {/* Edge Node Response Meter */}
+              <div className="grid sm:grid-cols-3 gap-3 bg-[#121215] border border-neutral-800/80 rounded-2xl p-4">
+                <div className="bg-black/50 p-3 rounded-xl border border-white/[0.04]">
+                  <span className="text-[10px] text-neutral-400 font-bold block mb-1">US East (N. Virginia)</span>
+                  <span className="text-[14px] font-extrabold text-green-400 font-mono">18ms</span>
+                </div>
+                <div className="bg-black/50 p-3 rounded-xl border border-white/[0.04]">
+                  <span className="text-[10px] text-neutral-400 font-bold block mb-1">Europe (Frankfurt)</span>
+                  <span className="text-[14px] font-extrabold text-green-400 font-mono">24ms</span>
+                </div>
+                <div className="bg-black/50 p-3 rounded-xl border border-white/[0.04]">
+                  <span className="text-[10px] text-neutral-400 font-bold block mb-1">Asia (Mumbai)</span>
+                  <span className="text-[14px] font-extrabold text-green-400 font-mono">31ms</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Tile 4: Geo Location Targeting */}
+            <div className="bg-[#080809] border border-neutral-800 rounded-3xl p-7 flex flex-col justify-between group hover:border-[#FF5A00]/30 transition-all duration-300 shadow-xl">
+              <div>
+                <span className="text-[10px] font-bold text-[#FF5A00] uppercase tracking-wider block mb-1">Geographic Routing</span>
+                <h3 className="text-[18px] font-extrabold text-white mb-2 tracking-tight">Geo Location Targeting</h3>
+                <p className="text-[13px] text-[#A3A3A3] leading-relaxed mb-6">
+                  Route visitors to localized store pages or regional languages based on their IP location automatically.
+                </p>
+              </div>
+
+              {/* Geo Routing Pill Visuals */}
+              <div className="space-y-2.5 bg-[#121215] border border-neutral-800/80 rounded-2xl p-4">
+                <div className="bg-black/50 border border-white/10 px-3.5 py-2 rounded-xl text-[12px] font-mono text-white flex items-center justify-between">
+                  <span>India</span>
+                  <span className="text-[#FF5A00] font-bold">in.store.com</span>
+                </div>
+                <div className="bg-black/50 border border-white/10 px-3.5 py-2 rounded-xl text-[12px] font-mono text-white flex items-center justify-between">
+                  <span>USA</span>
+                  <span className="text-[#FF5A00] font-bold">us.store.com</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Tile 5: Mobile Deep Links */}
+            <div className="bg-[#080809] border border-neutral-800 rounded-3xl p-7 flex flex-col justify-between group hover:border-[#FF5A00]/30 transition-all duration-300 shadow-xl">
+              <div>
+                <span className="text-[10px] font-bold text-[#FF5A00] uppercase tracking-wider block mb-1">In-App Directing</span>
+                <h3 className="text-[18px] font-extrabold text-white mb-2 tracking-tight">Mobile Deep Links</h3>
+                <p className="text-[13.5px] text-[#A3A3A3] leading-relaxed mb-6">
+                  Open installed mobile apps directly (like Instagram, YouTube, or Spotify) instead of generic web browsers.
+                </p>
+              </div>
+
+              <div className="bg-[#121215] border border-neutral-800/80 rounded-2xl p-4 text-center">
+                <span className="text-[12px] font-mono text-[#FF5A00] font-bold block mb-1">wyori.link/spotify</span>
+                <span className="text-[11px] text-neutral-400 block">Opens directly inside Spotify Mobile App</span>
+              </div>
+            </div>
+
+            {/* Tile 6: Real-Time Analytics & Logs (Spanning 2 columns) */}
+            <div className="bg-[#080809] border border-neutral-800 rounded-3xl p-7 flex flex-col justify-between group hover:border-[#FF5A00]/30 transition-all duration-300 shadow-xl lg:col-span-2">
+              <div>
+                <span className="text-[10px] font-bold text-[#FF5A00] uppercase tracking-wider block mb-1">Live Telemetry</span>
+                <h3 className="text-[18px] font-extrabold text-white mb-2 tracking-tight">Real-Time Click Stream</h3>
+                <p className="text-[13.5px] text-[#A3A3A3] leading-relaxed mb-6">
+                  Watch live audience clicks stream into your dashboard. Breakdown referrer metrics, device OS types, and exact timestamps.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3 bg-[#121215] border border-neutral-800/80 rounded-2xl p-4">
+                <div className="bg-black/50 p-2.5 rounded-xl border border-white/[0.04]">
+                  <span className="text-[10px] text-neutral-400 block font-bold">Referrer</span>
+                  <span className="text-[12px] text-white font-mono font-bold">Twitter / X</span>
+                </div>
+                <div className="bg-black/50 p-2.5 rounded-xl border border-white/[0.04]">
+                  <span className="text-[10px] text-neutral-400 block font-bold">Device</span>
+                  <span className="text-[12px] text-white font-mono font-bold">macOS Web</span>
+                </div>
+                <div className="bg-black/50 p-2.5 rounded-xl border border-white/[0.04]">
+                  <span className="text-[10px] text-neutral-400 block font-bold">Country</span>
+                  <span className="text-[12px] text-white font-mono font-bold">India (IN)</span>
+                </div>
+                <div className="bg-black/40 p-2.5 rounded-xl border border-white/[0.04]">
+                  <span className="text-[10px] text-neutral-400 block font-bold">Status</span>
+                  <span className="text-[12px] text-green-400 font-mono font-bold">200 OK</span>
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
       </section>
 
-      {/* Simple 3-step walk-through */}
-      <section className="py-16 md:py-24">
+      {/* Simple 3-step walk-through (Modern Conversion-First Timeline Cards) */}
+      <section className="py-20 bg-neutral-50/50 dark:bg-white/[0.01] border-y border-border/80">
         <div className="max-w-7xl mx-auto px-6">
           <div className="max-w-3xl mx-auto text-center mb-16">
-            <span className="text-[#FF5A00] font-bold text-[10px] uppercase tracking-wider bg-[#FF5A00]/5 px-3 py-1 rounded-full border border-[#FF5A00]/10">Workflow</span>
-            <h2 className="text-2xl md:text-[36px] font-serif font-extrabold tracking-tight leading-[1.15] text-charcoal mt-3 mb-4">
-              Three steps. Fast setup.
+            <span className="text-[#FF5A00] font-bold text-[10px] uppercase tracking-wider bg-[#FF5A00]/5 px-3 py-1 rounded-full border border-[#FF5A00]/10">Simple Workflow</span>
+            <h2 className="text-2xl md:text-[36px] font-serif font-extrabold tracking-tight leading-[1.15] text-charcoal dark:text-white mt-3 mb-4">
+              Get short links in seconds
             </h2>
-            <p className="text-[14px] text-medium-gray leading-relaxed max-w-md mx-auto">
-              Get short links configured in under 30 seconds. No onboarding required.
+            <p className="text-[14.5px] text-medium-gray leading-relaxed max-w-md mx-auto">
+              Simple, straightforward link management without complicated setup steps.
             </p>
           </div>
-          <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          
+          <div className="grid lg:grid-cols-3 gap-8 max-w-5xl mx-auto relative">
             {[
-              { step: '1', title: 'Paste long URL', desc: 'Paste your destination URL. Add tracking params.', visual: 'https://site.com/promo?utm_source=twitter' },
-              { step: '2', title: 'Pick branding', desc: 'Select your CNAME domain and customize slug.', visual: 'go.brand.com/spring-sale' },
-              { step: '3', title: 'Measure results', desc: 'Aggregate real-time device and referrer logs.', visual: '42,912 clicks · 84 countries' },
+              { 
+                step: '01', 
+                title: 'Paste your long link', 
+                desc: 'Drop your long link into the dashboard and add optional custom tracking parameters.', 
+                visual: (
+                  <div className="bg-neutral-50 dark:bg-black/30 border border-neutral-200 dark:border-white/[0.04] rounded-xl p-3 text-left">
+                    <span className="text-[10px] font-bold text-neutral-400 block mb-1">Destination URL</span>
+                    <span className="text-[11px] font-mono text-neutral-700 dark:text-neutral-300 block truncate">https://store.myshopify.com/products/sale-autumn-jacket?ref=newsletter</span>
+                  </div>
+                )
+              },
+              { 
+                step: '02', 
+                title: 'Add your custom domain', 
+                desc: 'Select your branded domain name and set a custom slug to make the link look professional.', 
+                visual: (
+                  <div className="bg-neutral-50 dark:bg-black/30 border border-neutral-200 dark:border-white/[0.04] rounded-xl p-3 text-left">
+                    <span className="text-[10px] font-bold text-neutral-400 block mb-1">Shortened Result</span>
+                    <span className="text-[12px] font-bold text-[#FF5A00] font-mono block">go.mybrand.com/autumn-jacket</span>
+                  </div>
+                )
+              },
+              { 
+                step: '03', 
+                title: 'Track click performance', 
+                desc: 'Monitor real-time visitors count, referrer sources, and geographic breakdown of everyone clicking.', 
+                visual: (
+                  <div className="grid grid-cols-2 gap-2 text-left">
+                    <div className="bg-neutral-50 dark:bg-black/30 border border-neutral-200 dark:border-white/[0.04] rounded-xl p-2.5">
+                      <span className="text-[9px] font-bold text-neutral-400 block">Total clicks</span>
+                      <span className="text-[13px] font-extrabold text-[#FF5A00] font-mono">1,842</span>
+                    </div>
+                    <div className="bg-neutral-50 dark:bg-black/30 border border-neutral-200 dark:border-white/[0.04] rounded-xl p-2.5">
+                      <span className="text-[9px] font-bold text-neutral-400 block">Direct conversion</span>
+                      <span className="text-[13px] font-extrabold text-green-500 font-mono">34.8%</span>
+                    </div>
+                  </div>
+                )
+              },
             ].map((s) => (
-              <div key={s.step} className="text-center">
-                <div className="w-10 h-10 rounded-full bg-[#FF5A00] text-white flex items-center justify-center text-[13px] font-bold mx-auto mb-4 shadow-[0_3px_8px_rgba(255,90,0,0.15)]">{s.step}</div>
-                <h3 className="text-[15px] font-bold text-charcoal mb-1">{s.title}</h3>
-                <p className="text-[13px] text-medium-gray leading-relaxed mb-3">{s.desc}</p>
-                <div className="bg-light-gray rounded-xl px-3 py-2 text-[11px] font-mono text-[#FF5A00] border border-border/30 select-none overflow-hidden text-ellipsis whitespace-nowrap">{s.visual}</div>
+              <div 
+                key={s.step} 
+                className="relative bg-gradient-to-br from-white to-neutral-50/50 dark:from-[#0d0d0e] dark:to-[#080809] border border-neutral-200/80 dark:border-white/[0.05] rounded-3xl p-7 hover:border-[#FF5A00]/30 transition-all duration-350 shadow-sm flex flex-col justify-between min-h-[260px] overflow-hidden group"
+              >
+                {/* Large Background Typography Number with low opacity */}
+                <div className="absolute -top-6 -right-4 text-[120px] font-black text-neutral-100 dark:text-white/[0.02] select-none pointer-events-none font-sans leading-none tracking-tighter group-hover:text-[#FF5A00]/5 transition-colors duration-300">
+                  {s.step}
+                </div>
+
+                <div className="relative z-10">
+                  <div className="flex items-center gap-2 mb-4">
+                    <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-[#FF5A00]/10 text-[#FF5A00] tracking-wider font-mono">
+                      STEP {s.step}
+                    </span>
+                  </div>
+                  <h3 className="text-[16px] font-extrabold text-neutral-900 dark:text-white mb-2 tracking-tight">{s.title}</h3>
+                  <p className="text-[13px] text-neutral-500 dark:text-neutral-400 leading-relaxed mb-6 max-w-[200px]">{s.desc}</p>
+                </div>
+                <div className="relative z-10">
+                  {s.visual}
+                </div>
               </div>
             ))}
           </div>
@@ -356,33 +534,74 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Trust Testimonials */}
-      <section className="py-16 md:py-24">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-12">
-            <span className="text-[#FF5A00] font-bold text-[10px] uppercase tracking-wider bg-[#FF5A00]/5 px-3 py-1 rounded-full border border-[#FF5A00]/10">Testimonials</span>
-            <h2 className="text-2xl md:text-[36px] font-serif font-extrabold tracking-tight text-charcoal mt-3">Adopted by scaling teams</h2>
-          </div>
-          <div className="grid md:grid-cols-3 gap-5">
+      {/* Trust Testimonials (Infinite Scrolling Marquee Loop) */}
+      <section className="py-16 md:py-24 overflow-hidden relative">
+        <div className="max-w-7xl mx-auto px-6 text-center mb-12">
+          <span className="text-[#FF5A00] font-bold text-[10px] uppercase tracking-wider bg-[#FF5A00]/5 px-3 py-1 rounded-full border border-[#FF5A00]/10">Testimonials</span>
+          <h2 className="text-2xl md:text-[36px] font-serif font-extrabold tracking-tight text-charcoal dark:text-white mt-3">Adopted by scaling teams</h2>
+        </div>
+
+        {/* Marquee Row 1 */}
+        <div className="relative w-full overflow-hidden flex [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] mb-6">
+          <div className="flex gap-6 animate-marquee whitespace-nowrap shrink-0">
             {[
               { quote: "We migrated our analytics from Bitly to Wyori. Edge redirection resolution was a noticeable drop in redirect lag for our campaigns.", name: 'Priya S.', role: 'Growth Lead, D2C Commerce', avatar: 'PS' },
               { quote: "Integrating programmatic short link generation was incredibly clean. Custom webhooks trigger our analytical pipelines seamlessly.", name: 'Arjun M.', role: 'CTO, SaaS Platforms', avatar: 'AM' },
               { quote: "Creating separate workspaces per client and assigning custom domains has drastically simplified agency link reporting.", name: 'Riya K.', role: 'Managing Partner, Agency Labs', avatar: 'RK' },
-            ].map((t) => (
-              <div key={t.name} className="bg-card-bg border border-border/70 rounded-2xl p-6 flex flex-col justify-between shadow-sm">
+              { quote: "Wyori handles millions of dynamic redirects effortlessly with zero downtime. The custom domain SSL provisioning is instant.", name: 'Karan V.', role: 'Lead Architect, FinTech', avatar: 'KV' },
+              { quote: "We migrated our analytics from Bitly to Wyori. Edge redirection resolution was a noticeable drop in redirect lag for our campaigns.", name: 'Priya S.', role: 'Growth Lead, D2C Commerce', avatar: 'PS' },
+              { quote: "Integrating programmatic short link generation was incredibly clean. Custom webhooks trigger our analytical pipelines seamlessly.", name: 'Arjun M.', role: 'CTO, SaaS Platforms', avatar: 'AM' },
+              { quote: "Creating separate workspaces per client and assigning custom domains has drastically simplified agency link reporting.", name: 'Riya K.', role: 'Managing Partner, Agency Labs', avatar: 'RK' },
+              { quote: "Wyori handles millions of dynamic redirects effortlessly with zero downtime. The custom domain SSL provisioning is instant.", name: 'Karan V.', role: 'Lead Architect, FinTech', avatar: 'KV' },
+            ].map((t, idx) => (
+              <div key={idx} className="w-[380px] bg-card-bg border border-border/70 dark:border-white/[0.06] rounded-2xl p-6 flex flex-col justify-between shadow-sm shrink-0 whitespace-normal">
                 <div>
                   <div className="flex mb-3 text-[#FF5A00]">
                     {[1,2,3,4,5].map((s) => (
                       <svg key={s} className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
                     ))}
                   </div>
-                  <p className="text-[13.5px] text-dark-gray leading-relaxed mb-5">&ldquo;{t.quote}&rdquo;</p>
+                  <p className="text-[13.5px] text-dark-gray dark:text-neutral-300 leading-relaxed mb-5">&ldquo;{t.quote}&rdquo;</p>
                 </div>
-                <div className="flex items-center gap-3.5 pt-4 border-t border-border/60">
-                  <div className="w-8 h-8 rounded-full bg-light-gray flex items-center justify-center text-[10px] font-bold text-dark-gray">{t.avatar}</div>
+                <div className="flex items-center gap-3.5 pt-4 border-t border-border/60 dark:border-white/[0.06]">
+                  <div className="w-8 h-8 rounded-full bg-light-gray dark:bg-white/[0.08] flex items-center justify-center text-[10px] font-bold text-dark-gray dark:text-white">{t.avatar}</div>
                   <div>
-                    <div className="text-[12.5px] font-semibold text-charcoal">{t.name}</div>
-                    <div className="text-[10.5px] text-medium-gray">{t.role}</div>
+                    <div className="text-[12.5px] font-semibold text-charcoal dark:text-white">{t.name}</div>
+                    <div className="text-[10.5px] text-medium-gray dark:text-neutral-400">{t.role}</div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Marquee Row 2 (Reverse direction) */}
+        <div className="relative w-full overflow-hidden flex [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+          <div className="flex gap-6 animate-marquee-reverse whitespace-nowrap shrink-0">
+            {[
+              { quote: "Creating separate workspaces per client and assigning custom domains has drastically simplified agency link reporting.", name: 'Riya K.', role: 'Managing Partner, Agency Labs', avatar: 'RK' },
+              { quote: "Wyori handles millions of dynamic redirects effortlessly with zero downtime. The custom domain SSL provisioning is instant.", name: 'Karan V.', role: 'Lead Architect, FinTech', avatar: 'KV' },
+              { quote: "We migrated our analytics from Bitly to Wyori. Edge redirection resolution was a noticeable drop in redirect lag for our campaigns.", name: 'Priya S.', role: 'Growth Lead, D2C Commerce', avatar: 'PS' },
+              { quote: "Integrating programmatic short link generation was incredibly clean. Custom webhooks trigger our analytical pipelines seamlessly.", name: 'Arjun M.', role: 'CTO, SaaS Platforms', avatar: 'AM' },
+              { quote: "Creating separate workspaces per client and assigning custom domains has drastically simplified agency link reporting.", name: 'Riya K.', role: 'Managing Partner, Agency Labs', avatar: 'RK' },
+              { quote: "Wyori handles millions of dynamic redirects effortlessly with zero downtime. The custom domain SSL provisioning is instant.", name: 'Karan V.', role: 'Lead Architect, FinTech', avatar: 'KV' },
+              { quote: "We migrated our analytics from Bitly to Wyori. Edge redirection resolution was a noticeable drop in redirect lag for our campaigns.", name: 'Priya S.', role: 'Growth Lead, D2C Commerce', avatar: 'PS' },
+              { quote: "Integrating programmatic short link generation was incredibly clean. Custom webhooks trigger our analytical pipelines seamlessly.", name: 'Arjun M.', role: 'CTO, SaaS Platforms', avatar: 'AM' },
+            ].map((t, idx) => (
+              <div key={idx} className="w-[380px] bg-card-bg border border-border/70 dark:border-white/[0.06] rounded-2xl p-6 flex flex-col justify-between shadow-sm shrink-0 whitespace-normal">
+                <div>
+                  <div className="flex mb-3 text-[#FF5A00]">
+                    {[1,2,3,4,5].map((s) => (
+                      <svg key={s} className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    ))}
+                  </div>
+                  <p className="text-[13.5px] text-dark-gray dark:text-neutral-300 leading-relaxed mb-5">&ldquo;{t.quote}&rdquo;</p>
+                </div>
+                <div className="flex items-center gap-3.5 pt-4 border-t border-border/60 dark:border-white/[0.06]">
+                  <div className="w-8 h-8 rounded-full bg-light-gray dark:bg-white/[0.08] flex items-center justify-center text-[10px] font-bold text-dark-gray dark:text-white">{t.avatar}</div>
+                  <div>
+                    <div className="text-[12.5px] font-semibold text-charcoal dark:text-white">{t.name}</div>
+                    <div className="text-[10.5px] text-medium-gray dark:text-neutral-400">{t.role}</div>
                   </div>
                 </div>
               </div>

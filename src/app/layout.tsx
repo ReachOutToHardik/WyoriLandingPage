@@ -3,7 +3,7 @@ import { Plus_Jakarta_Sans, Bricolage_Grotesque } from 'next/font/google'
 import './globals.css'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
-import { organizationSchema, websiteSchema } from '@/lib/metadata'
+import { organizationSchema, websiteSchema, softwareApplicationSchema } from '@/lib/metadata'
 
 const sans = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -18,50 +18,59 @@ const Bricolage = Bricolage_Grotesque({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Wyori — The Link Intelligence Platform for Modern Creators & Teams',
+    default: 'Wyori — Short Links, Custom Domains & Click Analytics',
     template: '%s | Wyori',
   },
-  description: 'Shorten, track, and grow with branded short links, dynamic QR codes, bio pages, and real-time analytics. The link management platform built for modern teams.',
+  description: 'Shorten, brand, and track every link you share. Wyori gives you custom domains, real-time click analytics, QR codes, and team workspaces — all in one platform.',
   metadataBase: new URL('https://wyori.app'),
   keywords: [
     'url shortener',
     'link shortener',
     'short links',
     'branded links',
+    'custom short links',
     'link management',
     'link analytics',
+    'click tracking',
+    'link tracking',
+    'custom domain links',
+    'branded short URLs',
     'QR code generator',
     'bio page builder',
-    'custom short links',
-    'link tracking',
-    'click analytics',
-    'link management platform',
-    'team link management',
-    'branded short URLs',
-    'custom domain links',
-    'link intelligence',
-    'url shortener free',
-    'best url shortener',
     'link in bio',
     'short url',
+    'free url shortener',
+    'best url shortener',
+    'url shortener India',
+    'link management platform',
+    'team link management',
+    'UTM tracking',
+    'campaign link tracking',
+    'short link analytics',
+    'custom branded links',
+    'enterprise link management',
+    'wyori',
+    'wyori.app',
   ],
-  authors: [{ name: 'Wyori' }],
+  authors: [{ name: 'Wyori', url: 'https://wyori.app' }],
   creator: 'Wyori',
   publisher: 'Wyori',
+  category: 'technology',
   openGraph: {
     type: 'website',
     locale: 'en_US',
     url: 'https://wyori.app',
     siteName: 'Wyori',
-    title: 'Wyori — The Link Intelligence Platform',
-    description: 'Shorten, track, and grow with branded short links, dynamic QR codes, bio pages, and real-time analytics.',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Wyori - Link Intelligence Platform' }],
+    title: 'Wyori — Short Links, Custom Domains & Click Analytics',
+    description: 'Shorten, brand, and track every link you share. Custom domains, real-time analytics, QR codes, and team workspaces.',
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Wyori - Link Management Platform' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Wyori — The Link Intelligence Platform',
-    description: 'Shorten, track, and grow with branded short links, dynamic QR codes, bio pages, and real-time analytics.',
+    title: 'Wyori — Short Links, Custom Domains & Click Analytics',
+    description: 'Shorten, brand, and track every link you share. Custom domains, real-time analytics, QR codes, and team workspaces.',
     images: ['/og-image.png'],
+    creator: '@wyoriapp',
   },
   robots: {
     index: true,
@@ -77,6 +86,11 @@ export const metadata: Metadata = {
   verification: {
     google: 'your-google-verification-code',
   },
+  other: {
+    'theme-color': '#FF5A00',
+    'color-scheme': 'light dark',
+    'msapplication-TileColor': '#FF5A00',
+  },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -86,6 +100,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/manifest.json" />
+        <meta name="theme-color" content="#FF5A00" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
@@ -93,6 +108,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareApplicationSchema) }}
         />
       </head>
       <body className="font-sans text-[15px] md:text-[16px] leading-relaxed">

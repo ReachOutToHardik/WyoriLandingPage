@@ -2,26 +2,41 @@ import type { MetadataRoute } from 'next'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://wyori.app'
+  const now = new Date()
 
-  const staticPages = [
-    '',
-    '/features',
-    '/pricing',
-    '/url-shortener',
-    '/qr-code-generator',
-    '/bio-pages',
-    '/link-analytics',
-    '/custom-domains',
-    '/api-docs',
-    '/docs',
-    '/about',
-    '/contact',
-    '/blog',
-    '/privacy',
-    '/terms',
+  // Core pages — highest priority
+  const corePages: MetadataRoute.Sitemap = [
+    { url: baseUrl, lastModified: now, changeFrequency: 'weekly', priority: 1.0 },
+    { url: `${baseUrl}/features`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${baseUrl}/pricing`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${baseUrl}/url-shortener`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
   ]
 
-  const blogPosts = [
+  // Feature pages — high priority
+  const featurePages: MetadataRoute.Sitemap = [
+    { url: `${baseUrl}/link-analytics`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
+    { url: `${baseUrl}/custom-domains`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
+    { url: `${baseUrl}/qr-code-generator`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${baseUrl}/bio-pages`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${baseUrl}/api-docs`, lastModified: now, changeFrequency: 'monthly', priority: 0.75 },
+    { url: `${baseUrl}/docs`, lastModified: now, changeFrequency: 'monthly', priority: 0.75 },
+  ]
+
+  // Content pages
+  const contentPages: MetadataRoute.Sitemap = [
+    { url: `${baseUrl}/blog`, lastModified: now, changeFrequency: 'daily', priority: 0.8 },
+    { url: `${baseUrl}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${baseUrl}/contact`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
+  ]
+
+  // Legal pages
+  const legalPages: MetadataRoute.Sitemap = [
+    { url: `${baseUrl}/privacy`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${baseUrl}/terms`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
+  ]
+
+  // Blog posts
+  const blogSlugs = [
     'why-branded-links-get-more-clicks',
     'complete-guide-qr-codes-2025',
     'link-in-bio-strategy-instagram',
@@ -33,19 +48,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     'api-integration-guide',
   ]
 
-  const staticEntries: MetadataRoute.Sitemap = staticPages.map((path) => ({
-    url: `${baseUrl}${path}`,
-    lastModified: new Date(),
-    changeFrequency: path === '' ? 'weekly' : path === '/blog' ? 'daily' : 'monthly',
-    priority: path === '' ? 1.0 : path === '/pricing' || path === '/features' ? 0.9 : path.startsWith('/blog') ? 0.7 : 0.8,
-  }))
-
-  const blogEntries: MetadataRoute.Sitemap = blogPosts.map((slug) => ({
+  const blogEntries: MetadataRoute.Sitemap = blogSlugs.map((slug) => ({
     url: `${baseUrl}/blog/${slug}`,
-    lastModified: new Date(),
+    lastModified: now,
     changeFrequency: 'monthly',
     priority: 0.6,
   }))
 
-  return [...staticEntries, ...blogEntries]
+  return [...corePages, ...featurePages, ...contentPages, ...legalPages, ...blogEntries]
 }
