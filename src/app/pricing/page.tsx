@@ -1,13 +1,11 @@
-import type { Metadata } from 'next'
+'use client'
+
+import { useState } from 'react'
 import Link from 'next/link'
 import PricingSection from '@/components/PricingSection'
+import PricingTable from '@/components/PricingTable'
 
-export const metadata: Metadata = {
-  title: 'Pricing — Plans for Every Team Size | Wyori',
-  description: 'Simple, transparent pricing for Wyori. Start free with 50 links/month. Upgrade for custom domains, advanced analytics, team collaboration, and unlimited links. Plans from ₹0 to ₹1,999/month.',
-  alternates: { canonical: 'https://wyori.app/pricing' },
-  keywords: ['wyori pricing', 'url shortener pricing', 'link shortener plans', 'free url shortener', 'link management pricing', 'short link plans', 'bitly pricing alternative'],
-}
+
 
 const Check = () => <svg width="16" height="16" viewBox="0 0 16 16" fill="#FF5A00"><path d="M6.5 11.5L3 8l1-1 2.5 2.5L11 5l1 1-5.5 5.5z"/></svg>
 const Dash = () => <span className="text-[#DDD]">—</span>
@@ -123,135 +121,15 @@ const comparisonSections = [
   },
 ]
 
-function renderCell(value: string | boolean | undefined) {
-  if (value === true) return <Check />
-  if (value === false) return <Dash />
-  return <span className="text-[12px] font-medium text-charcoal">{value}</span>
-}
-
-export default function PricingPage() {
-  return (
-    <>
-      {/* Hero */}
-      <section className="pt-20 md:pt-28 pb-8">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-4">
-            <p className="text-xs font-semibold text-orange uppercase tracking-widest mb-4">Pricing</p>
-            <h1 className="text-3xl md:text-[52px] font-extrabold tracking-tight text-charcoal mb-5 leading-[1.1]">
-              One platform.<br />Honest pricing.
-            </h1>
-            <p className="text-[17px] text-medium-gray max-w-lg mx-auto leading-relaxed">
-              No per-click charges. No hidden fees. No surprise overages. Start free, upgrade when you need more.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Pricing Cards */}
-      <section className="pb-24">
-        <div className="max-w-7xl mx-auto px-6">
-          <PricingSection />
-        </div>
-      </section>
-
-      {/* Trust indicators */}
-      <section className="py-12 border-y border-border bg-light-gray/50">
-        <div className="max-w-5xl mx-auto px-6">
-          <div className="flex flex-wrap items-center justify-center gap-8 md:gap-14 text-[13px] text-medium-gray">
-            <div className="flex items-center gap-2">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="#FF5A00"><path d="M6.5 11.5L3 8l1-1 2.5 2.5L11 5l1 1-5.5 5.5z"/></svg>
-              <span>No credit card required</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="#FF5A00"><path d="M6.5 11.5L3 8l1-1 2.5 2.5L11 5l1 1-5.5 5.5z"/></svg>
-              <span>Cancel anytime</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="#FF5A00"><path d="M6.5 11.5L3 8l1-1 2.5 2.5L11 5l1 1-5.5 5.5z"/></svg>
-              <span>7-day refund policy</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="#FF5A00"><path d="M6.5 11.5L3 8l1-1 2.5 2.5L11 5l1 1-5.5 5.5z"/></svg>
-              <span>Downgrade anytime, keep your links</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Full Feature Comparison */}
       <section className="py-24">
         <div className="max-w-7xl mx-auto px-4 md:px-6">
-          <div className="text-center mb-14">
-            <h2 className="text-2xl md:text-[36px] font-extrabold tracking-tight text-charcoal mb-3">Full feature comparison</h2>
-            <p className="text-[15px] text-medium-gray">Every feature, every plan. No asterisks, no fine print.</p>
+          <div className="text-center mb-10">
+            <h2 className="text-2xl md:text-[36px] font-serif font-extrabold tracking-tight text-charcoal dark:text-white mb-3">Compare plan features</h2>
+            <p className="text-[15px] text-medium-gray">Select a category below to explore and compare detailed features side-by-side.</p>
           </div>
 
-          <div className="overflow-x-auto">
-            <div className="min-w-[700px]">
-              {/* Sticky header */}
-              <div className="sticky top-[80px] z-10 bg-card-bg border border-border dark:border-white/[0.08] rounded-t-2xl grid grid-cols-[1fr_100px_100px_100px_100px] gap-0">
-                {/* Mask to cover scrolling content above the sticky header */}
-                <div className="absolute bottom-full left-0 right-0 h-[80px] bg-white dark:bg-[#0B0B0C] pointer-events-none -z-10"></div>
-                <div className="p-4 font-bold text-[13px] text-charcoal">Feature</div>
-                <div className="p-4 font-bold text-[13px] text-charcoal text-center">Lite</div>
-                <div className="p-4 font-bold text-[13px] text-charcoal text-center">Core</div>
-                <div className="p-4 font-bold text-[13px] text-orange text-center border-x border-orange/10 bg-orange/[0.02]">Plus</div>
-                <div className="p-4 font-bold text-[13px] text-charcoal text-center">Max</div>
-              </div>
-
-              {/* Sections */}
-              {comparisonSections.map((section) => (
-                <div key={section.title} className="border-x border-border dark:border-white/[0.08]">
-                  {/* Section header */}
-                  <div className="bg-light-gray dark:bg-white/[0.02] px-4 py-3 border-y border-border dark:border-white/[0.08]">
-                    <span className="text-[11px] font-bold text-medium-gray uppercase tracking-wider">{section.title}</span>
-                  </div>
-                  {/* Rows */}
-                  {section.rows.map((row) => (
-                    <div key={row.feature} className="grid grid-cols-[1fr_100px_100px_100px_100px] gap-0 border-b border-border/50 dark:border-white/[0.04] hover:bg-light-gray/30 dark:hover:bg-white/[0.02] transition-colors">
-                      <div className="p-3.5 px-4 text-[13px] text-charcoal font-medium flex items-center gap-1.5">
-                        {row.feature}
-                        {row.tooltip && (
-                          <span className="group relative cursor-help">
-                            <svg className="w-3.5 h-3.5 text-medium-gray/50 hover:text-[#FF5A00] transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-                              <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                            </svg>
-                            {/* Tooltip Content Box */}
-                            <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 p-2 bg-[#1A1A1A] text-white dark:bg-white dark:text-[#0B0B0C] text-[10px] rounded-lg shadow-lg opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity duration-200 z-30 text-center font-normal leading-normal">
-                              {row.tooltip}
-                              {/* Arrow */}
-                              <span className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-[#1A1A1A] dark:border-t-white"></span>
-                            </span>
-                          </span>
-                        )}
-                      </div>
-                      <div className="p-3.5 flex items-center justify-center">{renderCell(row.lite)}</div>
-                      <div className="p-3.5 flex items-center justify-center">{renderCell(row.core)}</div>
-                      <div className="p-3.5 flex items-center justify-center border-x border-orange/5 bg-orange/[0.01]">{renderCell(row.plus)}</div>
-                      <div className="p-3.5 flex items-center justify-center">{renderCell(row.max)}</div>
-                    </div>
-                  ))}
-                </div>
-              ))}
-
-              {/* Bottom CTA row */}
-              <div className="grid grid-cols-[1fr_100px_100px_100px_100px] gap-0 border border-border dark:border-white/[0.08] rounded-b-2xl bg-light-gray/50 dark:bg-white/[0.01]">
-                <div className="p-4"></div>
-                <div className="p-4 flex items-center justify-center">
-                  <Link href="/signup" className="text-[11px] font-semibold text-charcoal border border-border rounded-lg px-3 py-1.5 hover:bg-white transition-all">Start free</Link>
-                </div>
-                <div className="p-4 flex items-center justify-center">
-                  <Link href="/signup" className="text-[11px] font-semibold text-white bg-orange rounded-lg px-3 py-1.5 hover:bg-orange-hover transition-all">Get Core</Link>
-                </div>
-                <div className="p-4 flex items-center justify-center border-x border-orange/10">
-                  <Link href="/signup" className="text-[11px] font-semibold text-white bg-orange rounded-lg px-3 py-1.5 hover:bg-orange-hover transition-all">Get Plus</Link>
-                </div>
-                <div className="p-4 flex items-center justify-center">
-                  <Link href="/signup" className="text-[11px] font-semibold text-white bg-orange rounded-lg px-3 py-1.5 hover:bg-orange-hover transition-all">Get Max</Link>
-                </div>
-              </div>
-            </div>
-          </div>
+          <PricingTable comparisonSections={comparisonSections} />
         </div>
       </section>
 
@@ -269,7 +147,7 @@ export default function PricingPage() {
               { title: 'Unlimited everything', desc: 'No limits on links, clicks, domains, team members, or workspaces.' },
               { title: 'SSO / SAML', desc: 'Single sign-on with your identity provider. Okta, Azure AD, Google Workspace.' },
               { title: 'Invoice billing', desc: 'Pay by invoice with NET-30 terms. PO numbers and custom billing contacts.' },
-              { title: 'SLA guarantee', desc: '99.99% uptime with financial SLA. Credits if we don\'t meet it.' },
+              { title: 'SLA guarantee', desc: '99.99% uptime with financial SLA. Credits if we do not meet it.' },
               { title: 'Dedicated support', desc: 'Named account manager. Priority queue. Slack Connect channel.' },
               { title: 'Custom integrations', desc: 'We\'ll build custom integrations for your internal tools and workflows.' },
               { title: 'Data residency', desc: 'Choose where your data lives. EU, US, or Asia-Pacific regions.' },
@@ -299,14 +177,14 @@ export default function PricingPage() {
           </div>
           <div className="space-y-0 divide-y divide-border">
             {[
-              { q: 'What happens when I hit my link limit?', a: 'You can\'t create new links until the next month resets, but all existing links keep working. Clicks are never blocked. You\'ll get a notification at 80% and 100% of your limit so there are no surprises.' },
+              { q: 'What happens when I hit my link limit?', a: "You cannot create new links until the next month resets, but all existing links keep working. Clicks are never blocked. You will get a notification at 80% and 100% of your limit so there are no surprises." },
               { q: 'Can I switch plans at any time?', a: 'Yes. Upgrades take effect immediately (pro-rated). Downgrades take effect at the end of your current billing period. Your links always keep working regardless of plan changes.' },
-              { q: 'Do links stop working if I downgrade?', a: 'Never. Every link you create on Wyori works forever, even if you downgrade to Lite. You just can\'t create new links beyond the free limit. We never delete or deactivate your existing links.' },
-              { q: 'Is there a click limit on any plan?', a: 'No. Clicks are unlimited on every plan, including free. We don\'t believe in charging per click — you shouldn\'t be penalized if a link goes viral.' },
+              { q: 'Do links stop working if I downgrade?', a: "Never. Every link you create on Wyori works forever, even if you downgrade to Lite. You just cannot create new links beyond the free limit. We never delete or deactivate your existing links." },
+              { q: 'Is there a click limit on any plan?', a: "No. Clicks are unlimited on every plan, including free. We do not believe in charging per click — you should not be penalized if a link goes viral." },
               { q: 'What payment methods do you accept?', a: 'UPI, credit/debit cards (Visa, Mastercard, RuPay), net banking, and wallets. International cards accepted. Enterprise customers can pay by invoice.' },
               { q: 'Is there a student/nonprofit discount?', a: 'Yes! Students with a valid .edu email get 50% off any paid plan. Registered nonprofits get 30% off. Contact support with proof to activate.' },
-              { q: 'Can I get a refund?', a: 'Yes — within 7 days of purchase if you haven\'t used the service beyond free-tier levels. After 7 days, we don\'t offer refunds but you can cancel anytime to stop future charges.' },
-              { q: 'Do you offer annual billing?', a: 'Yes. Pay yearly and get 2 months free on any plan. That\'s roughly 17% savings. You can toggle monthly/yearly in the pricing cards above.' },
+              { q: 'Can I get a refund?', a: "Yes — within 7 days of purchase if you have not used the service beyond free-tier levels. After 7 days, we do not offer refunds but you can cancel anytime to stop future charges." },
+              { q: 'Do you offer annual billing?', a: "Yes. Pay yearly and get 2 months free on any plan. That is roughly 17% savings. You can toggle monthly/yearly in the pricing cards above." },
               { q: 'What happens to my data if I delete my account?', a: 'All personal data is permanently deleted within 30 days. Your links will stop redirecting. We recommend exporting your data before deletion. This is irreversible.' },
               { q: 'Do you have an affiliate program?', a: 'Yes — earn 25% recurring commission for every paying customer you refer. Available for all paid users. Sign up in your dashboard settings.' },
             ].map((faq) => (
