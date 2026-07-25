@@ -10,6 +10,8 @@ import PricingSection from '@/components/PricingSection'
 import DashboardMockup from '@/components/DashboardMockup'
 import EdgeBentoGlobe from '@/components/EdgeBentoGlobe'
 import BrandsMarquee from '@/components/BrandsMarquee'
+import { Spotlight } from '@/components/ui/Spotlight'
+import { InteractiveShortenerHero } from '@/components/InteractiveShortenerHero'
 
 export const metadata: Metadata = {
   title: 'Wyori — Short Links That Drive Growth | URL Shortener & Link Management',
@@ -35,6 +37,9 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <div className="relative overflow-hidden antialiased">
+      {/* Aceternity Spotlight Cursor Light */}
+      <Spotlight className="hidden md:block" />
+
       {/* Decorative SVG Glow + Noisy/Dithered Texture Background */}
       <div className="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
         {/* SVG Radial Glow */}
@@ -67,7 +72,7 @@ export default function HomePage() {
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"></div>
       </div>
 
-      {/* Hero Section (Notus layout inspired, refined sizing & margins) */}
+      {/* Hero Section */}
       <section className="relative pt-16 md:pt-24 pb-16 md:pb-24">
         <div className="max-w-7xl mx-auto px-6 text-center">
           {/* Badge */}
@@ -76,32 +81,23 @@ export default function HomePage() {
             The Link Intelligence Platform
           </div>
 
-          {/* Heading (Adjusted sizes and tracking to prevent squashing) */}
-          <h1 className="text-[34px] md:text-[52px] lg:text-[62px] font-serif font-extrabold tracking-tight leading-[1.08] text-charcoal max-w-4xl mx-auto mb-6">
+          {/* Heading */}
+          <h1 className="text-[34px] md:text-[52px] lg:text-[62px] font-serif font-extrabold tracking-tight leading-[1.08] text-charcoal dark:text-white max-w-4xl mx-auto mb-6">
             Shorten, track, and brand your <br className="hidden md:block" />
             <span className="text-[#FF5A00]">
               <TypingText texts={['short links', 'QR codes', 'custom domains', 'click analytics']} />
             </span>
           </h1>
 
-          {/* Subtitle (Optimized for Conversion & SEO) */}
-          <p className="text-[15.5px] md:text-[18px] text-medium-gray max-w-xl mx-auto mb-8 leading-[1.6]">
+          {/* Subtitle */}
+          <p className="text-[15.5px] md:text-[18px] text-medium-gray dark:text-neutral-400 max-w-xl mx-auto mb-6 leading-[1.6]">
             Create, share, and track branded short links that look professional and help you understand exactly who is clicking your content.
           </p>
 
-          {/* CTA Buttons */}
-          <div className="flex flex-row items-center justify-center gap-3 max-w-xs mx-auto mb-8">
-            <Link href="/coming-soon" className="flex-1 px-5 py-3 bg-charcoal hover:opacity-90 text-white dark:text-[#0D0D0E] font-semibold rounded-xl transition-all hover:-translate-y-0.5 hover:shadow-md text-[13px] flex items-center justify-center gap-1.5">
-              Start building
-              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 16 16" stroke="currentColor" strokeWidth="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-            </Link>
-            <Link href="#pricing" className="flex-1 px-5 py-3 text-charcoal font-medium rounded-xl transition-all text-[13px] bg-card-bg hover:bg-light-gray border border-border shadow-sm flex items-center justify-center">
-              View pricing
-            </Link>
-          </div>
-
+          {/* Interactive URL Shortener Hero Component */}
+          <InteractiveShortenerHero />
           {/* Rated badge */}
-          <div className="flex items-center justify-center gap-1.5 text-[11px] text-medium-gray font-medium mb-12">
+          <div className="flex items-center justify-center gap-1.5 text-[11px] text-medium-gray font-medium my-6">
             <div className="flex text-[#FF5A00]">
               {[1, 2, 3, 4, 5].map((s) => (
                 <svg key={s} className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
@@ -111,8 +107,8 @@ export default function HomePage() {
             <span>Used by 10,000+ creators & brands</span>
           </div>
 
-          {/* Interactive Browser Mockup (Widescreen layout for realistic dashboard scale) */}
-          <div className="max-w-7xl mx-auto relative px-6">
+          {/* Interactive Browser Mockup */}
+          <div className="max-w-7xl mx-auto relative px-6 mt-10">
             <div className="absolute inset-0 bg-[#FF5A00]/5 rounded-3xl blur-xl -z-10 pointer-events-none"></div>
             <DashboardMockup />
           </div>
