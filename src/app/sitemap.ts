@@ -12,6 +12,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/url-shortener`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
   ]
 
+  // Tool pages — high priority for SEO acquisition funnel
+  const toolPages: MetadataRoute.Sitemap = [
+    { url: `${baseUrl}/tools`, lastModified: now, changeFrequency: 'weekly', priority: 0.95 },
+    { url: `${baseUrl}/tools/merge-pdf`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${baseUrl}/tools/split-pdf`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${baseUrl}/tools/image-to-pdf`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${baseUrl}/tools/pdf-to-image`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
+    { url: `${baseUrl}/tools/protect-pdf`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
+    { url: `${baseUrl}/tools/unlock-pdf`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
+    { url: `${baseUrl}/tools/add-watermark`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
+    { url: `${baseUrl}/tools/rotate-pdf`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
+    { url: `${baseUrl}/tools/delete-pdf-pages`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
+    { url: `${baseUrl}/tools/add-page-numbers`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
+    { url: `${baseUrl}/tools/voice-recorder`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${baseUrl}/tools/audio-trimmer`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
+  ]
+
   // Feature pages — high priority
   const featurePages: MetadataRoute.Sitemap = [
     { url: `${baseUrl}/link-analytics`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
@@ -55,5 +72,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }))
 
-  return [...corePages, ...featurePages, ...contentPages, ...legalPages, ...blogEntries]
+  return [...corePages, ...toolPages, ...featurePages, ...contentPages, ...legalPages, ...blogEntries]
 }

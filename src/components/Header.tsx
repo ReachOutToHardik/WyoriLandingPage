@@ -6,6 +6,7 @@ import { useState, useEffect } from 'react'
 import { Sun, Moon } from 'lucide-react'
 
 const navLinks = [
+  { href: '/tools', label: 'Tools' },
   { href: '/pricing', label: 'Pricing' },
   { href: '/features', label: 'Features' },
   { href: '/blog', label: 'Blogs' },

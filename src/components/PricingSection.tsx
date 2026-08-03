@@ -3,249 +3,281 @@
 import { useState } from 'react'
 import Link from 'next/link'
 
-/* ─── ODOMETER DIGIT DIAL COMPONENT ─── */
-function DigitColumn({ digit }: { digit: string }) {
-  if (isNaN(Number(digit))) {
-    return <span className="inline-block">{digit}</span>
-  }
-
-  const num = Number(digit)
-
+/* ─── ANIMATED NUMBER (no odometer for cleanliness) ─── */
+function AnimatedPrice({ value, prefix }: { value: string; prefix: string }) {
   return (
-    <span className="inline-block h-[40px] overflow-hidden align-top">
-      <span
-        className="flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)]"
-        style={{ transform: `translateY(-${num * 40}px)` }}
-      >
-        {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => (
-          <span key={n} className="h-[40px] flex items-center justify-center">
-            {n}
-          </span>
-        ))}
+    <div className="flex items-end gap-1">
+      <span className="text-[15px] font-bold text-charcoal dark:text-white mb-1.5">{prefix}</span>
+      <span className="text-[42px] leading-none font-extrabold tracking-tight text-charcoal dark:text-white tabular-nums">
+        {value}
       </span>
-    </span>
+    </div>
   )
 }
 
-function DigitDial({ value }: { value: string }) {
-  return (
-    <span className="inline-flex items-center">
-      {value.split('').map((char, index) => (
-        <DigitColumn key={`${index}-${char}`} digit={char} />
-      ))}
-    </span>
-  )
-}
+const CheckIcon = () => (
+  <svg className="w-[15px] h-[15px] text-[#FF5A00] shrink-0 mt-[1px]" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.5">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l3.5 3.5L13 4.5" />
+  </svg>
+)
 
 const plans = [
   {
     name: 'Lite',
-    desc: 'Free forever. Try Wyori with no commitment.',
+    tagline: 'Free forever',
+    desc: 'Perfect for personal projects, side hustles, and trying Wyori before you commit.',
     monthly: 0,
     yearly: 0,
     cta: 'Start for free',
-    ctaStyle: 'secondary',
-    label: 'What you get',
+    ctaVariant: 'outline' as const,
+    href: '/coming-soon',
+    popularIn: [] as string[],
     features: [
-      { text: '50 links/month', included: true },
-      { text: 'Unlimited clicks', included: true },
-      { text: 'Analytics 7 days', included: true },
-      { text: '10 QR codes', included: true },
-      { text: 'UTM Builder', included: true },
-      { text: 'API access', included: true },
+      '50 short links / month',
+      'Unlimited clicks',
+      'Basic analytics (7 days)',
+      '10 dynamic QR codes',
+      'UTM builder',
+      'REST API access',
+      'wyori.in branded domain',
     ],
   },
   {
     name: 'Core',
-    desc: 'For creators & freelancers. Custom slugs, own domain, analytics.',
+    tagline: 'For creators & freelancers',
+    desc: 'Custom slugs, your own domain, and real analytics to grow your audience.',
     monthly: 299,
     yearly: 249,
     cta: 'Get Core',
-    ctaStyle: 'secondary',
-    label: 'Everything in Lite, plus',
+    ctaVariant: 'outline' as const,
+    href: '/coming-soon',
+    popularIn: ['monthly'] as string[],
     features: [
-      { text: '500 links/month', included: true },
-      { text: 'Analytics 30 days', included: true },
-      { text: '100 QR codes', included: true },
-      { text: '3 UTM Presets', included: true },
-      { text: '1 custom domain', included: true },
-      { text: '2 team members', included: true },
+      '500 short links / month',
+      'Unlimited clicks',
+      'Analytics — 30 days',
+      '100 dynamic QR codes',
+      '1 custom domain',
+      '2 team members',
+      'Custom slugs',
+      'Link expiry & password',
+      '3 UTM presets',
+      'Email support (24h)',
     ],
   },
   {
     name: 'Plus',
-    desc: 'For marketers & teams. More links, full analytics, webhooks & exports.',
+    tagline: 'For growing teams',
+    desc: 'Full analytics, webhooks, geo & device targeting — everything a growing team needs.',
     monthly: 799,
     yearly: 666,
     cta: 'Get Plus',
-    ctaStyle: 'primary',
-    popular: true,
-    label: 'Everything in Core, plus',
+    ctaVariant: 'primary' as const,
+    href: '/coming-soon',
+    popularIn: ['yearly'] as string[],
     features: [
-      { text: '2,000 links/month', included: true },
-      { text: 'Analytics 1 year', included: true },
-      { text: 'Unlimited QR codes', included: true },
-      { text: '10 UTM Presets', included: true },
-      { text: '5 custom domains', included: true },
-      { text: '5 team members', included: true },
+      '2,000 short links / month',
+      'Unlimited clicks',
+      'Analytics — 1 year',
+      'Unlimited QR codes',
+      '5 custom domains',
+      '5 team members',
+      'Geo & device targeting',
+      'Deep links (iOS / Android)',
+      'Webhooks',
+      'CSV export',
+      'Activity log',
+      '10 UTM presets',
+      'Priority support (12h)',
     ],
   },
   {
     name: 'Max',
-    desc: 'For agencies & power users. Unlimited links, forever analytics, big teams.',
+    tagline: 'Agencies & power users',
+    desc: 'Unlimited everything. Built for agencies that manage clients at serious scale.',
     monthly: 1999,
     yearly: 1666,
     cta: 'Get Max',
-    ctaStyle: 'secondary',
-    label: 'Everything in Plus, plus',
+    ctaVariant: 'outline' as const,
+    href: '/coming-soon',
+    popularIn: [] as string[],
     features: [
-      { text: 'Unlimited links', included: true },
-      { text: 'Unlimited clicks', included: true },
-      { text: 'Analytics forever', included: true },
-      { text: 'Unlimited QR codes', included: true },
-      { text: 'Unlimited UTM Presets', included: true },
-      { text: '20 custom domains', included: true },
+      'Unlimited links',
+      'Unlimited clicks',
+      'Analytics — forever',
+      'Unlimited QR codes',
+      '20 custom domains',
+      '20 team members',
+      'A/B split testing',
+      'Conversion tracking',
+      'Scheduled email reports',
+      'Dedicated IP',
+      'Custom roles',
+      'SAML SSO (add-on)',
+      'Priority support (4h)',
     ],
   },
 ]
 
 export default function PricingSection() {
   const [yearly, setYearly] = useState(false)
+  const billingMode = yearly ? 'yearly' : 'monthly'
 
   return (
-    <div className="bg-card-bg border border-border dark:border-white/[0.08] rounded-3xl p-8 md:p-12 text-charcoal dark:text-white transition-all">
-      {/* Monthly / Yearly Toggle */}
-      <div className="flex items-center justify-center gap-4 mb-12">
+    <div className="space-y-10">
+      {/* Header */}
+      <div className="text-center space-y-4 max-w-2xl mx-auto">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase text-[#FF5A00] bg-[#FF5A00]/10 border border-[#FF5A00]/20">
+          Pricing
+        </span>
+        <h2 className="text-4xl md:text-[52px] font-serif font-extrabold tracking-tight text-charcoal dark:text-white leading-[1.08]">
+          Predictable pricing.<br />No surprises.
+        </h2>
+        <p className="text-[16px] text-medium-gray leading-relaxed">
+          Free plan forever. Upgrade when you need more — and cancel anytime. Clicks are always unlimited.
+        </p>
+      </div>
+
+      {/* Billing Toggle */}
+      <div className="flex items-center justify-center gap-3">
         <span
-          className={`text-xs font-bold cursor-pointer transition-all duration-300 ${!yearly ? 'text-[#FF5A00] scale-105' : 'text-[#737373] hover:text-charcoal dark:hover:text-white'}`}
           onClick={() => setYearly(false)}
+          className={`text-[13px] font-semibold cursor-pointer transition-colors select-none ${!yearly ? 'text-charcoal dark:text-white' : 'text-medium-gray hover:text-charcoal dark:hover:text-white'}`}
         >
           Monthly
         </span>
         <button
-          onClick={() => setYearly(!yearly)}
-          className={`w-11 h-6 rounded-full relative transition-all duration-300 hover:scale-105 active:scale-95 ${yearly ? 'bg-[#FF5A00]' : 'bg-light-gray dark:bg-white/[0.08]'}`}
-          aria-label="Toggle yearly pricing"
+          onClick={() => setYearly(v => !v)}
+          aria-label="Toggle yearly billing"
+          className={`relative w-12 h-6 rounded-full transition-colors duration-300 ${yearly ? 'bg-[#FF5A00]' : 'bg-border dark:bg-white/10'}`}
         >
-          <span
-            className={`absolute top-[3px] left-[3px] w-4 h-4 rounded-full bg-white shadow transition-all duration-300 ${yearly ? 'translate-x-[20px]' : ''}`}
-          />
+          <span className={`absolute top-[3px] left-[3px] w-[18px] h-[18px] rounded-full bg-white shadow transition-transform duration-300 ${yearly ? 'translate-x-6' : ''}`} />
         </button>
         <span
-          className={`text-xs font-bold cursor-pointer transition-all duration-300 ${yearly ? 'text-[#FF5A00] scale-105' : 'text-[#737373] hover:text-charcoal dark:hover:text-white'}`}
           onClick={() => setYearly(true)}
+          className={`text-[13px] font-semibold cursor-pointer transition-colors select-none ${yearly ? 'text-charcoal dark:text-white' : 'text-medium-gray hover:text-charcoal dark:hover:text-white'}`}
         >
           Yearly
         </span>
-        <span className="text-[10px] font-bold bg-[#FF5A00]/10 text-[#FF5A00] px-2 py-0.5 rounded-full border border-[#FF5A00]/20 animate-subtle-pulse select-none">2 months free</span>
+        <span className="text-[11px] font-bold text-[#FF5A00] bg-[#FF5A00]/10 border border-[#FF5A00]/20 px-2.5 py-0.5 rounded-full animate-subtle-pulse select-none">
+          Save 2 months
+        </span>
       </div>
 
-      {/* Pricing Cards Grid */}
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+      {/* Pricing Cards */}
+      <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-5">
         {plans.map((plan) => {
-          const isPopular = (!yearly && plan.name === 'Core') || (yearly && plan.name === 'Plus')
-          const isPrimaryCTA = isPopular
+          const isPopular = plan.popularIn.includes(billingMode)
+          const monthlyPrice = plan.monthly === 0 ? 'Free' : `₹${(yearly ? plan.yearly : plan.monthly).toLocaleString('en-IN')}`
 
           return (
             <div
               key={plan.name}
-              className={`relative rounded-2xl p-6 transition-all duration-300 flex flex-col justify-between ${
+              className={`relative flex flex-col rounded-2xl transition-all duration-300 ${
                 isPopular
-                  ? 'bg-white dark:bg-white/[0.04] border-2 border-[#FF5A00] shadow-[0_8px_32px_rgba(255,90,0,0.06)]'
-                  : 'bg-light-gray/20 dark:bg-white/[0.02] border border-border/60 dark:border-white/[0.06] hover:border-border dark:hover:border-white/[0.12] hover:bg-light-gray/40 dark:hover:bg-white/[0.03]'
+                  ? 'bg-card-bg border-2 border-[#FF5A00] shadow-[0_0_0_1px_rgba(255,90,0,0.1),0_16px_48px_rgba(255,90,0,0.10)]'
+                  : 'bg-card-bg border border-border dark:border-white/[0.07] hover:border-border dark:hover:border-white/[0.15] hover:shadow-lg'
               }`}
             >
               {isPopular && (
-                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#FF5A00] text-white text-[9px] font-bold px-3 py-1 rounded-full uppercase tracking-wide">
-                  Most popular
+                <div className="absolute -top-3.5 inset-x-0 flex justify-center">
+                  <span className="bg-[#FF5A00] text-white text-[9px] font-extrabold px-3 py-1 rounded-full uppercase tracking-widest shadow-lg">
+                    Most Popular
+                  </span>
                 </div>
               )}
-              <div>
-                <h3 className="text-base font-serif font-bold text-charcoal dark:text-white mb-1">{plan.name}</h3>
-                <p className="text-[11px] text-[#737373] mb-5 leading-relaxed min-h-[32px]">{plan.desc}</p>
-                <div className="mb-4 h-[40px] flex items-baseline">
-                  <span className="text-3xl font-extrabold text-charcoal dark:text-white tracking-tight">
-                    ₹
-                    <DigitDial
-                      value={
-                        plan.monthly === 0
-                          ? '0'
-                          : (yearly ? plan.yearly * 12 : plan.monthly).toLocaleString('en-IN')
-                      }
-                    />
-                  </span>
-                  {plan.monthly > 0 && (
-                    <span className="text-[11px] text-[#737373] ml-1.5 transition-all duration-300">
-                      / {yearly ? 'year' : 'month'}
-                    </span>
+
+              <div className="p-6 flex-1 flex flex-col">
+                {/* Plan header */}
+                <div className="mb-5">
+                  <p className={`text-[10px] font-bold uppercase tracking-widest mb-1 ${isPopular ? 'text-[#FF5A00]' : 'text-medium-gray'}`}>
+                    {plan.tagline}
+                  </p>
+                  <h3 className="text-[22px] font-serif font-extrabold text-charcoal dark:text-white">
+                    {plan.name}
+                  </h3>
+                  <p className="text-[12px] text-medium-gray mt-1.5 leading-relaxed min-h-[40px]">
+                    {plan.desc}
+                  </p>
+                </div>
+
+                {/* Price */}
+                <div className="mb-5 pb-5 border-b border-border dark:border-white/[0.06]">
+                  {plan.monthly === 0 ? (
+                    <div className="flex items-end gap-1">
+                      <span className="text-[42px] leading-none font-extrabold tracking-tight text-charcoal dark:text-white">
+                        Free
+                      </span>
+                    </div>
+                  ) : (
+                    <div className="flex items-end gap-1">
+                      <span className="text-[15px] font-bold text-charcoal dark:text-white mb-1.5">₹</span>
+                      <span className="text-[42px] leading-none font-extrabold tracking-tight text-charcoal dark:text-white tabular-nums">
+                        {(yearly ? plan.yearly : plan.monthly).toLocaleString('en-IN')}
+                      </span>
+                      <span className="text-[12px] text-medium-gray mb-1.5">
+                        / {yearly ? 'mo' : 'mo'}
+                      </span>
+                    </div>
+                  )}
+                  {plan.monthly > 0 && yearly && (
+                    <p className="text-[11px] text-[#FF5A00] font-semibold mt-1">
+                      ₹{(plan.monthly * 10).toLocaleString('en-IN')} billed yearly (saves ₹{(plan.monthly * 2).toLocaleString('en-IN')})
+                    </p>
+                  )}
+                  {plan.monthly > 0 && !yearly && (
+                    <p className="text-[11px] text-medium-gray mt-1">
+                      ₹{(plan.monthly * 12).toLocaleString('en-IN')} / year if billed monthly
+                    </p>
+                  )}
+                  {plan.monthly === 0 && (
+                    <p className="text-[11px] text-medium-gray mt-1">Free forever</p>
                   )}
                 </div>
 
-                <div className="border-t border-border/50 dark:border-white/[0.06] pt-4 mb-4">
-                  <p className="text-[9px] font-bold text-[#737373] uppercase tracking-wide mb-3">{plan.label}</p>
-                  <ul className="space-y-2">
-                    {plan.features.map((f) => (
-                      <li key={f.text} className="flex items-center gap-2 text-[11px] text-charcoal dark:text-[#A3A3A3]">
-                        <span className="w-3.5 h-3.5 rounded-full bg-light-gray dark:bg-white/[0.06] flex items-center justify-center shrink-0">
-                          <svg className="w-2 h-2 text-[#FF5A00]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3">
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                          </svg>
-                        </span>
-                        <span>{f.text}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
+                {/* CTA */}
+                <Link
+                  href={plan.href}
+                  className={`block w-full text-center text-[13px] font-bold py-2.5 rounded-xl transition-all duration-200 mb-5 ${
+                    isPopular
+                      ? 'bg-[#FF5A00] hover:bg-[#E65100] text-white shadow-[0_4px_14px_rgba(255,90,0,0.3)] hover:shadow-[0_6px_20px_rgba(255,90,0,0.4)] hover:-translate-y-0.5'
+                      : 'border border-border dark:border-white/[0.1] text-charcoal dark:text-white hover:bg-light-gray dark:hover:bg-white/[0.05]'
+                  }`}
+                >
+                  {plan.cta}
+                </Link>
 
-              <Link
-                href="/coming-soon"
-                className={`block w-full text-center text-xs font-bold py-2.5 rounded-lg transition-all ${
-                  isPrimaryCTA
-                    ? 'bg-[#FF5A00] hover:bg-[#E65100] text-white'
-                    : 'bg-light-gray dark:bg-white/[0.04] border border-border/60 dark:border-white/[0.08] hover:bg-light-gray/60 dark:hover:bg-white/[0.08] text-charcoal dark:text-white'
-                }`}
-              >
-                {plan.cta}
-              </Link>
+                {/* Features */}
+                <ul className="space-y-2.5 flex-1">
+                  {plan.features.map((f) => (
+                    <li key={f} className="flex items-start gap-2.5 text-[12.5px] text-charcoal dark:text-[#C0C0C0]">
+                      <CheckIcon />
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           )
         })}
       </div>
 
-      {/* Plan for organizations / Enterprise block (matching screenshot) */}
-      <div className="bg-light-gray/20 dark:bg-white/[0.01] border border-border/50 dark:border-white/[0.05] rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
-        <div className="max-w-md text-left">
-          <h3 className="text-lg font-serif font-bold text-charcoal dark:text-white mb-2">Plan for organizations</h3>
-          <p className="text-[12px] text-[#737373] dark:text-[#A3A3A3] leading-relaxed">
-            Need custom redirect limits, dedicated infrastructure endpoints, SSO/SAML integrations, or custom invoicing terms? Let's build a plan tailored for your brand.
+      {/* Enterprise strip */}
+      <div className="rounded-2xl border border-border dark:border-white/[0.07] bg-light-gray/30 dark:bg-white/[0.01] p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="max-w-lg text-left">
+          <p className="text-[10px] font-bold uppercase tracking-widest text-medium-gray mb-1">Enterprise</p>
+          <h3 className="text-xl font-serif font-extrabold text-charcoal dark:text-white mb-2">Plan for your organization</h3>
+          <p className="text-[13px] text-medium-gray leading-relaxed">
+            Need a custom redirect limit, dedicated infrastructure, SSO/SAML, white-labeling, or invoice billing? We'll build a plan around your team.
           </p>
+        </div>
+        <div className="flex flex-col sm:flex-row gap-3 shrink-0">
           <Link
-            href="/coming-soon"
-            className="inline-block mt-4 bg-charcoal dark:bg-white text-white dark:text-black hover:opacity-90 text-xs font-bold px-5 py-2.5 rounded-lg transition-all"
+            href="/contact"
+            className="inline-block px-7 py-3 bg-charcoal dark:bg-white text-white dark:text-black rounded-xl text-[13px] font-bold hover:opacity-90 transition-all"
           >
             Contact Sales
           </Link>
-        </div>
-
-        <div className="grid grid-cols-2 gap-x-8 gap-y-2 text-left">
-          {[
-            'Unlimited projects',
-            'No capping on click metrics',
-            'Invite unlimited members',
-            'Custom invoicing options',
-            'Custom user roles & groups',
-            'Enterprise security SLA',
-          ].map((feat) => (
-            <div key={feat} className="flex items-center gap-2 text-[11px] text-charcoal dark:text-[#A3A3A3]">
-              <span className="w-3.5 h-3.5 rounded-full bg-light-gray dark:bg-white/[0.06] flex items-center justify-center shrink-0">
-                <svg className="w-2 h-2 text-[#FF5A00]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                </svg>
-              </span>
-              <span>{feat}</span>
-            </div>
-          ))}
         </div>
       </div>
     </div>

@@ -5,12 +5,17 @@ import Link from 'next/link'
 
 export default function ComingSoonPage() {
   const [email, setEmail] = useState('')
+  const [name, setName] = useState('')
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (!name.trim()) {
+      setError('Please enter your name.')
+      return
+    }
     if (!email || !email.includes('@')) {
       setError('Please enter a valid email address.')
       return
@@ -19,11 +24,24 @@ export default function ComingSoonPage() {
     setLoading(true)
     setError('')
 
-    // Mock API call
-    setTimeout(() => {
+    try {
+      const res = await fetch('/api/waitlist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, name }),
+      })
+      const result = await res.json()
+
+      if (res.ok) {
+        setSubmitted(true)
+      } else {
+        setError(result.error || 'Failed to join waitlist. Please try again.')
+      }
+    } catch (err) {
+      setError('A connection error occurred. Please check your internet and try again.')
+    } finally {
       setLoading(false)
-      setSubmitted(true)
-    }, 1000)
+    }
   }
 
   return (
@@ -64,6 +82,18 @@ export default function ComingSoonPage() {
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
+            <div>
+              <label htmlFor="name" className="sr-only">Name</label>
+              <input
+                id="name"
+                type="text"
+                required
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="enter your name"
+                className="w-full bg-light-gray dark:bg-neutral-900 rounded-xl px-4 py-3.5 text-[14px] text-charcoal dark:text-white placeholder:text-medium-gray/60 dark:placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-[#FF5A00]/20 border border-transparent dark:border-neutral-800 focus:border-border transition-all"
+              />
+            </div>
             <div>
               <label htmlFor="email" className="sr-only">Email address</label>
               <input

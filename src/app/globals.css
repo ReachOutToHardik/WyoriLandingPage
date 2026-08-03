@@ -97,3 +97,17 @@ body {
 .animate-marquee-reverse {
   animation: marquee-reverse var(--marquee-speed, 40s) linear infinite;
 }
+
+/* WaveSurfer.js Regions Handle CSS Styling */
+.wavesurfer-region {
+  border-left: 3px solid #22D3EE !important;
+  border-right: 3px solid #22D3EE !important;
+  box-sizing: border-box;
+}
+
+.wavesurfer-handle {
+  width: 8px !important;
+  background-color: #22D3EE !important;
+  cursor: ew-resize !important;
+  opacity: 0.9;
+}

@@ -105,23 +105,15 @@ const features = [
     href: '/api-docs',
   },
   {
-    icon: (
-      <svg className="w-5 h-5 text-[#FF5A00]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
-      </svg>
-    ),
+    icon: '🔄',
     title: 'Deep Linking',
     description: 'Route users to the right destination based on device, OS, location, or time. Smart routing rules with fallback URLs.',
     href: '/features',
   },
   {
-    icon: (
-      <svg className="w-5 h-5 text-[#FF5A00]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M7 7h10v10M7 17L17 7" />
-      </svg>
-    ),
+    icon: '📈',
     title: 'UTM Builder',
-    description: 'Build and standardize UTM tracking parameters across campaigns. Pre-saved templates for team consistency.',
+    description: 'Automatically append and manage UTM parameters. Track campaign performance across all your marketing channels.',
     href: '/features',
   },
   {

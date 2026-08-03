@@ -6,15 +6,32 @@ import Image from 'next/image'
 export default function ContactForm() {
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
   const [formData, setFormData] = useState({ name: '', email: '', message: '' })
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setLoading(true)
-    setTimeout(() => {
+    setError('')
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      })
+      const result = await res.json()
+
+      if (res.ok) {
+        setSubmitted(true)
+      } else {
+        setError(result.error || 'Failed to send message. Please try again.')
+      }
+    } catch (err) {
+      setError('A connection error occurred. Please try again.')
+    } finally {
       setLoading(false)
-      setSubmitted(true)
-    }, 800)
+    }
   }
 
   return (
@@ -106,6 +123,10 @@ export default function ContactForm() {
                   className="w-full px-4 py-3 rounded-xl bg-[#141416] border border-neutral-800 text-white text-[14px] placeholder:text-neutral-600 focus:outline-none focus:border-neutral-600 transition-colors resize-none"
                 ></textarea>
               </div>
+
+              {error && (
+                <p className="text-[12px] text-red-500 font-medium px-1">{error}</p>
+              )}
 
               <button
                 type="submit"

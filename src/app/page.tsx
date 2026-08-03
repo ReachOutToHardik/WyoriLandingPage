@@ -515,18 +515,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="pricing" className="py-16 md:py-24 bg-light-gray/20 border-t border-border">
+      <section id="pricing" className="py-16 md:py-24 bg-[#000000] border-t border-neutral-800/40">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-12">
-            <span className="text-[#FF5A00] font-bold text-[10px] uppercase tracking-wider bg-[#FF5A00]/5 px-3 py-1 rounded-full border border-[#FF5A00]/10">Pricing</span>
-            <h2 className="text-2xl md:text-[36px] font-serif font-extrabold tracking-tight text-charcoal mt-3 mb-3">Choose your Pricing Plan</h2>
-            <p className="text-[14px] text-medium-gray max-w-md mx-auto">Get started with our flexible pricing plans designed to scale with your business needs.</p>
-          </div>
-
-          {/* Pricing Cards (Spanning full width across 4 columns) */}
-          <div className="w-full">
-            <PricingSection />
-          </div>
+          <PricingSection />
         </div>
       </section>
 
@@ -637,29 +628,45 @@ export default function HomePage() {
       </section>
 
       {/* Call To Action */}
-      <section className="py-20 md:py-28 relative overflow-hidden bg-neutral-950 text-white text-center">
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[250px] bg-[#FF5A00]/10 rounded-full blur-[90px] pointer-events-none"></div>
+      <section className="py-16 md:py-24 bg-white dark:bg-black transition-colors">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="bg-[#030712] border border-neutral-900 rounded-3xl overflow-hidden shadow-xl grid grid-cols-1 md:grid-cols-12 items-center">
+            
+            {/* Left Content Side (7 cols) */}
+            <div className="p-8 md:p-14 md:col-span-7 space-y-6">
+              <h2 className="text-3xl md:text-[40px] font-serif font-extrabold tracking-tight text-white leading-tight">
+                Ready to get started?
+              </h2>
+              <p className="text-[14.5px] text-neutral-300 leading-relaxed">
+                Join thousands of creators and teams who trust Wyori for their link management. Build custom branded URLs and track real-time analytics.
+              </p>
+              <div className="flex flex-wrap gap-3 pt-2">
+                <Link
+                  href="/coming-soon"
+                  className="px-6 py-3.5 bg-[#FF5A00] hover:bg-[#E65100] text-white font-bold rounded-xl text-xs flex items-center gap-1.5 transition-colors shadow-md hover:-translate-y-0.5"
+                >
+                  <span>Start for free</span>
+                  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 16 16" stroke="currentColor" strokeWidth="2.5"><path d="M6 3l5 5-5 5"/></svg>
+                </Link>
 
-        <div className="relative max-w-5xl mx-auto px-6 z-10">
-          <h2 className="text-2xl md:text-[44px] font-serif font-extrabold tracking-tight mb-5 leading-[1.1]">
-            Build branded short URLs today
-          </h2>
-          <p className="text-[14px] md:text-[15px] text-[#A3A3A3] mb-8 max-w-sm mx-auto">
-            Get started with 50 links per month free. Build, measure, and scale with Wyori.
-          </p>
-          <Link href="/coming-soon" className="group inline-flex items-center gap-1.5 px-7 py-3.5 bg-[#FF5A00] hover:bg-[#E65100] text-white font-semibold rounded-xl transition-all hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(255,90,0,0.2)] text-[14px]">
-            Reserve your waitlist spot
-            <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 16 16" stroke="currentColor" strokeWidth="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-          </Link>
-          <div className="flex flex-wrap items-center justify-center gap-6 mt-6 text-[12px] md:text-[13px] font-medium text-white/80">
-            <span className="flex items-center gap-1.5 bg-white/[0.06] border border-white/10 px-3 py-1 rounded-full">
-              <svg className="w-3.5 h-3.5 text-[#22c55e]" fill="currentColor" viewBox="0 0 16 16"><path d="M6.5 11.5L3 8l1-1 2.5 2.5L11 5l1 1-5.5 5.5z"/></svg>
-              No credit card needed
-            </span>
-            <span className="flex items-center gap-1.5 bg-white/[0.06] border border-white/10 px-3 py-1 rounded-full">
-              <svg className="w-3.5 h-3.5 text-[#22c55e]" fill="currentColor" viewBox="0 0 16 16"><path d="M6.5 11.5L3 8l1-1 2.5 2.5L11 5l1 1-5.5 5.5z"/></svg>
-              Unlimited clicks
-            </span>
+                <Link
+                  href="#pricing"
+                  className="px-6 py-3.5 bg-neutral-900 border border-neutral-800 hover:bg-neutral-800 text-white font-bold rounded-xl text-xs transition-colors shadow-sm"
+                >
+                  View pricing
+                </Link>
+              </div>
+            </div>
+
+            {/* Right Image Side (5 cols) */}
+            <div className="h-[280px] md:h-[400px] md:col-span-5 w-full relative">
+              <img
+                src="https://images.unsplash.com/photo-1760346738721-235e811f573d?q=80&w=3864&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                alt="Wyori link management graphics"
+                className="w-full h-full object-cover"
+              />
+            </div>
+
           </div>
         </div>
       </section>

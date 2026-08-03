@@ -3,12 +3,12 @@
 import Link from 'next/link'
 
 const Check = () => (
-  <svg width="18" height="18" viewBox="0 0 16 16" className="mx-auto text-[#FF5A00]" fill="currentColor">
+  <svg width="18" height="18" viewBox="0 0 16 16" className="mx-auto text-emerald-400" fill="currentColor">
     <path d="M6.5 11.5L3 8l1-1 2.5 2.5L11 5l1 1-5.5 5.5z"/>
   </svg>
 )
 
-const Dash = () => <span className="text-neutral-300 dark:text-neutral-800 block text-center font-bold text-[16px]">—</span>
+const Dash = () => <span className="text-neutral-600 dark:text-neutral-700 block text-center font-bold text-[16px]">—</span>
 
 function renderCell(value: string | boolean | undefined) {
   if (value === true) return <Check />
