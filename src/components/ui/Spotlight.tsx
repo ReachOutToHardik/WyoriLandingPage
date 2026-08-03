@@ -29,7 +29,7 @@ export const Spotlight = ({
   return (
     <div
       className={cn(
-        'pointer-events-none fixed inset-0 z-30 transition-opacity duration-300',
+        'pointer-events-none fixed inset-0 z-30 transition-opacity duration-300 hidden dark:block',
         className
       )}
       style={{

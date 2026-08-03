@@ -110,46 +110,46 @@ const faqs = [
 function FaqItem({ q, a }: { q: string; a: string }) {
   const [isOpen, setIsOpen] = useState(false)
   return (
-    <div className="py-4 border-b border-neutral-900 last:border-b-0">
+    <div className="py-4 border-b border-border dark:border-neutral-900 last:border-b-0">
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="w-full flex items-center justify-between text-left focus:outline-none"
       >
-        <span className="text-sm font-semibold text-white pr-4">{q}</span>
-        <span className={`w-5 h-5 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center text-neutral-400 text-xs transition-transform ${isOpen ? 'rotate-45 text-white bg-[#FF5A00] border-[#FF5A00]' : ''}`}>
+        <span className="text-sm font-semibold text-charcoal dark:text-white pr-4">{q}</span>
+        <span className={`w-5 h-5 rounded-full bg-light-gray dark:bg-neutral-900 border border-border dark:border-neutral-800 text-medium-gray dark:text-neutral-400 flex items-center justify-center text-xs transition-transform ${isOpen ? 'rotate-45 text-white bg-[#FF5A00] border-[#FF5A00] dark:bg-[#FF5A00] dark:border-[#FF5A00]' : ''}`}>
           +
         </span>
       </button>
-      {isOpen && <p className="text-xs text-neutral-400 leading-relaxed mt-2.5 pr-8">{a}</p>}
+      {isOpen && <p className="text-xs text-medium-gray dark:text-neutral-400 leading-relaxed mt-2.5 pr-8">{a}</p>}
     </div>
   )
 }
 
 export default function PricingPageContent() {
   return (
-    <div className="bg-[#000000] text-white min-h-screen">
+    <div className="bg-white dark:bg-[#000000] text-charcoal dark:text-white min-h-screen transition-colors">
       <section className="pt-20 pb-16">
         <PricingSection />
       </section>
 
       {/* ── COMPARISON TABLE ── */}
-      <section className="py-16 bg-[#030712] border-t border-neutral-900">
+      <section className="py-16 bg-light-gray dark:bg-[#030712] border-t border-border dark:border-neutral-900 transition-colors">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
             <span className="text-[10px] font-bold uppercase tracking-widest text-[#FF5A00] bg-[#FF5A00]/10 border border-[#FF5A00]/20 px-3 py-1 rounded-full">
               Feature Matrix
             </span>
-            <h2 className="text-2xl md:text-[36px] font-serif font-extrabold tracking-tight text-white mt-4 mb-3">
+            <h2 className="text-2xl md:text-[36px] font-serif font-extrabold tracking-tight text-charcoal dark:text-white mt-4 mb-3">
               Compare plans in detail
             </h2>
-            <p className="text-[14px] text-neutral-400">Everything you need to select the perfect tier for link metrics.</p>
+            <p className="text-[14px] text-medium-gray dark:text-neutral-400">Everything you need to select the perfect tier for link metrics.</p>
           </div>
 
-          <div className="overflow-hidden border border-neutral-900 rounded-3xl bg-neutral-950/40">
+          <div className="overflow-hidden border border-border dark:border-neutral-900 rounded-3xl bg-white dark:bg-neutral-950/40">
             <div className="overflow-x-auto">
               <table className="w-full border-collapse">
                 <thead>
-                  <tr className="border-b border-neutral-900 bg-neutral-950 text-[11px] font-bold text-neutral-400 uppercase tracking-wider text-center">
+                  <tr className="border-b border-border dark:border-neutral-900 bg-light-gray dark:bg-neutral-950 text-[11px] font-bold text-medium-gray dark:text-neutral-400 uppercase tracking-wider text-center">
                     <th className="text-left px-5 py-4 w-1/3">Features</th>
                     <th className="px-5 py-4">Lite</th>
                     <th className="px-5 py-4">Core</th>
@@ -157,17 +157,17 @@ export default function PricingPageContent() {
                     <th className="px-5 py-4">Max</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-neutral-900/40">
+                <tbody className="divide-y divide-border dark:divide-neutral-900/40">
                   {comparisonSections.map((section) => (
                     <React.Fragment key={section.title}>
-                      <tr className="bg-neutral-950/90 font-bold border-b border-neutral-900">
-                        <td colSpan={5} className="px-5 py-3 text-xs uppercase tracking-wider text-neutral-300">
+                      <tr className="bg-light-gray dark:bg-neutral-950/90 font-bold border-b border-border dark:border-neutral-900">
+                        <td colSpan={5} className="px-5 py-3 text-xs uppercase tracking-wider text-charcoal dark:text-neutral-300">
                           {section.title}
                         </td>
                       </tr>
                       {section.rows.map((row) => (
-                        <tr key={row.feature} className="hover:bg-neutral-900/20 transition-colors">
-                          <td className="px-5 py-3.5 text-xs text-neutral-200">{row.feature}</td>
+                        <tr key={row.feature} className="hover:bg-neutral-100 dark:hover:bg-neutral-900/20 transition-colors">
+                          <td className="px-5 py-3.5 text-xs text-charcoal dark:text-neutral-200">{row.feature}</td>
                           <td className="px-5 py-3.5">{renderCell(row.lite)}</td>
                           <td className="px-5 py-3.5">{renderCell(row.core)}</td>
                           <td className="px-5 py-3.5 bg-[#FF5A00]/[0.02] border-x border-[#FF5A00]/5">{renderCell(row.plus)}</td>
@@ -182,10 +182,10 @@ export default function PricingPageContent() {
           </div>
 
           {/* Enterprise custom footer details */}
-          <div className="mt-12 bg-neutral-950 border border-neutral-900 rounded-3xl p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="mt-12 bg-white dark:bg-neutral-950 border border-border dark:border-neutral-900 rounded-3xl p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="space-y-1 text-center md:text-left">
-              <h3 className="text-base font-bold text-white">Need custom limits or custom integrations?</h3>
-              <p className="text-xs text-neutral-400 leading-relaxed max-w-lg">
+              <h3 className="text-base font-bold text-charcoal dark:text-white">Need custom limits or custom integrations?</h3>
+              <p className="text-xs text-medium-gray dark:text-neutral-400 leading-relaxed max-w-lg">
                 We design tailored high-volume API rate limits, custom SLA metrics, custom SSO setups, and dedicated redirect servers for corporations.
               </p>
             </div>
@@ -206,20 +206,20 @@ export default function PricingPageContent() {
       </section>
 
       {/* ── FAQ ── */}
-      <section className="py-20 bg-[#000000] border-t border-neutral-800/40">
+      <section className="py-20 bg-white dark:bg-[#000000] border-t border-border dark:border-neutral-800/40 transition-colors">
         <div className="max-w-3xl mx-auto px-6">
           <div className="text-center mb-12">
-            <h2 className="text-2xl md:text-[36px] font-serif font-extrabold tracking-tight text-white mb-3">
+            <h2 className="text-2xl md:text-[36px] font-serif font-extrabold tracking-tight text-charcoal dark:text-white mb-3">
               Frequently asked questions
             </h2>
-            <p className="text-[14px] text-neutral-400">
+            <p className="text-[14px] text-medium-gray dark:text-neutral-400">
               Still have questions?{' '}
               <Link href="/contact" className="text-[#FF5A00] hover:underline font-semibold">
                 Talk to us
               </Link>
             </p>
           </div>
-          <div className="divide-y divide-neutral-800">
+          <div className="divide-y divide-border dark:divide-neutral-850">
             {faqs.map((faq) => (
               <FaqItem key={faq.q} q={faq.q} a={faq.a} />
             ))}
@@ -228,15 +228,15 @@ export default function PricingPageContent() {
       </section>
 
       {/* ── FINAL CTA ── */}
-      <section className="py-24 bg-neutral-950 border-t border-neutral-800/40">
+      <section className="py-24 bg-light-gray dark:bg-neutral-950 border-t border-border dark:border-neutral-800/40 transition-colors">
         <div className="max-w-3xl mx-auto px-6 text-center">
           <span className="inline-block text-[10px] font-bold uppercase tracking-widest text-[#FF5A00] bg-[#FF5A00]/10 border border-[#FF5A00]/20 px-3 py-1 rounded-full mb-5">
             Get started
           </span>
-          <h2 className="text-3xl md:text-[44px] font-serif font-extrabold tracking-tight text-white mb-4 leading-tight">
+          <h2 className="text-3xl md:text-[44px] font-serif font-extrabold tracking-tight text-charcoal dark:text-white mb-4 leading-tight">
             Start free.<br />Upgrade when you're ready.
           </h2>
-          <p className="text-[15px] text-neutral-400 mb-8 max-w-md mx-auto">
+          <p className="text-[15px] text-medium-gray dark:text-neutral-400 mb-8 max-w-md mx-auto">
             No credit card. No commitment. Free plan takes 30 seconds. Your links will never stop working.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
@@ -249,7 +249,7 @@ export default function PricingPageContent() {
             </Link>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 px-8 py-4 border border-neutral-700 text-white hover:border-neutral-500 hover:bg-neutral-900 font-bold rounded-xl transition-all text-[14px]"
+              className="inline-flex items-center gap-2 px-8 py-4 border border-border dark:border-neutral-700 text-charcoal dark:text-white hover:border-neutral-500 hover:bg-neutral-100 dark:hover:bg-neutral-900 font-bold rounded-xl transition-all text-[14px]"
             >
               Talk to sales
             </Link>

@@ -38,7 +38,7 @@ export default function HomePage() {
   return (
     <div className="relative overflow-hidden antialiased">
       {/* Aceternity Spotlight Cursor Light */}
-      <Spotlight className="hidden md:block" />
+      <Spotlight className="hidden dark:md:block" />
 
       {/* Decorative SVG Glow + Noisy/Dithered Texture Background */}
       <div className="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
@@ -168,9 +168,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
       {/* Features Bento Grid (Pinterest / Masonry Style) */}
-      <section className="py-20 md:py-28 bg-[#000000] text-white relative overflow-hidden">
+      <section className="py-20 md:py-28 bg-white dark:bg-[#000000] text-charcoal dark:text-white border-t border-border dark:border-neutral-800/40 relative overflow-hidden transition-colors">
         {/* Glow Effects */}
         <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-[#FF5A00]/5 rounded-full blur-[120px] pointer-events-none"></div>
 
@@ -182,7 +181,7 @@ export default function HomePage() {
             <h2 className="text-3xl md:text-[44px] font-serif font-extrabold tracking-tight leading-[1.12] mt-4 mb-4">
               Smart redirection & edge intelligence
             </h2>
-            <p className="text-[15px] text-[#A3A3A3] leading-relaxed max-w-lg mx-auto">
+            <p className="text-[15px] text-medium-gray dark:text-[#A3A3A3] leading-relaxed max-w-lg mx-auto">
               Every link works smarter. Route traffic based on device OS, country, or app store with near-zero latency.
             </p>
           </div>
@@ -191,98 +190,98 @@ export default function HomePage() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
             
             {/* Tile 1: Dashboard Interactive Preview (Spanning 2 columns) */}
-            <div className="bg-[#080809] border border-neutral-800 rounded-3xl p-7 flex flex-col justify-between group hover:border-[#FF5A00]/30 transition-all duration-300 shadow-xl lg:col-span-2 overflow-hidden relative min-h-[380px]">
+            <div className="bg-card-bg border border-border dark:border-neutral-800 rounded-3xl p-7 flex flex-col justify-between group hover:border-[#FF5A00]/30 transition-all duration-300 shadow-xl lg:col-span-2 overflow-hidden relative min-h-[380px]">
               <div className="mb-4 relative z-10">
                 <span className="text-[10px] font-bold text-[#FF5A00] uppercase tracking-wider block mb-1">Unified Control</span>
-                <h3 className="text-[20px] font-extrabold text-white tracking-tight">Your Complete Link Hub</h3>
-                <p className="text-[13px] text-[#A3A3A3] mt-1 max-w-lg leading-relaxed">Create custom short links, design dynamic QR codes, and view real-time audience metrics on a clean dashboard built for simplicity.</p>
+                <h3 className="text-[20px] font-extrabold text-charcoal dark:text-white tracking-tight">Your Complete Link Hub</h3>
+                <p className="text-[13px] text-medium-gray dark:text-[#A3A3A3] mt-1 max-w-lg leading-relaxed">Create custom short links, design dynamic QR codes, and view real-time audience metrics on a clean dashboard built for simplicity.</p>
               </div>
               <div className="relative mt-3 h-[240px] overflow-hidden rounded-xl opacity-90 group-hover:opacity-100 transition-all duration-500 w-full">
                 <div className="pointer-events-none scale-[0.62] sm:scale-[0.72] md:scale-[0.78] lg:scale-[0.82] origin-top-left w-[130%]">
                   <DashboardMockup />
                 </div>
-                {/* Dark Gradient Fade from bottom */}
-                <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#080809] via-[#080809]/80 to-transparent pointer-events-none z-20"></div>
+                {/* Dark/Light Gradient Fade from bottom */}
+                <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white dark:from-[#080809] via-white/80 dark:via-[#080809]/80 to-transparent pointer-events-none z-20"></div>
               </div>
             </div>
 
             {/* Tile 2: Device Targeting */}
-            <div className="bg-[#080809] border border-neutral-800 rounded-3xl p-7 flex flex-col justify-between group hover:border-[#FF5A00]/30 transition-all duration-300 shadow-xl min-h-[380px]">
+            <div className="bg-card-bg border border-border dark:border-neutral-800 rounded-3xl p-7 flex flex-col justify-between group hover:border-[#FF5A00]/30 transition-all duration-300 shadow-xl min-h-[380px]">
               <div>
                 <span className="text-[10px] font-bold text-[#FF5A00] uppercase tracking-wider block mb-1">Smart Routing</span>
-                <h3 className="text-[18px] font-extrabold text-white mb-2 tracking-tight">Device Targeting</h3>
-                <p className="text-[13px] text-[#A3A3A3] leading-relaxed mb-6">
+                <h3 className="text-[18px] font-extrabold text-charcoal dark:text-white mb-2 tracking-tight">Device Targeting</h3>
+                <p className="text-[13px] text-medium-gray dark:text-[#A3A3A3] leading-relaxed mb-6">
                   Automatically send iOS users to App Store, Android users to Google Play, and desktop visitors to your main website.
                 </p>
               </div>
 
               {/* Visual Demo Box */}
-              <div className="space-y-2.5 bg-[#121215] border border-neutral-800/80 rounded-2xl p-4">
-                <div className="flex items-center justify-between text-[12px] bg-black/50 p-2.5 rounded-xl border border-white/[0.04]">
-                  <span className="flex items-center gap-2 font-medium text-neutral-200">iPhone OS</span>
+              <div className="space-y-2.5 bg-light-gray dark:bg-[#121215] border border-border dark:border-neutral-800/80 rounded-2xl p-4">
+                <div className="flex items-center justify-between text-[12px] bg-white dark:bg-black/50 p-2.5 rounded-xl border border-border dark:border-white/[0.04]">
+                  <span className="flex items-center gap-2 font-medium text-charcoal dark:text-neutral-200">iPhone OS</span>
                   <span className="text-[#FF5A00] font-mono text-[11px] font-bold">App Store →</span>
                 </div>
-                <div className="flex items-center justify-between text-[12px] bg-black/50 p-2.5 rounded-xl border border-white/[0.04]">
-                  <span className="flex items-center gap-2 font-medium text-neutral-200">Android OS</span>
-                  <span className="text-green-400 font-mono text-[11px] font-bold">Google Play →</span>
+                <div className="flex items-center justify-between text-[12px] bg-white dark:bg-black/50 p-2.5 rounded-xl border border-border dark:border-white/[0.04]">
+                  <span className="flex items-center gap-2 font-medium text-charcoal dark:text-neutral-200">Android OS</span>
+                  <span className="text-green-600 dark:text-green-400 font-mono text-[11px] font-bold">Google Play →</span>
                 </div>
-                <div className="flex items-center justify-between text-[12px] bg-black/50 p-2.5 rounded-xl border border-white/[0.04]">
-                  <span className="flex items-center gap-2 font-medium text-neutral-200">Desktop Web</span>
-                  <span className="text-blue-400 font-mono text-[11px] font-bold">Main Website →</span>
+                <div className="flex items-center justify-between text-[12px] bg-white dark:bg-black/50 p-2.5 rounded-xl border border-border dark:border-white/[0.04]">
+                  <span className="flex items-center gap-2 font-medium text-charcoal dark:text-neutral-200">Desktop Web</span>
+                  <span className="text-blue-600 dark:text-blue-400 font-mono text-[11px] font-bold">Main Website →</span>
                 </div>
               </div>
             </div>
 
             {/* Tile 3: Sub-50ms Zero Delay (Large Hero Card) */}
-            <div className="bg-[#080809] border border-neutral-800 rounded-3xl p-7 flex flex-col justify-between group hover:border-[#FF5A00]/30 transition-all duration-300 shadow-xl lg:col-span-2">
+            <div className="bg-card-bg border border-border dark:border-neutral-800 rounded-3xl p-7 flex flex-col justify-between group hover:border-[#FF5A00]/30 transition-all duration-300 shadow-xl lg:col-span-2">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
                 <div>
                   <span className="text-[10px] font-bold text-[#FF5A00] uppercase tracking-wider block mb-1">Global Edge Network</span>
-                  <h3 className="text-[20px] font-extrabold text-white tracking-tight">Near-Zero Redirection Lag</h3>
+                  <h3 className="text-[20px] font-extrabold text-charcoal dark:text-white tracking-tight">Near-Zero Redirection Lag</h3>
                 </div>
                 <div className="bg-[#FF5A00]/10 border border-[#FF5A00]/20 rounded-2xl px-4 py-2 text-right shrink-0">
                   <span className="text-2xl font-black text-[#FF5A00] font-mono block">42ms</span>
-                  <span className="text-[10px] text-neutral-400 font-bold uppercase">Average Global Latency</span>
+                  <span className="text-[10px] text-medium-gray dark:text-neutral-400 font-bold uppercase">Average Global Latency</span>
                 </div>
               </div>
-              <p className="text-[13.5px] text-[#A3A3A3] leading-relaxed mb-6 max-w-xl">
+              <p className="text-[13.5px] text-medium-gray dark:text-[#A3A3A3] leading-relaxed mb-6 max-w-xl">
                 Wyori processes redirects directly at the edge in over 280+ cities worldwide. Visitors get redirected instantly without annoying loading screens.
               </p>
 
               {/* Edge Node Response Meter */}
-              <div className="grid sm:grid-cols-3 gap-3 bg-[#121215] border border-neutral-800/80 rounded-2xl p-4">
-                <div className="bg-black/50 p-3 rounded-xl border border-white/[0.04]">
-                  <span className="text-[10px] text-neutral-400 font-bold block mb-1">US East (N. Virginia)</span>
-                  <span className="text-[14px] font-extrabold text-green-400 font-mono">18ms</span>
+              <div className="grid sm:grid-cols-3 gap-3 bg-light-gray dark:bg-[#121215] border border-border dark:border-neutral-800/80 rounded-2xl p-4">
+                <div className="bg-white dark:bg-black/50 p-3 rounded-xl border border-border dark:border-white/[0.04]">
+                  <span className="text-[10px] text-medium-gray dark:text-neutral-400 font-bold block mb-1">US East (N. Virginia)</span>
+                  <span className="text-[14px] font-extrabold text-green-600 dark:text-green-400 font-mono">18ms</span>
                 </div>
-                <div className="bg-black/50 p-3 rounded-xl border border-white/[0.04]">
-                  <span className="text-[10px] text-neutral-400 font-bold block mb-1">Europe (Frankfurt)</span>
-                  <span className="text-[14px] font-extrabold text-green-400 font-mono">24ms</span>
+                <div className="bg-white dark:bg-black/50 p-3 rounded-xl border border-border dark:border-white/[0.04]">
+                  <span className="text-[10px] text-medium-gray dark:text-neutral-400 font-bold block mb-1">Europe (Frankfurt)</span>
+                  <span className="text-[14px] font-extrabold text-green-600 dark:text-green-400 font-mono">24ms</span>
                 </div>
-                <div className="bg-black/50 p-3 rounded-xl border border-white/[0.04]">
-                  <span className="text-[10px] text-neutral-400 font-bold block mb-1">Asia (Mumbai)</span>
-                  <span className="text-[14px] font-extrabold text-green-400 font-mono">31ms</span>
+                <div className="bg-white dark:bg-black/50 p-3 rounded-xl border border-border dark:border-white/[0.04]">
+                  <span className="text-[10px] text-medium-gray dark:text-neutral-400 font-bold block mb-1">Asia (Mumbai)</span>
+                  <span className="text-[14px] font-extrabold text-green-600 dark:text-green-400 font-mono">31ms</span>
                 </div>
               </div>
             </div>
 
             {/* Tile 4: Geo Location Targeting */}
-            <div className="bg-[#080809] border border-neutral-800 rounded-3xl p-7 flex flex-col justify-between group hover:border-[#FF5A00]/30 transition-all duration-300 shadow-xl">
+            <div className="bg-card-bg border border-border dark:border-neutral-800 rounded-3xl p-7 flex flex-col justify-between group hover:border-[#FF5A00]/30 transition-all duration-300 shadow-xl">
               <div>
                 <span className="text-[10px] font-bold text-[#FF5A00] uppercase tracking-wider block mb-1">Geographic Routing</span>
-                <h3 className="text-[18px] font-extrabold text-white mb-2 tracking-tight">Geo Location Targeting</h3>
-                <p className="text-[13px] text-[#A3A3A3] leading-relaxed mb-6">
+                <h3 className="text-[18px] font-extrabold text-charcoal dark:text-white mb-2 tracking-tight">Geo Location Targeting</h3>
+                <p className="text-[13px] text-medium-gray dark:text-[#A3A3A3] leading-relaxed mb-6">
                   Route visitors to localized store pages or regional languages based on their IP location automatically.
                 </p>
               </div>
 
               {/* Geo Routing Pill Visuals */}
-              <div className="space-y-2.5 bg-[#121215] border border-neutral-800/80 rounded-2xl p-4">
-                <div className="bg-black/50 border border-white/10 px-3.5 py-2 rounded-xl text-[12px] font-mono text-white flex items-center justify-between">
+              <div className="space-y-2.5 bg-light-gray dark:bg-[#121215] border border-border dark:border-neutral-800/80 rounded-2xl p-4">
+                <div className="bg-white dark:bg-black/50 border border-border dark:border-white/10 px-3.5 py-2 rounded-xl text-[12px] font-mono text-charcoal dark:text-white flex items-center justify-between">
                   <span>India</span>
                   <span className="text-[#FF5A00] font-bold">in.store.com</span>
                 </div>
-                <div className="bg-black/50 border border-white/10 px-3.5 py-2 rounded-xl text-[12px] font-mono text-white flex items-center justify-between">
+                <div className="bg-white dark:bg-black/50 border border-border dark:border-white/10 px-3.5 py-2 rounded-xl text-[12px] font-mono text-charcoal dark:text-white flex items-center justify-between">
                   <span>USA</span>
                   <span className="text-[#FF5A00] font-bold">us.store.com</span>
                 </div>
@@ -290,47 +289,47 @@ export default function HomePage() {
             </div>
 
             {/* Tile 5: Mobile Deep Links */}
-            <div className="bg-[#080809] border border-neutral-800 rounded-3xl p-7 flex flex-col justify-between group hover:border-[#FF5A00]/30 transition-all duration-300 shadow-xl">
+            <div className="bg-card-bg border border-border dark:border-neutral-800 rounded-3xl p-7 flex flex-col justify-between group hover:border-[#FF5A00]/30 transition-all duration-300 shadow-xl">
               <div>
                 <span className="text-[10px] font-bold text-[#FF5A00] uppercase tracking-wider block mb-1">In-App Directing</span>
-                <h3 className="text-[18px] font-extrabold text-white mb-2 tracking-tight">Mobile Deep Links</h3>
-                <p className="text-[13.5px] text-[#A3A3A3] leading-relaxed mb-6">
+                <h3 className="text-[18px] font-extrabold text-charcoal dark:text-white mb-2 tracking-tight">Mobile Deep Links</h3>
+                <p className="text-[13.5px] text-medium-gray dark:text-[#A3A3A3] leading-relaxed mb-6">
                   Open installed mobile apps directly (like Instagram, YouTube, or Spotify) instead of generic web browsers.
                 </p>
               </div>
 
-              <div className="bg-[#121215] border border-neutral-800/80 rounded-2xl p-4 text-center">
+              <div className="bg-light-gray dark:bg-[#121215] border border-border dark:border-neutral-800/80 rounded-2xl p-4 text-center">
                 <span className="text-[12px] font-mono text-[#FF5A00] font-bold block mb-1">wyori.link/spotify</span>
-                <span className="text-[11px] text-neutral-400 block">Opens directly inside Spotify Mobile App</span>
+                <span className="text-[11px] text-medium-gray dark:text-neutral-400 block">Opens directly inside Spotify Mobile App</span>
               </div>
             </div>
 
             {/* Tile 6: Real-Time Analytics & Logs (Spanning 2 columns) */}
-            <div className="bg-[#080809] border border-neutral-800 rounded-3xl p-7 flex flex-col justify-between group hover:border-[#FF5A00]/30 transition-all duration-300 shadow-xl lg:col-span-2">
+            <div className="bg-card-bg border border-border dark:border-neutral-800 rounded-3xl p-7 flex flex-col justify-between group hover:border-[#FF5A00]/30 transition-all duration-300 shadow-xl lg:col-span-2">
               <div>
                 <span className="text-[10px] font-bold text-[#FF5A00] uppercase tracking-wider block mb-1">Live Telemetry</span>
-                <h3 className="text-[18px] font-extrabold text-white mb-2 tracking-tight">Real-Time Click Stream</h3>
-                <p className="text-[13.5px] text-[#A3A3A3] leading-relaxed mb-6">
+                <h3 className="text-[18px] font-extrabold text-charcoal dark:text-white mb-2 tracking-tight">Real-Time Click Stream</h3>
+                <p className="text-[13.5px] text-medium-gray dark:text-[#A3A3A3] leading-relaxed mb-6">
                   Watch live audience clicks stream into your dashboard. Breakdown referrer metrics, device OS types, and exact timestamps.
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-3 bg-[#121215] border border-neutral-800/80 rounded-2xl p-4">
-                <div className="bg-black/50 p-2.5 rounded-xl border border-white/[0.04]">
-                  <span className="text-[10px] text-neutral-400 block font-bold">Referrer</span>
-                  <span className="text-[12px] text-white font-mono font-bold">Twitter / X</span>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3 bg-light-gray dark:bg-[#121215] border border-border dark:border-neutral-800/80 rounded-2xl p-4">
+                <div className="bg-white dark:bg-black/50 p-2.5 rounded-xl border border-border dark:border-white/[0.04]">
+                  <span className="text-[10px] text-medium-gray dark:text-neutral-400 block font-bold">Referrer</span>
+                  <span className="text-[12px] text-charcoal dark:text-white font-mono font-bold">Twitter / X</span>
                 </div>
-                <div className="bg-black/50 p-2.5 rounded-xl border border-white/[0.04]">
-                  <span className="text-[10px] text-neutral-400 block font-bold">Device</span>
-                  <span className="text-[12px] text-white font-mono font-bold">macOS Web</span>
+                <div className="bg-white dark:bg-black/50 p-2.5 rounded-xl border border-border dark:border-white/[0.04]">
+                  <span className="text-[10px] text-medium-gray dark:text-neutral-400 block font-bold">Device</span>
+                  <span className="text-[12px] text-charcoal dark:text-white font-mono font-bold">macOS Web</span>
                 </div>
-                <div className="bg-black/50 p-2.5 rounded-xl border border-white/[0.04]">
-                  <span className="text-[10px] text-neutral-400 block font-bold">Country</span>
-                  <span className="text-[12px] text-white font-mono font-bold">India (IN)</span>
+                <div className="bg-white dark:bg-black/50 p-2.5 rounded-xl border border-border dark:border-white/[0.04]">
+                  <span className="text-[10px] text-medium-gray dark:text-neutral-400 block font-bold">Country</span>
+                  <span className="text-[12px] text-charcoal dark:text-white font-mono font-bold">India (IN)</span>
                 </div>
-                <div className="bg-black/40 p-2.5 rounded-xl border border-white/[0.04]">
-                  <span className="text-[10px] text-neutral-400 block font-bold">Status</span>
-                  <span className="text-[12px] text-green-400 font-mono font-bold">200 OK</span>
+                <div className="bg-white dark:bg-black/50 p-2.5 rounded-xl border border-border dark:border-white/[0.04]">
+                  <span className="text-[10px] text-medium-gray dark:text-neutral-400 block font-bold">Status</span>
+                  <span className="text-[12px] text-green-600 dark:text-green-400 font-mono font-bold">200 OK</span>
                 </div>
               </div>
             </div>
@@ -515,7 +514,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="pricing" className="py-16 md:py-24 bg-[#000000] border-t border-neutral-800/40">
+      <section id="pricing" className="py-16 md:py-24 bg-white dark:bg-[#000000] border-t border-border dark:border-neutral-800/40 transition-colors">
         <div className="max-w-7xl mx-auto px-6">
           <PricingSection />
         </div>
