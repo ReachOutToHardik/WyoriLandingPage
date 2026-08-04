@@ -41,6 +41,7 @@ export default function AdminDashboard() {
   const [waitlist, setWaitlist] = useState<WaitlistEntry[]>([])
   const [messages, setMessages] = useState<ContactMessage[]>([])
   const [isLoading, setIsLoading] = useState(false)
+  const [isMocked, setIsMocked] = useState(false)
   const [fetchError, setFetchError] = useState('')
 
   // Verify auth on mount if stored in session
@@ -79,6 +80,11 @@ export default function AdminDashboard() {
       if (waitlistRes.ok && messagesRes.ok) {
         setWaitlist(waitlistData.data || [])
         setMessages(messagesData.data || [])
+        if (waitlistData.mocked || messagesData.mocked) {
+          setIsMocked(true)
+        } else {
+          setIsMocked(false)
+        }
       } else {
         setFetchError('Failed to retrieve dashboard records. Please verify API configuration.')
       }
@@ -200,6 +206,17 @@ export default function AdminDashboard() {
           </div>
         </div>
 
+        {/* Warning Banner if Supabase keys missing */}
+        {isMocked && (
+          <div className="bg-amber-500/10 border border-amber-500/20 rounded-2xl p-4 text-amber-400 text-xs leading-relaxed flex items-start gap-3">
+            <ShieldAlert className="w-5 h-5 shrink-0 mt-0.5" />
+            <div>
+              <strong className="font-bold text-amber-300 block mb-0.5">Warning: Running in Simulated Memory Mode</strong>
+              Supabase environment variables (<code className="bg-black/50 px-1 py-0.5 rounded text-[11px] font-mono">NEXT_PUBLIC_SUPABASE_URL</code> & <code className="bg-black/50 px-1 py-0.5 rounded text-[11px] font-mono">NEXT_PUBLIC_SUPABASE_ANON_KEY</code>) are missing on your production host (Vercel). Data stored in memory resets whenever the server restarts. Add these keys to Vercel Project Settings to persist to Supabase permanently.
+            </div>
+          </div>
+        )}
+
         {/* Stats Blocks */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
           <div className="bg-[#080809] border border-neutral-900 rounded-2xl p-6 flex items-center justify-between shadow-sm">
@@ -225,12 +242,12 @@ export default function AdminDashboard() {
           <div className="bg-[#080809] border border-neutral-900 rounded-2xl p-6 flex items-center justify-between shadow-sm">
             <div className="space-y-1">
               <span className="text-[10px] font-bold text-neutral-500 uppercase tracking-widest">Database Connection</span>
-              <h3 className="text-base font-bold text-emerald-400 flex items-center gap-1.5 mt-1.5">
+              <h3 className={`text-base font-bold flex items-center gap-1.5 mt-1.5 ${isMocked ? 'text-amber-400' : 'text-emerald-400'}`}>
                 <Database className="w-4 h-4" />
-                <span>Active</span>
+                <span>{isMocked ? 'Simulated (In-Memory)' : 'Active (Supabase)'}</span>
               </h3>
             </div>
-            <div className="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-400">
+            <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${isMocked ? 'bg-amber-500/10 text-amber-400' : 'bg-emerald-500/10 text-emerald-400'}`}>
               <Database className="w-5 h-5" />
             </div>
           </div>
