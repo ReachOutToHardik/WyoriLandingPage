@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
       fallback: [
         {
           source: "/:slug",
-          destination: "https://go.wyori.app/:slug",
+          destination: "https://dashboard.wyori.app/:slug",
         },
       ],
     };
