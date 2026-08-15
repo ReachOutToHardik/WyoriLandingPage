@@ -5,8 +5,12 @@ const nextConfig: NextConfig = {
     return {
       // Fallback runs AFTER Next.js routing — only catches paths with no matching page
       // So /about, /pricing, /blog etc. are served normally by this app
-      // Unknown slugs like /abc123 get proxied to go.wyori.app which handles the redirect
+      // Unknown slugs like /abc123 or /abc123/click get proxied to dashboard.wyori.app
       fallback: [
+        {
+          source: "/:slug/:path*",
+          destination: "https://dashboard.wyori.app/:slug/:path*",
+        },
         {
           source: "/:slug",
           destination: "https://dashboard.wyori.app/:slug",
