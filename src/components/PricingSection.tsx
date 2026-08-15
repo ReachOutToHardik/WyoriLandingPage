@@ -30,7 +30,7 @@ const plans = [
     yearly: 0,
     cta: 'Start for free',
     ctaVariant: 'outline' as const,
-    href: '/coming-soon',
+    href: 'https://dashboard.wyori.app/signup',
     popularIn: [] as string[],
     features: [
       '50 short links / month',
@@ -50,7 +50,7 @@ const plans = [
     yearly: 249,
     cta: 'Get Core',
     ctaVariant: 'outline' as const,
-    href: '/coming-soon',
+    href: 'https://dashboard.wyori.app/signup',
     popularIn: ['monthly'] as string[],
     features: [
       '500 short links / month',
@@ -73,7 +73,7 @@ const plans = [
     yearly: 666,
     cta: 'Get Plus',
     ctaVariant: 'primary' as const,
-    href: '/coming-soon',
+    href: 'https://dashboard.wyori.app/signup',
     popularIn: ['yearly'] as string[],
     features: [
       '2,000 short links / month',
@@ -99,7 +99,7 @@ const plans = [
     yearly: 1666,
     cta: 'Get Max',
     ctaVariant: 'outline' as const,
-    href: '/coming-soon',
+    href: 'https://dashboard.wyori.app/signup',
     popularIn: [] as string[],
     features: [
       'Unlimited links',

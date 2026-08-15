@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation'
 
 export default function LoginPage() {
-  redirect('/coming-soon')
+  redirect('https://dashboard.wyori.app/login')
 }

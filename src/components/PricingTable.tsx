@@ -83,10 +83,10 @@ export default function PricingTable({ comparisonSections }: { comparisonSection
           <span className="text-[14px] font-bold text-neutral-800 dark:text-white">Ready to choose?</span>
         </div>
         <div className="flex gap-3">
-          <Link href="/signup" className="text-[11.5px] font-extrabold text-neutral-800 dark:text-white border border-neutral-355 dark:border-neutral-700 rounded-lg px-4 py-2 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-all bg-white dark:bg-[#070708]">Start free</Link>
-          <Link href="/signup" className="text-[11.5px] font-extrabold text-white bg-neutral-900 dark:bg-neutral-100 dark:text-black rounded-lg px-4 py-2 hover:opacity-90 transition-all">Get Core</Link>
-          <Link href="/signup" className="text-[11.5px] font-extrabold text-white bg-[#FF5A00] hover:bg-[#E65100] rounded-lg px-4 py-2 hover:opacity-90 transition-all">Get Plus</Link>
-          <Link href="/signup" className="text-[11.5px] font-extrabold text-white bg-neutral-900 dark:bg-neutral-100 dark:text-black rounded-lg px-4 py-2 hover:opacity-90 transition-all">Get Max</Link>
+          <a href="https://dashboard.wyori.app/signup" className="text-[11.5px] font-extrabold text-neutral-800 dark:text-white border border-neutral-355 dark:border-neutral-700 rounded-lg px-4 py-2 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-all bg-white dark:bg-[#070708]">Start free</a>
+          <a href="https://dashboard.wyori.app/signup" className="text-[11.5px] font-extrabold text-white bg-neutral-900 dark:bg-neutral-100 dark:text-black rounded-lg px-4 py-2 hover:opacity-90 transition-all">Get Core</a>
+          <a href="https://dashboard.wyori.app/signup" className="text-[11.5px] font-extrabold text-white bg-[#FF5A00] hover:bg-[#E65100] rounded-lg px-4 py-2 hover:opacity-90 transition-all">Get Plus</a>
+          <a href="https://dashboard.wyori.app/signup" className="text-[11.5px] font-extrabold text-white bg-neutral-900 dark:bg-neutral-100 dark:text-black rounded-lg px-4 py-2 hover:opacity-90 transition-all">Get Max</a>
         </div>
       </div>
     </div>

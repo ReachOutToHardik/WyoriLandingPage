@@ -29,13 +29,12 @@ export function InteractiveShortenerHero() {
 
   const handleShorten = (e: React.FormEvent) => {
     e.preventDefault()
-    if (!url) return
+    const targetUrl = url.trim() || PLACEHOLDERS[placeholderIdx]
     setLoading(true)
     setTimeout(() => {
-      setLoading(false)
-      const slug = Math.random().toString(36).substring(2, 7)
-      setShortened(`wyori.app/${slug}`)
-    }, 600)
+      const encoded = encodeURIComponent(targetUrl)
+      window.location.href = `https://dashboard.wyori.app/signup?url=${encoded}`
+    }, 300)
   }
 
   const handleCopy = () => {

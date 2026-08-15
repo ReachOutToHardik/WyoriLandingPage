@@ -106,18 +106,18 @@ export default function Header() {
               )}
             </button>
 
-            <Link
-              href="/coming-soon"
+            <a
+              href="https://dashboard.wyori.app/login"
               className="text-[13.5px] font-bold text-neutral-700 dark:text-neutral-200 px-4 py-2 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800/60 transition-all"
             >
               Log in
-            </Link>
-            <Link
-              href="/coming-soon"
+            </a>
+            <a
+              href="https://dashboard.wyori.app/signup"
               className="text-[13.5px] font-bold text-white px-5 py-2.5 rounded-xl bg-[#FF5A00] hover:bg-[#E65100] transition-all"
             >
               Get started
-            </Link>
+            </a>
           </div>
 
           <button
@@ -155,12 +155,12 @@ export default function Header() {
                   {theme === 'light' ? 'Dark Mode 🌙' : 'Light Mode ☀️'}
                 </button>
               </div>
-              <Link href="/coming-soon" onClick={() => setMobileOpen(false)} className="block text-[14px] font-bold text-center text-neutral-800 dark:text-white py-2 rounded-lg border border-neutral-200 dark:border-neutral-800">
+              <a href="https://dashboard.wyori.app/login" onClick={() => setMobileOpen(false)} className="block text-[14px] font-bold text-center text-neutral-800 dark:text-white py-2 rounded-lg border border-neutral-200 dark:border-neutral-800">
                 Log in
-              </Link>
-              <Link href="/coming-soon" onClick={() => setMobileOpen(false)} className="block text-[14px] font-bold text-center text-white py-2 rounded-lg bg-[#FF5A00]">
+              </a>
+              <a href="https://dashboard.wyori.app/signup" onClick={() => setMobileOpen(false)} className="block text-[14px] font-bold text-center text-white py-2 rounded-lg bg-[#FF5A00]">
                 Get started free
-              </Link>
+              </a>
             </div>
           </div>
         )}

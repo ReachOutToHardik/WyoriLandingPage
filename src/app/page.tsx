@@ -640,13 +640,13 @@ export default function HomePage() {
                 Join thousands of creators and teams who trust Wyori for their link management. Build custom branded URLs and track real-time analytics.
               </p>
               <div className="flex flex-wrap gap-3 pt-2">
-                <Link
-                  href="/coming-soon"
+                <a
+                  href="https://dashboard.wyori.app/signup"
                   className="px-6 py-3.5 bg-[#FF5A00] hover:bg-[#E65100] text-white font-bold rounded-xl text-xs flex items-center gap-1.5 transition-colors shadow-md hover:-translate-y-0.5"
                 >
                   <span>Start for free</span>
                   <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 16 16" stroke="currentColor" strokeWidth="2.5"><path d="M6 3l5 5-5 5"/></svg>
-                </Link>
+                </a>
 
                 <Link
                   href="#pricing"
