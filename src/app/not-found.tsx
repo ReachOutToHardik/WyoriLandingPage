@@ -146,7 +146,7 @@ export default function NotFound() {
           paddingTop: '24px',
           borderTop: '1px solid #1f1f23',
           display: 'flex',
-          justify: 'center',
+          justifyContent: 'center',
           gap: '20px',
           fontSize: '12px',
           color: '#71717a'
