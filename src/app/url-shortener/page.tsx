@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { CheckCircle, X, ChevronDown, Star, BarChart2, Globe, Lock, Zap, Link2, Users } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Free URL Shortener — Shorten, Brand & Track Links | Wyori',
+  title: 'Free URL Shortener  - Shorten, Brand & Track Links | Wyori',
   description: 'The best free URL shortener with custom domains, branded links, real-time click analytics, and QR codes. Better than Bitly. No account needed for first 5 links.',
   alternates: { canonical: 'https://wyori.app/url-shortener' },
   keywords: [
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     'url shortener india', 'custom short links', 'short url free',
   ],
   openGraph: {
-    title: 'Free URL Shortener — Shorten, Brand & Track Links | Wyori',
+    title: 'Free URL Shortener  - Shorten, Brand & Track Links | Wyori',
     description: 'Better than Bitly. Free URL shortener with custom domains, click analytics, QR codes, and team workspaces.',
     url: 'https://wyori.app/url-shortener',
     images: [{ url: '/og-image.png', width: 1200, height: 630 }],
@@ -60,7 +60,7 @@ const comparison = [
 
 const features = [
   { icon: BarChart2, title: 'Real-time click analytics', desc: 'See geo, device, browser, referrer, and time data for every click on every link you create.' },
-  { icon: Globe, title: 'Custom branded domains', desc: 'Use your own domain — go.yourbrand.com — instead of a generic short URL service domain.' },
+  { icon: Globe, title: 'Custom branded domains', desc: 'Use your own domain  - go.yourbrand.com  - instead of a generic short URL service domain.' },
   { icon: Link2, title: 'Custom slugs', desc: 'Choose exactly what appears after the slash. wyori.app/launch, wyori.app/insta, wyori.app/sale.' },
   { icon: Zap, title: 'Instant QR codes', desc: 'Every short link automatically generates a high-resolution QR code ready to use in print, slides, or ads.' },
   { icon: Lock, title: 'Password-protected links', desc: 'Gate sensitive destinations behind a password. Only people with the code can access the link.' },
@@ -70,9 +70,9 @@ const features = [
 const faqs = [
   { q: 'Is Wyori URL shortener free?', a: 'Yes. Wyori is completely free. You can shorten your first 5 links without even creating an account. The free plan includes click tracking, custom slugs, and QR code generation.' },
   { q: 'Can I use a custom domain with Wyori?', a: 'Yes. Wyori supports custom branded domains so your short links use your own domain. For example: go.yourbrand.com/promo instead of wyori.app/promo.' },
-  { q: 'How is Wyori different from Bitly?', a: 'Wyori offers more on the free plan than Bitly — custom slugs, real-time analytics, QR codes, and unlimited clicks. Bitly limits free users to 10 links/month and locks analytics behind a paid plan.' },
+  { q: 'How is Wyori different from Bitly?', a: 'Wyori offers more on the free plan than Bitly  - custom slugs, real-time analytics, QR codes, and unlimited clicks. Bitly limits free users to 10 links/month and locks analytics behind a paid plan.' },
   { q: 'Do Wyori short links ever expire?', a: 'No. Links on Wyori never expire. They stay active as long as your account is active. Free links are kept indefinitely.' },
-  { q: 'Can I track who clicks my links?', a: 'Yes. Every Wyori link includes real-time analytics — country, city, device (mobile vs desktop), browser, referrer source, and timestamp of each click.' },
+  { q: 'Can I track who clicks my links?', a: 'Yes. Every Wyori link includes real-time analytics  - country, city, device (mobile vs desktop), browser, referrer source, and timestamp of each click.' },
   { q: 'Is there a bulk URL shortener option?', a: 'Yes. Wyori supports bulk link creation via CSV upload and through the REST API, so you can shorten hundreds of links at once.' },
 ]
 
@@ -86,7 +86,7 @@ export default function URLShortenerPage() {
       <section className="py-24 md:py-32 bg-white dark:bg-[#030712]">
         <div className="max-w-5xl mx-auto px-6 text-center">
           <div className="inline-flex items-center gap-2 bg-[#FF5A00]/10 text-[#FF5A00] text-xs font-bold px-4 py-1.5 rounded-full mb-6 border border-[#FF5A00]/20">
-            <Star className="w-3.5 h-3.5" /> Free URL Shortener — No Signup Required
+            <Star className="w-3.5 h-3.5" /> Free URL Shortener  - No Signup Required
           </div>
           <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-gray-900 dark:text-white mb-5 leading-tight">
             Shorten links. Track every click.<br />
@@ -94,7 +94,7 @@ export default function URLShortenerPage() {
           </h1>
           <p className="text-lg text-gray-600 dark:text-neutral-400 max-w-2xl mx-auto mb-10 leading-relaxed">
             Free URL shortener with custom domains, real-time click analytics, QR codes, and team collaboration. 
-            Works better than Bitly — and it&apos;s free.
+            Works better than Bitly  - and it&apos;s free.
           </p>
 
           {/* Demo shortener */}
@@ -143,11 +143,11 @@ export default function URLShortenerPage() {
       {/* How it works */}
       <section className="py-20 bg-white dark:bg-[#030712]">
         <div className="max-w-5xl mx-auto px-6">
-          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-2">How to shorten a URL — 3 steps</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-2">How to shorten a URL  - 3 steps</h2>
           <p className="text-gray-500 dark:text-neutral-400 text-sm mb-10">Takes less than 30 seconds. No account needed for your first 5 links.</p>
           <div className="grid md:grid-cols-3 gap-6">
             {[
-              { n: '01', title: 'Paste your long URL', body: 'Drop any web address into Wyori — product pages, blog posts, social links, affiliate URLs, anything.' },
+              { n: '01', title: 'Paste your long URL', body: 'Drop any web address into Wyori  - product pages, blog posts, social links, affiliate URLs, anything.' },
               { n: '02', title: 'Customize your short link', body: 'Pick a custom slug (wyori.app/your-word), choose a branded domain, add tags, and set an optional password or expiration.' },
               { n: '03', title: 'Share and track clicks', body: 'Share your short link anywhere. Real-time click analytics show you who clicked, from where, on which device, and when.' },
             ].map((step) => (
@@ -223,7 +223,7 @@ export default function URLShortenerPage() {
               { title: 'Social media managers', body: 'Track which Instagram, Twitter, LinkedIn or TikTok posts drive the most traffic. One link per post, real-time analytics.' },
               { title: 'Email marketers', body: 'Shorten and track every link in your newsletters. See click-through rates per campaign and per audience segment.' },
               { title: 'Influencer marketing teams', body: 'Give each influencer a unique branded link. Compare performance side by side in your analytics dashboard.' },
-              { title: 'Product and growth teams', body: 'Create memorable launch links. Track conversions by source — paid ads, organic posts, DMs, and email.' },
+              { title: 'Product and growth teams', body: 'Create memorable launch links. Track conversions by source  - paid ads, organic posts, DMs, and email.' },
               { title: 'Affiliate marketers', body: 'Brand and track affiliate links. Replace ugly tracking URLs with clean branded links that drive more clicks.' },
               { title: 'Agencies and freelancers', body: 'Manage links for multiple clients from one dashboard. Use custom domains per client for white-label reporting.' },
             ].map((uc) => (

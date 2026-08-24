@@ -14,7 +14,7 @@ import { Spotlight } from '@/components/ui/Spotlight'
 import { InteractiveShortenerHero } from '@/components/InteractiveShortenerHero'
 
 export const metadata: Metadata = {
-  title: 'Wyori — Free URL Shortener, Link Tracker & Custom Branded Domains',
+  title: 'Wyori  - Free URL Shortener, Link Tracker & Custom Branded Domains',
   description: 'Free URL shortener with real-time link tracker analytics, custom branded domains, QR codes, and team workspaces. Better than Bitly. No signup needed to start.',
   alternates: { canonical: 'https://wyori.app' },
   keywords: [
@@ -550,7 +550,7 @@ export default function HomePage() {
               <h2 className="text-xl font-bold text-charcoal dark:text-white mb-4">The best free URL shortener for marketers, creators, and developers</h2>
               <p className="text-sm text-medium-gray dark:text-neutral-400 leading-relaxed mb-4">
                 Wyori is a <strong className="text-charcoal dark:text-white">free URL shortener</strong> that turns long, messy web addresses into clean, branded short links. 
-                Unlike basic URL shorteners, every Wyori link is also a <strong className="text-charcoal dark:text-white">link tracker</strong> — giving you real-time click data broken down by country, device, browser, and referral source.
+                Unlike basic URL shorteners, every Wyori link is also a <strong className="text-charcoal dark:text-white">link tracker</strong>  - giving you real-time click data broken down by country, device, browser, and referral source.
               </p>
               <p className="text-sm text-medium-gray dark:text-neutral-400 leading-relaxed">
                 Use your own <strong className="text-charcoal dark:text-white">custom domain</strong> so your short links say <em>go.yourbrand.com/sale</em> instead of a generic shortener domain. 
@@ -561,10 +561,10 @@ export default function HomePage() {
               <h2 className="text-xl font-bold text-charcoal dark:text-white mb-4">A link tracker that shows you exactly what&apos;s working</h2>
               <p className="text-sm text-medium-gray dark:text-neutral-400 leading-relaxed mb-4">
                 Most URL shorteners just make links shorter. Wyori&apos;s <strong className="text-charcoal dark:text-white">link tracker</strong> shows you who clicked, from where, on which device, 
-                and via which platform — Instagram, email, Google Ads, or direct. Compare campaigns side by side and know exactly what drives traffic.
+                and via which platform  - Instagram, email, Google Ads, or direct. Compare campaigns side by side and know exactly what drives traffic.
               </p>
               <p className="text-sm text-medium-gray dark:text-neutral-400 leading-relaxed">
-                Whether you&apos;re an <strong className="text-charcoal dark:text-white">affiliate marketer</strong>, social media manager, e-commerce brand, or indie creator — 
+                Whether you&apos;re an <strong className="text-charcoal dark:text-white">affiliate marketer</strong>, social media manager, e-commerce brand, or indie creator  - 
                 Wyori gives you Bitly-level features at zero cost. No credit card. No expiry. No upload limits.
               </p>
             </div>
@@ -665,9 +665,9 @@ export default function HomePage() {
           <div className="max-w-3xl mx-auto space-y-0 divide-y divide-border/60 dark:divide-neutral-800">
             {[
               { q: 'Is Wyori URL shortener free?', a: 'Yes. Wyori is completely free. You can shorten links without an account. The free plan includes click tracking, custom slugs, and QR codes with no link expiry ever.' },
-              { q: 'Is there a click limit on short links?', a: 'No. Every plan — including free — supports unlimited link clicks. Only the number of short links created per month is limited, never the traffic they receive.' },
+              { q: 'Is there a click limit on short links?', a: 'No. Every plan  - including free  - supports unlimited link clicks. Only the number of short links created per month is limited, never the traffic they receive.' },
               { q: 'How do custom domains work?', a: 'Point your domain CNAME to our redirect servers. SSL is provisioned automatically. Your branded domain like go.yourbrand.com/promo goes live in minutes.' },
-              { q: 'What does the link tracker show?', a: 'Country, city, device type (mobile/tablet/desktop), browser, OS, referrer source (Instagram, email, direct), and timestamp of each click — all in real time.' },
+              { q: 'What does the link tracker show?', a: 'Country, city, device type (mobile/tablet/desktop), browser, OS, referrer source (Instagram, email, direct), and timestamp of each click  - all in real time.' },
               { q: 'Do Wyori short links expire?', a: 'Never. Links on Wyori live forever. All previously created links stay active even if you downgrade to the free plan.' },
               { q: 'How is Wyori different from Bitly?', a: 'Wyori gives more on the free plan: unlimited clicks, custom slugs, real-time geo analytics, QR code export, and custom domains. Bitly restricts free users to 10 links/month and locks analytics behind paid plans.' },
               { q: 'Can I use Wyori to track marketing campaign links?', a: 'Yes. Add UTM parameters, track CTR per campaign, compare performance across social channels, and export click data as CSV.' },

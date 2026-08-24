@@ -18,10 +18,10 @@ const Bricolage = Bricolage_Grotesque({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Wyori — Short Links, Custom Domains & Click Analytics',
+    default: 'Wyori  - Short Links, Custom Domains & Click Analytics',
     template: '%s | Wyori',
   },
-  description: 'Shorten, brand, and track every link you share. Wyori gives you custom domains, real-time click analytics, QR codes, and team workspaces — all in one platform.',
+  description: 'Shorten, brand, and track every link you share. Wyori gives you custom domains, real-time click analytics, QR codes, and team workspaces  - all in one platform.',
   metadataBase: new URL('https://wyori.app'),
   keywords: [
     'url shortener',
@@ -61,13 +61,13 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: 'https://wyori.app',
     siteName: 'Wyori',
-    title: 'Wyori — Short Links, Custom Domains & Click Analytics',
+    title: 'Wyori  - Short Links, Custom Domains & Click Analytics',
     description: 'Shorten, brand, and track every link you share. Custom domains, real-time analytics, QR codes, and team workspaces.',
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Wyori - Link Management Platform' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Wyori — Short Links, Custom Domains & Click Analytics',
+    title: 'Wyori  - Short Links, Custom Domains & Click Analytics',
     description: 'Shorten, brand, and track every link you share. Custom domains, real-time analytics, QR codes, and team workspaces.',
     images: ['/og-image.png'],
     creator: '@wyoriapp',
