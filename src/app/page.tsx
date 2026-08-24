@@ -14,23 +14,30 @@ import { Spotlight } from '@/components/ui/Spotlight'
 import { InteractiveShortenerHero } from '@/components/InteractiveShortenerHero'
 
 export const metadata: Metadata = {
-  title: 'Wyori — Short Links That Drive Growth | URL Shortener & Link Management',
-  description: 'Create, share, and track branded short links that look professional and help you understand exactly who is clicking your content. Custom domains, real-time analytics, and team workspaces.',
+  title: 'Wyori — Free URL Shortener, Link Tracker & Custom Branded Domains',
+  description: 'Free URL shortener with real-time link tracker analytics, custom branded domains, QR codes, and team workspaces. Better than Bitly. No signup needed to start.',
   alternates: { canonical: 'https://wyori.app' },
   keywords: [
     'url shortener',
-    'link shortener',
-    'short links',
-    'branded links',
-    'custom domain short links',
-    'link analytics',
-    'click tracking',
     'free url shortener',
-    'best url shortener India',
+    'link tracker',
+    'link shortener',
+    'branded short links',
+    'custom domain url shortener',
+    'url shortener with analytics',
+    'bitly alternative',
+    'short link tracker',
+    'click tracker',
+    'link analytics',
+    'short url',
+    'custom short links',
+    'qr code generator',
+    'url shortener india',
+    'free link shortener',
+    'url shortener no signup',
     'link management platform',
-    'short url creator',
-    'branded short URLs',
-    'wyori',
+    'best url shortener 2025',
+    'shorten url free',
   ],
 }
 
@@ -514,6 +521,57 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* FAQ JSON-LD Schema for Google Rich Results */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: [
+              { '@type': 'Question', name: 'Is Wyori URL shortener free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Wyori is completely free. You can shorten links without an account. The free plan includes click tracking, custom slugs, and QR codes with no link expiry.' } },
+              { '@type': 'Question', name: 'Is there a click limit on short links?', acceptedAnswer: { '@type': 'Answer', text: 'No. Every plan including free supports unlimited link clicks. Only the number of links created per month is limited, not traffic.' } },
+              { '@type': 'Question', name: 'How do custom domains work?', acceptedAnswer: { '@type': 'Answer', text: 'Point your domain CNAME to Wyori redirect servers. SSL is provisioned automatically. Your branded domain like go.yourbrand.com goes live in minutes.' } },
+              { '@type': 'Question', name: 'What does the link tracker show?', acceptedAnswer: { '@type': 'Answer', text: 'Wyori link tracker shows: country, city, device type, browser, OS, referrer source (Instagram, email, direct), and timestamp of each click in real time.' } },
+              { '@type': 'Question', name: 'Do Wyori short links expire?', acceptedAnswer: { '@type': 'Answer', text: 'Never. Links on Wyori live forever and stay active even if you downgrade to the free plan.' } },
+              { '@type': 'Question', name: 'How is Wyori different from Bitly?', acceptedAnswer: { '@type': 'Answer', text: 'Wyori gives more on the free plan: unlimited clicks, custom slugs, real-time geo analytics, QR code export, and custom domains. Bitly restricts free users to 10 links/month and locks analytics to paid plans.' } },
+              { '@type': 'Question', name: 'Can I use Wyori to track links for marketing campaigns?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Add UTM parameters, track CTR per campaign, compare social channel performance, and export click data as CSV.' } },
+              { '@type': 'Question', name: 'Can I export link click analytics?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Plus, Max, and Enterprise plans support CSV export or programmatic access via REST API.' } },
+            ],
+          }),
+        }}
+      />
+
+      {/* SEO Text Section: URL Shortener & Link Tracker */}
+      <section className="py-16 md:py-20 border-t border-border dark:border-neutral-800/40 bg-white dark:bg-[#030712]">
+        <div className="max-w-4xl mx-auto px-6">
+          <div className="grid md:grid-cols-2 gap-12">
+            <div>
+              <h2 className="text-xl font-bold text-charcoal dark:text-white mb-4">The best free URL shortener for marketers, creators, and developers</h2>
+              <p className="text-sm text-medium-gray dark:text-neutral-400 leading-relaxed mb-4">
+                Wyori is a <strong className="text-charcoal dark:text-white">free URL shortener</strong> that turns long, messy web addresses into clean, branded short links. 
+                Unlike basic URL shorteners, every Wyori link is also a <strong className="text-charcoal dark:text-white">link tracker</strong> — giving you real-time click data broken down by country, device, browser, and referral source.
+              </p>
+              <p className="text-sm text-medium-gray dark:text-neutral-400 leading-relaxed">
+                Use your own <strong className="text-charcoal dark:text-white">custom domain</strong> so your short links say <em>go.yourbrand.com/sale</em> instead of a generic shortener domain. 
+                Every link comes with a <strong className="text-charcoal dark:text-white">QR code</strong> that updates automatically when you change the destination.
+              </p>
+            </div>
+            <div>
+              <h2 className="text-xl font-bold text-charcoal dark:text-white mb-4">A link tracker that shows you exactly what&apos;s working</h2>
+              <p className="text-sm text-medium-gray dark:text-neutral-400 leading-relaxed mb-4">
+                Most URL shorteners just make links shorter. Wyori&apos;s <strong className="text-charcoal dark:text-white">link tracker</strong> shows you who clicked, from where, on which device, 
+                and via which platform — Instagram, email, Google Ads, or direct. Compare campaigns side by side and know exactly what drives traffic.
+              </p>
+              <p className="text-sm text-medium-gray dark:text-neutral-400 leading-relaxed">
+                Whether you&apos;re an <strong className="text-charcoal dark:text-white">affiliate marketer</strong>, social media manager, e-commerce brand, or indie creator — 
+                Wyori gives you Bitly-level features at zero cost. No credit card. No expiry. No upload limits.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="pricing" className="py-16 md:py-24 bg-white dark:bg-[#000000] border-t border-border dark:border-neutral-800/40 transition-colors">
         <div className="max-w-7xl mx-auto px-6">
           <PricingSection />
@@ -597,29 +655,35 @@ export default function HomePage() {
       </section>
 
       {/* Expandable FAQs */}
-      <section className="py-16 md:py-24 bg-light-gray/40 border-t border-border">
+      <section className="py-16 md:py-24 bg-light-gray/40 border-t border-border dark:bg-white/[0.01] dark:border-neutral-800/40">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-12">
-            <h2 className="text-2xl md:text-[36px] font-serif font-extrabold tracking-tight text-charcoal">Frequently asked questions</h2>
+            <span className="text-[#FF5A00] font-bold text-[10px] uppercase tracking-wider bg-[#FF5A00]/5 px-3 py-1 rounded-full border border-[#FF5A00]/10">FAQ</span>
+            <h2 className="text-2xl md:text-[36px] font-serif font-extrabold tracking-tight text-charcoal dark:text-white mt-3">Frequently asked questions</h2>
+            <p className="text-sm text-medium-gray dark:text-neutral-400 mt-3 max-w-md mx-auto">Everything you need to know about Wyori URL shortener and link tracker.</p>
           </div>
-          <div className="space-y-0 divide-y divide-border/60">
+          <div className="max-w-3xl mx-auto space-y-0 divide-y divide-border/60 dark:divide-neutral-800">
             {[
-              { q: 'Is there a limit to how many clicks my links can receive?', a: 'No. Every single plan — including the free Lite tier — supports unlimited link clicks. We only limit the number of short links you can create per month.' },
-              { q: 'How do custom domains work with SSL?', a: 'Once you point your domain\'s CNAME to our redirect edge servers, we automatically provision and maintain a secure Let\'s Encrypt SSL certificate for you. Zero manual setup required.' },
-              { q: 'What happens to my links if I downgrade or cancel?', a: 'Your short URLs will never expire or be deleted. Even if you downgrade to the free Lite plan, all previously created links remain active and resolve globally.' },
-              { q: 'Can I export my link click analytics?', a: 'Yes. Plus, Max, and Enterprise plans support full data export in CSV format, or programmatically querying logs directly via our REST API.' },
+              { q: 'Is Wyori URL shortener free?', a: 'Yes. Wyori is completely free. You can shorten links without an account. The free plan includes click tracking, custom slugs, and QR codes with no link expiry ever.' },
+              { q: 'Is there a click limit on short links?', a: 'No. Every plan — including free — supports unlimited link clicks. Only the number of short links created per month is limited, never the traffic they receive.' },
+              { q: 'How do custom domains work?', a: 'Point your domain CNAME to our redirect servers. SSL is provisioned automatically. Your branded domain like go.yourbrand.com/promo goes live in minutes.' },
+              { q: 'What does the link tracker show?', a: 'Country, city, device type (mobile/tablet/desktop), browser, OS, referrer source (Instagram, email, direct), and timestamp of each click — all in real time.' },
+              { q: 'Do Wyori short links expire?', a: 'Never. Links on Wyori live forever. All previously created links stay active even if you downgrade to the free plan.' },
+              { q: 'How is Wyori different from Bitly?', a: 'Wyori gives more on the free plan: unlimited clicks, custom slugs, real-time geo analytics, QR code export, and custom domains. Bitly restricts free users to 10 links/month and locks analytics behind paid plans.' },
+              { q: 'Can I use Wyori to track marketing campaign links?', a: 'Yes. Add UTM parameters, track CTR per campaign, compare performance across social channels, and export click data as CSV.' },
+              { q: 'Can I export link click analytics?', a: 'Yes. Plus, Max, and Enterprise plans support full CSV data export or programmatic access via the REST API.' },
             ].map((faq) => (
-              <details key={faq.q} className="group py-4">
+              <details key={faq.q} className="group py-5">
                 <summary className="flex items-center justify-between cursor-pointer list-none">
-                  <h4 className="text-[14px] font-semibold text-charcoal pr-4">{faq.q}</h4>
-                  <span className="w-6.5 h-6.5 rounded-full bg-white border border-border group-open:bg-[#FF5A00] group-open:border-[#FF5A00] flex items-center justify-center shrink-0 transition-all">
+                  <h3 className="text-[14px] font-semibold text-charcoal dark:text-white pr-4">{faq.q}</h3>
+                  <span className="w-6 h-6 rounded-full bg-white dark:bg-neutral-900 border border-border dark:border-neutral-700 group-open:bg-[#FF5A00] group-open:border-[#FF5A00] flex items-center justify-center shrink-0 transition-all">
                     <svg className="w-3 h-3 text-medium-gray transition-transform group-open:rotate-45 group-open:text-white" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2">
                       <line x1="7" y1="2" x2="7" y2="12" />
                       <line x1="2" y1="7" x2="12" y2="7" />
                     </svg>
                   </span>
                 </summary>
-                <p className="text-[13px] text-medium-gray leading-relaxed mt-2 pr-8">{faq.a}</p>
+                <p className="text-[13px] text-medium-gray dark:text-neutral-400 leading-relaxed mt-3 pr-8">{faq.a}</p>
               </details>
             ))}
           </div>
@@ -672,3 +736,4 @@ export default function HomePage() {
     </div>
   )
 }
+
