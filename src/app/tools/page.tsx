@@ -21,15 +21,26 @@ import {
   Music,
   Gauge,
   Video,
-  Disc,
-  FileAudio,
 } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Free PDF & Audio Tools Suite — Browser-Based Utilities | Wyori',
+  title: 'Free Browser Tools Suite — Image, PDF & Audio Tools | Wyori',
   description:
-    '100% Free browser tools. PDF tools (Merge, Split, Convert) and Audio tools (Voice Recorder, Audio Trimmer, Volume Booster, Format Converter, Speed Changer). Zero file uploads, 100% private.',
+    '100% Free browser tools. Image compressor (exact KB sizes), PDF tools (Merge, Split, Convert), and Audio tools (Trimmer, Volume Booster, Extractor, Speed Changer). Zero file uploads, 100% private.',
+  alternates: { canonical: 'https://wyori.app/tools' },
 }
+
+const imageTools = [
+  { name: 'Image Compressor (Master)', desc: 'Compress JPG, PNG, and WebP images to exact target KB or MB limits.', href: '/tools/image-compressor', icon: ImageIcon, badge: 'Popular' },
+  { name: 'Compress to 20KB', desc: 'Govt exam portals, SSC, UPSC, and passport photo size reducer.', href: '/tools/compress-image-to-20kb', icon: FileImage, badge: 'High Intent' },
+  { name: 'Compress to 50KB', desc: 'Reduce photos to under 50KB for job applications, CVs, and visa forms.', href: '/tools/compress-image-to-50kb', icon: FileImage, badge: 'Popular' },
+  { name: 'Compress to 100KB', desc: 'Optimal web speed compressor for Shopify, blogs, and email marketing.', href: '/tools/compress-image-to-100kb', icon: FileImage },
+  { name: 'Compress to 200KB', desc: 'Balance high-resolution visual quality with fast page speeds.', href: '/tools/compress-image-to-200kb', icon: FileImage },
+  { name: 'Compress to 500KB', desc: 'Shrink massive camera photos to under 500KB with zero artifacting.', href: '/tools/compress-image-to-500kb', icon: FileImage },
+  { name: 'Compress to 1MB', desc: 'Reduce heavy 15MB+ camera photos to fit under 1MB limits.', href: '/tools/compress-image-to-1mb', icon: FileImage },
+  { name: 'Compress for Discord', desc: 'Shrink photos, art, and memes under Discord 8MB and 25MB limits.', href: '/tools/compress-image-for-discord', icon: ImageIcon, badge: 'Hot' },
+  { name: 'Compress for WhatsApp', desc: 'Send clear HD photos without WhatsApp compression blurring details.', href: '/tools/compress-image-for-whatsapp', icon: ImageIcon },
+]
 
 const pdfTools = [
   { name: 'Merge PDF', desc: 'Combine multiple PDF files into one single document in seconds.', href: '/tools/merge-pdf', icon: Layers, badge: 'Popular' },
@@ -46,13 +57,12 @@ const pdfTools = [
 
 const audioTools = [
   { name: 'Voice Recorder', desc: 'Record microphone audio directly in browser with waveform & save as MP3.', href: '/tools/voice-recorder', icon: Mic, badge: 'New' },
-  { name: 'Audio Trimmer', desc: 'Cut out parts of a track or trim silence off the ends of audio.', href: '/tools/audio-trimmer', icon: Scissors, badge: 'New' },
+  { name: 'Audio Trimmer', desc: 'Cut out parts of a track or trim silence off the ends of audio with precision.', href: '/tools/audio-trimmer', icon: Scissors, badge: 'Updated' },
   { name: 'Audio Extractor', desc: 'Upload a video file and rip the high quality MP3 audio track from it.', href: '/tools/audio-extractor', icon: Video },
-  { name: 'Volume Booster', desc: 'Increase the decibel volume level of quiet audio recordings.', href: '/tools/volume-booster', icon: Volume2 },
+  { name: 'Volume Booster', desc: 'Increase the decibel volume level of quiet audio recordings up to 300%.', href: '/tools/volume-booster', icon: Volume2 },
   { name: 'Audio Speed Changer', desc: 'Slow down or speed up audio tracks without changing pitch.', href: '/tools/audio-speed-changer', icon: Gauge },
   { name: 'Format Converter', desc: 'Convert WAV, OGG, M4A, and AAC files directly into MP3.', href: '/tools/audio-trimmer', icon: Music },
 ]
-
 
 export default function ToolsHubPage() {
   return (
@@ -67,16 +77,16 @@ export default function ToolsHubPage() {
             100% Free Browser Tools Suite
           </span>
           <h1 className="text-4xl md:text-6xl font-serif font-extrabold tracking-tight text-charcoal dark:text-white leading-tight">
-            PDF & Audio Tools for Everyone.<br />Zero Server Uploads. Total Privacy.
+            Image, PDF & Audio Tools.<br />Zero Server Uploads. Total Privacy.
           </h1>
           <p className="text-base md:text-lg text-medium-gray dark:text-neutral-400 max-w-2xl mx-auto leading-relaxed">
-            Manipulate PDFs and process audio tracks directly inside your web browser. Fast, secure, and completely free with no limits.
+            Compress images to exact KB limits, edit PDFs, and cut audio directly in your web browser. Fast, secure, and free with no limits.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-medium-gray dark:text-neutral-400 pt-2">
             <span className="flex items-center gap-1.5 font-semibold">
               <ShieldCheck className="w-4 h-4 text-[#FF5A00]" />
-              Zero Uploads (Local WebAssembly)
+              Zero Uploads (100% Client-Side)
             </span>
             <span className="flex items-center gap-1.5 font-semibold">
               <Zap className="w-4 h-4 text-[#FF5A00]" />
@@ -86,8 +96,62 @@ export default function ToolsHubPage() {
         </div>
       </section>
 
+      {/* Image Tools Section — HIGHEST PRIORITY */}
+      <section className="py-16 px-6 border-b border-border dark:border-neutral-800/40">
+        <div className="max-w-7xl mx-auto space-y-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <span className="text-[10px] font-bold uppercase tracking-widest text-[#FF5A00] bg-[#FF5A00]/10 px-3 py-1 rounded-full border border-[#FF5A00]/20 mb-2 inline-block">
+                Image Compression Suite
+              </span>
+              <h2 className="text-2xl md:text-4xl font-serif font-extrabold text-charcoal dark:text-white">
+                Image Compressors (Exact Target KB)
+              </h2>
+            </div>
+            <p className="text-xs text-medium-gray dark:text-neutral-400 max-w-md">
+              Compress JPG, PNG, and WebP to strict file size limits (20KB, 50KB, 100KB) with zero quality degradation. Perfect for exams, portals, and websites.
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {imageTools.map((tool) => {
+              const IconComponent = tool.icon
+              return (
+                <Link
+                  key={tool.name}
+                  href={tool.href}
+                  className="group relative bg-card-bg border border-border dark:border-neutral-800/80 hover:border-[#FF5A00]/40 rounded-2xl p-6 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="w-12 h-12 rounded-xl bg-light-gray dark:bg-white/[0.04] border border-border dark:border-white/[0.08] flex items-center justify-center group-hover:bg-[#FF5A00]/10 group-hover:border-[#FF5A00]/30 transition-colors">
+                        <IconComponent className="w-6 h-6 text-[#FF5A00]" />
+                      </div>
+                      {tool.badge && (
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF5A00] bg-[#FF5A00]/10 border border-[#FF5A00]/20 px-2.5 py-0.5 rounded-full">
+                          {tool.badge}
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="text-lg font-bold text-charcoal dark:text-white mb-2 group-hover:text-[#FF5A00] transition-colors">
+                      {tool.name}
+                    </h3>
+                    <p className="text-xs text-medium-gray dark:text-neutral-400 leading-relaxed mb-4">{tool.desc}</p>
+                  </div>
+
+                  <div className="flex items-center gap-1 text-xs font-bold text-[#FF5A00] group-hover:translate-x-1 transition-transform">
+                    <span>Compress image free</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </div>
+                </Link>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
       {/* PDF Tools Section */}
-      <section className="py-16 px-6">
+      <section className="py-16 px-6 border-b border-border dark:border-neutral-800/40 bg-light-gray/20 dark:bg-white/[0.01]">
         <div className="max-w-7xl mx-auto space-y-10">
           <div>
             <span className="text-[10px] font-bold uppercase tracking-widest text-[#FF5A00] bg-[#FF5A00]/10 px-3 py-1 rounded-full border border-[#FF5A00]/20 mb-2 inline-block">
@@ -136,14 +200,14 @@ export default function ToolsHubPage() {
       </section>
 
       {/* Audio Tools Section */}
-      <section className="py-16 px-6 bg-light-gray/30 dark:bg-white/[0.01] border-t border-border dark:border-neutral-800/40">
+      <section className="py-16 px-6">
         <div className="max-w-7xl mx-auto space-y-10">
           <div>
             <span className="text-[10px] font-bold uppercase tracking-widest text-[#FF5A00] bg-[#FF5A00]/10 px-3 py-1 rounded-full border border-[#FF5A00]/20 mb-2 inline-block">
-              MP3 & Audio Hustle
+              MP3 & Audio Studio
             </span>
             <h2 className="text-2xl md:text-4xl font-serif font-extrabold text-charcoal dark:text-white">
-              Audio Tools (Browser Web Audio API)
+              Audio Studio Tools
             </h2>
           </div>
 

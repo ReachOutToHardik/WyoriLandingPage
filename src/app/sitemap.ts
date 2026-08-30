@@ -30,6 +30,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/tools/audio-extractor`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${baseUrl}/tools/volume-booster`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${baseUrl}/tools/audio-speed-changer`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
+    { url: `${baseUrl}/tools/image-compressor`, lastModified: now, changeFrequency: 'weekly', priority: 0.95 },
+    { url: `${baseUrl}/tools/compress-image-to-20kb`, lastModified: now, changeFrequency: 'weekly', priority: 0.92 },
+    { url: `${baseUrl}/tools/compress-image-to-50kb`, lastModified: now, changeFrequency: 'weekly', priority: 0.92 },
+    { url: `${baseUrl}/tools/compress-image-to-100kb`, lastModified: now, changeFrequency: 'weekly', priority: 0.92 },
+    { url: `${baseUrl}/tools/compress-image-to-200kb`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${baseUrl}/tools/compress-image-to-500kb`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${baseUrl}/tools/compress-image-to-1mb`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
+    { url: `${baseUrl}/tools/compress-image-to-2mb`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
+    { url: `${baseUrl}/tools/compress-image-for-discord`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${baseUrl}/tools/compress-image-for-whatsapp`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
   ]
 
   // Feature pages — high priority
