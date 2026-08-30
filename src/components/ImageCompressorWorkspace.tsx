@@ -35,6 +35,10 @@ interface ImageCompressorWorkspaceProps {
   headingSubtitle?: string
   faqList?: { q: string; a: string }[]
   activeSlug?: string
+  overviewTitle?: string
+  overviewParagraphs?: string[]
+  specs?: { spec: string; required: string; wyori: string }[]
+  tips?: { title: string; desc: string }[]
 }
 
 const PRESET_SIZES = [
@@ -55,6 +59,10 @@ export default function ImageCompressorWorkspace({
   headingSubtitle = 'Compress JPG, PNG, and WebP images to exact target file sizes in seconds. 100% private in your browser, no upload limits.',
   faqList = [],
   activeSlug = '',
+  overviewTitle,
+  overviewParagraphs = [],
+  specs = [],
+  tips = [],
 }: ImageCompressorWorkspaceProps) {
   const [targetKB, setTargetKB] = useState<number>(initialTargetKB)
   const [customKBInput, setCustomKBInput] = useState<string>(String(initialTargetKB))
@@ -594,6 +602,78 @@ export default function ImageCompressorWorkspace({
               ))}
             </div>
           </div>
+
+                    {/* DEDICATED IN-DEPTH SEO GUIDE SECTION FOR RANKING #1 */}
+          {overviewParagraphs.length > 0 && (
+            <div className="space-y-10 border-b border-gray-100 dark:border-neutral-800/60 pb-16">
+              <div>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF5A00] bg-[#FF5A00]/10 px-3 py-1 rounded-full border border-[#FF5A00]/20 mb-2 inline-block">
+                  Official Guide & Specifications
+                </span>
+                <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-4">
+                  {overviewTitle || `Everything You Need to Know About ${headingTitle}`}
+                </h2>
+                <div className="space-y-4 text-sm text-gray-600 dark:text-neutral-300 leading-relaxed max-w-4xl">
+                  {overviewParagraphs.map((para, i) => (
+                    <p key={i}>{para}</p>
+                  ))}
+                </div>
+              </div>
+
+              {/* Specification Table */}
+              {specs.length > 0 && (
+                <div className="space-y-3">
+                  <h3 className="text-sm font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                    <Sliders className="w-4 h-4 text-[#FF5A00]" />
+                    <span>Quick Reference & Official Requirements</span>
+                  </h3>
+                  <div className="overflow-x-auto border border-gray-100 dark:border-neutral-800 rounded-2xl bg-white dark:bg-neutral-900 shadow-xs">
+                    <table className="w-full text-left text-xs border-collapse">
+                      <thead>
+                        <tr className="border-b border-gray-100 dark:border-neutral-800 bg-gray-50/50 dark:bg-neutral-800/40 text-gray-500 dark:text-neutral-400 font-bold uppercase tracking-wider text-[10px]">
+                          <th className="py-3 px-4">Parameter / Specification</th>
+                          <th className="py-3 px-4">Portal / Official Requirement</th>
+                          <th className="py-3 px-4 text-[#FF5A00]">Wyori Guarantee</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-gray-100 dark:divide-neutral-800/60">
+                        {specs.map((s, idx) => (
+                          <tr key={idx} className="hover:bg-gray-50/50 dark:hover:bg-neutral-800/30 transition-colors">
+                            <td className="py-3.5 px-4 font-bold text-gray-900 dark:text-white">{s.spec}</td>
+                            <td className="py-3.5 px-4 text-gray-600 dark:text-neutral-300">{s.required}</td>
+                            <td className="py-3.5 px-4 font-semibold text-[#FF5A00]">{s.wyori}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+
+              {/* Troubleshooting Tips */}
+              {tips.length > 0 && (
+                <div className="space-y-4">
+                  <h3 className="text-sm font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                    <CheckCircle className="w-4 h-4 text-emerald-500" />
+                    <span>How to Avoid Upload & Disqualification Rejections</span>
+                  </h3>
+                  <div className="grid md:grid-cols-3 gap-4">
+                    {tips.map((t, idx) => (
+                      <div key={idx} className="bg-white dark:bg-neutral-900 border border-gray-100 dark:border-neutral-800 rounded-2xl p-5 shadow-xs">
+                        <div className="font-bold text-gray-900 dark:text-white text-xs mb-1.5 flex items-center gap-1.5">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#FF5A00]" />
+                          <span>{t.title}</span>
+                        </div>
+                        <p className="text-xs text-gray-500 dark:text-neutral-400 leading-relaxed">
+                          {t.desc}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
 
           {/* Comprehensive Programmatic SEO Topic Cluster Links */}
           <div className="space-y-10">

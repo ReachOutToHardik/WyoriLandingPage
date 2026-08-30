@@ -70,6 +70,10 @@ export default function CompressImagePage() {
         headingSubtitle={config.pageSubtitle}
         faqList={config.faq}
         activeSlug={config.slug}
+        overviewTitle={config.overviewTitle}
+        overviewParagraphs={config.overviewParagraphs}
+        specs={config.specs}
+        tips={config.tips}
       />
     </>
   )
