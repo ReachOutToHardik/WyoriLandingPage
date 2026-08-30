@@ -38,6 +38,7 @@ interface ImageCompressorWorkspaceProps {
 }
 
 const PRESET_SIZES = [
+  { label: '10 KB', kb: 10, slug: 'compress-image-to-10kb' },
   { label: '20 KB', kb: 20, slug: 'compress-image-to-20kb' },
   { label: '50 KB', kb: 50, slug: 'compress-image-to-50kb' },
   { label: '100 KB', kb: 100, slug: 'compress-image-to-100kb' },
@@ -594,38 +595,115 @@ export default function ImageCompressorWorkspace({
             </div>
           </div>
 
-          {/* Popular Target Sizes Pillar Links */}
-          <div>
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-2">
-              Explore Popular Target Sizes
-            </h2>
-            <p className="text-gray-500 dark:text-neutral-400 text-sm mb-6">
-              Need a specific size requirement? Click any preset below to use dedicated optimization:
-            </p>
-            <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-3">
-              {[
-                { name: 'Compress to 20KB', desc: 'Govt exams, SSC, UPSC, passport', href: '/tools/compress-image-to-20kb' },
-                { name: 'Compress to 50KB', desc: 'Job applications, resume photos', href: '/tools/compress-image-to-50kb' },
-                { name: 'Compress to 100KB', desc: 'Shopify, email, web banners', href: '/tools/compress-image-to-100kb' },
-                { name: 'Compress to 200KB', desc: 'High-res web graphics', href: '/tools/compress-image-to-200kb' },
-                { name: 'Compress to 500KB', desc: 'Large camera photo reducer', href: '/tools/compress-image-to-500kb' },
-                { name: 'Compress to 1MB', desc: 'Email attachment thresholds', href: '/tools/compress-image-to-1mb' },
-                { name: 'Compress for Discord', desc: 'Fit under 8MB & 25MB limits', href: '/tools/compress-image-for-discord' },
-                { name: 'Compress for WhatsApp', desc: 'Send clear HD photos without blur', href: '/tools/compress-image-for-whatsapp' },
-              ].map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="bg-white dark:bg-neutral-900 border border-gray-100 dark:border-neutral-800 rounded-xl p-4 hover:border-[#FF5A00]/40 hover:shadow-xs transition-all group"
-                >
-                  <div className="font-bold text-gray-900 dark:text-white text-xs mb-1 group-hover:text-[#FF5A00] transition-colors">
-                    {link.name} →
-                  </div>
-                  <div className="text-[11px] text-gray-500 dark:text-neutral-400 leading-snug">
-                    {link.desc}
-                  </div>
-                </Link>
-              ))}
+          {/* Comprehensive Programmatic SEO Topic Cluster Links */}
+          <div className="space-y-10">
+            <div>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF5A00] bg-[#FF5A00]/10 px-3 py-1 rounded-full border border-[#FF5A00]/20 mb-2 inline-block">
+                SEO Cluster Directory
+              </span>
+              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-2">
+                Explore All Compression Targets & Formats
+              </h2>
+              <p className="text-gray-500 dark:text-neutral-400 text-sm">
+                Instant exact-size compression tools engineered for exam portals, visas, social platforms, and web development:
+              </p>
+            </div>
+
+            {/* Sub-cluster 1: By Target KB */}
+            <div className="space-y-3">
+              <h3 className="text-xs font-bold text-charcoal dark:text-white uppercase tracking-wider flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#FF5A00]" />
+                <span>Compress by Exact File Size</span>
+              </h3>
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5">
+                {[
+                  { name: 'Under 10 KB', href: '/tools/compress-image-to-10kb', desc: 'Signatures' },
+                  { name: 'Under 15 KB', href: '/tools/compress-image-to-15kb', desc: 'Exam portals' },
+                  { name: 'Under 20 KB', href: '/tools/compress-image-to-20kb', desc: 'Passports & SSC' },
+                  { name: 'Under 25 KB', href: '/tools/compress-image-to-25kb', desc: 'ID forms' },
+                  { name: 'Under 30 KB', href: '/tools/compress-image-to-30kb', desc: 'Admissions' },
+                  { name: 'Under 40 KB', href: '/tools/compress-image-to-40kb', desc: 'Application forms' },
+                  { name: 'Under 50 KB', href: '/tools/compress-image-to-50kb', desc: 'Job CV & Visas' },
+                  { name: 'Under 100 KB', href: '/tools/compress-image-to-100kb', desc: 'Web & Shopify' },
+                  { name: 'Under 200 KB', href: '/tools/compress-image-to-200kb', desc: 'Banners' },
+                  { name: 'Under 300 KB', href: '/tools/compress-image-to-300kb', desc: 'US & Schengen' },
+                  { name: 'Under 500 KB', href: '/tools/compress-image-to-500kb', desc: 'Camera photos' },
+                  { name: 'Under 1 MB', href: '/tools/compress-image-to-1mb', desc: 'Email uploads' },
+                ].map((l) => (
+                  <Link
+                    key={l.href}
+                    href={l.href}
+                    className="bg-white dark:bg-neutral-900 border border-gray-100 dark:border-neutral-800 rounded-xl p-3 hover:border-[#FF5A00]/40 transition-all group"
+                  >
+                    <div className="font-bold text-gray-900 dark:text-white text-xs group-hover:text-[#FF5A00] transition-colors">
+                      {l.name}
+                    </div>
+                    <div className="text-[10px] text-gray-500 dark:text-neutral-400 mt-0.5">
+                      {l.desc}
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            {/* Sub-cluster 2: Government Exams & Visa Portals */}
+            <div className="space-y-3">
+              <h3 className="text-xs font-bold text-charcoal dark:text-white uppercase tracking-wider flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-blue-500" />
+                <span>Exams, Portals & Identity Documents</span>
+              </h3>
+              <div className="grid sm:grid-cols-2 md:grid-cols-5 gap-3">
+                {[
+                  { name: 'SSC Photo & Sign', href: '/tools/compress-photo-for-ssc', desc: 'CGL, CHSL, MTS (20-50KB)' },
+                  { name: 'UPSC IAS / NDA', href: '/tools/compress-photo-for-upsc', desc: 'OTR portal compliant (20-300KB)' },
+                  { name: 'NEET NTA Portal', href: '/tools/compress-photo-for-neet', desc: 'Passport & postcard photos' },
+                  { name: 'Passport Size Photo', href: '/tools/compress-image-for-passport', desc: 'Passport Seva & US/UK Visa' },
+                  { name: 'Signature Reducer', href: '/tools/compress-signature', desc: 'Crop & compress to 10KB-20KB' },
+                ].map((l) => (
+                  <Link
+                    key={l.href}
+                    href={l.href}
+                    className="bg-white dark:bg-neutral-900 border border-gray-100 dark:border-neutral-800 rounded-xl p-3.5 hover:border-[#FF5A00]/40 transition-all group"
+                  >
+                    <div className="font-bold text-gray-900 dark:text-white text-xs group-hover:text-[#FF5A00] transition-colors mb-1">
+                      {l.name} →
+                    </div>
+                    <div className="text-[11px] text-gray-500 dark:text-neutral-400">
+                      {l.desc}
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            {/* Sub-cluster 3: Formats & Social Platforms */}
+            <div className="space-y-3">
+              <h3 className="text-xs font-bold text-charcoal dark:text-white uppercase tracking-wider flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                <span>Formats & Social Platforms</span>
+              </h3>
+              <div className="grid sm:grid-cols-2 md:grid-cols-5 gap-3">
+                {[
+                  { name: 'Compress JPG', href: '/tools/compress-jpg', desc: 'Lossless quality reduction in KB' },
+                  { name: 'Compress PNG', href: '/tools/compress-png', desc: 'Preserve 100% transparency' },
+                  { name: 'Compress WebP', href: '/tools/compress-webp', desc: 'Next-gen web performance' },
+                  { name: 'Discord Compressor', href: '/tools/compress-image-for-discord', desc: 'Fit under 8MB without Nitro' },
+                  { name: 'WhatsApp HD', href: '/tools/compress-image-for-whatsapp', desc: 'Send clear photos without blur' },
+                ].map((l) => (
+                  <Link
+                    key={l.href}
+                    href={l.href}
+                    className="bg-white dark:bg-neutral-900 border border-gray-100 dark:border-neutral-800 rounded-xl p-3.5 hover:border-[#FF5A00]/40 transition-all group"
+                  >
+                    <div className="font-bold text-gray-900 dark:text-white text-xs group-hover:text-[#FF5A00] transition-colors mb-1">
+                      {l.name} →
+                    </div>
+                    <div className="text-[11px] text-gray-500 dark:text-neutral-400">
+                      {l.desc}
+                    </div>
+                  </Link>
+                ))}
+              </div>
             </div>
           </div>
 

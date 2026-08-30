@@ -35,10 +35,14 @@ const imageTools = [
   { name: 'Compress to 20KB', desc: 'Govt exam portals, SSC, UPSC, and passport photo size reducer.', href: '/tools/compress-image-to-20kb', icon: FileImage, badge: 'High Intent' },
   { name: 'Compress to 50KB', desc: 'Reduce photos to under 50KB for job applications, CVs, and visa forms.', href: '/tools/compress-image-to-50kb', icon: FileImage, badge: 'Popular' },
   { name: 'Compress to 100KB', desc: 'Optimal web speed compressor for Shopify, blogs, and email marketing.', href: '/tools/compress-image-to-100kb', icon: FileImage },
-  { name: 'Compress to 200KB', desc: 'Balance high-resolution visual quality with fast page speeds.', href: '/tools/compress-image-to-200kb', icon: FileImage },
-  { name: 'Compress to 500KB', desc: 'Shrink massive camera photos to under 500KB with zero artifacting.', href: '/tools/compress-image-to-500kb', icon: FileImage },
-  { name: 'Compress to 1MB', desc: 'Reduce heavy 15MB+ camera photos to fit under 1MB limits.', href: '/tools/compress-image-to-1mb', icon: FileImage },
-  { name: 'Compress for Discord', desc: 'Shrink photos, art, and memes under Discord 8MB and 25MB limits.', href: '/tools/compress-image-for-discord', icon: ImageIcon, badge: 'Hot' },
+  { name: 'Compress Signature', desc: 'Crop and compress signatures to 10KB–20KB for online exam portals.', href: '/tools/compress-signature', icon: FileImage, badge: 'Top Exam Tool' },
+  { name: 'Passport Size Photo', desc: 'Meet exact 20KB–50KB passport & visa photo requirements.', href: '/tools/compress-image-for-passport', icon: FileImage, badge: 'High Intent' },
+  { name: 'SSC Photo & Sign', desc: 'CGL, CHSL, MTS photo (20-50KB) and signature (10-20KB) reducer.', href: '/tools/compress-photo-for-ssc', icon: FileImage },
+  { name: 'UPSC IAS / OTR', desc: 'Compress photo & signature (20-300KB) for UPSC portal compliance.', href: '/tools/compress-photo-for-upsc', icon: FileImage },
+  { name: 'Compress to 10KB', desc: 'Strict byte limit compressor for banking and state PSC forms.', href: '/tools/compress-image-to-10kb', icon: FileImage },
+  { name: 'Compress JPG Online', desc: 'Lossless quality JPEG size reduction directly in your browser.', href: '/tools/compress-jpg', icon: ImageIcon },
+  { name: 'Compress PNG Online', desc: 'Shrink transparent PNG files while preserving 100% alpha clarity.', href: '/tools/compress-png', icon: ImageIcon },
+  { name: 'Compress for Discord', desc: 'Shrink photos, art, and memes under Discord 8MB & 25MB limits.', href: '/tools/compress-image-for-discord', icon: ImageIcon, badge: 'Hot' },
   { name: 'Compress for WhatsApp', desc: 'Send clear HD photos without WhatsApp compression blurring details.', href: '/tools/compress-image-for-whatsapp', icon: ImageIcon },
 ]
 

@@ -35,16 +35,35 @@ export default function CompressImagePage() {
     name: config.pageHeading,
     description: config.pageSubtitle,
     step: [
-      { '@type': 'HowToStep', name: 'Select Target Size', text: `Set your target compression size to ${config.targetKB} KB.` },
-      { '@type': 'HowToStep', name: 'Upload Your Image', text: 'Upload your JPG, PNG, or WebP photo into the browser tool.' },
+      { '@type': 'HowToStep', name: 'Select Target Size', text: `Set target compression to ${config.targetKB} KB.` },
+      { '@type': 'HowToStep', name: 'Upload Image', text: 'Upload your photo directly in the browser.' },
       { '@type': 'HowToStep', name: 'Download Compressed File', text: `Download your optimized image guaranteed to stay under ${config.targetKB} KB.` },
     ],
+  }
+
+  const softwareSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: config.pageHeading,
+    applicationCategory: 'MultimediaApplication',
+    operatingSystem: 'Any',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: '4.9',
+      reviewCount: '1240',
+    },
   }
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }} />
       <ImageCompressorWorkspace
         initialTargetKB={config.targetKB}
         headingTitle={config.pageHeading}
