@@ -285,7 +285,7 @@ export default function AudioStudioWorkspace({
               className={`max-w-3xl mx-auto border-2 border-dashed rounded-3xl p-10 md:p-14 text-center transition-all relative cursor-pointer group shadow-xl ${
                 isDragging
                   ? 'border-[#FF5A00] bg-[#FF5A00]/5 scale-[1.01]'
-                  : 'border-border dark:border-neutral-700/80 hover:border-[#FF5A00] bg-white dark:bg-[#070b14]'
+                  : 'border-border dark:border-neutral-700/80 hover:border-[#FF5A00] bg-white dark:bg-[#000000]'
               }`}
             >
               <input
@@ -329,7 +329,7 @@ export default function AudioStudioWorkspace({
         /* STEP 2: PROFESSIONAL AUDIO STUDIO EDITOR (MATCHING WYORI DESIGN) */
         <section className="py-8 px-4 md:px-8 max-w-6xl mx-auto space-y-6 animate-in fade-in duration-250">
           {/* Studio Header Card */}
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 bg-white dark:bg-[#070b14] border border-border/80 dark:border-neutral-800/80 rounded-2xl p-4 md:p-5 shadow-sm">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 bg-white dark:bg-[#000000] border border-border/80 dark:border-neutral-800/80 rounded-2xl p-4 md:p-5 shadow-sm">
             {/* File Info */}
             <div className="flex items-center gap-3 min-w-0">
               <button
@@ -413,7 +413,7 @@ export default function AudioStudioWorkspace({
           </div>
 
           {/* MAIN WAVEFORM STUDIO CANVAS */}
-          <div className="bg-white dark:bg-[#070b14] border border-border/80 dark:border-neutral-800/80 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+          <div className="bg-white dark:bg-[#000000] border border-border/80 dark:border-neutral-800/80 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
             {audioUrl && (
               <WaveSurferTrimmer
                 audioUrl={audioUrl}
@@ -760,7 +760,7 @@ export default function AudioStudioWorkspace({
       {/* SUCCESS DOWNLOAD MODAL POP-UP */}
       {showSuccessModal && (
         <div className="fixed inset-0 bg-neutral-950/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#070b14] border border-border dark:border-neutral-800 max-w-lg w-full rounded-3xl p-8 text-center space-y-6 shadow-2xl relative animate-in fade-in zoom-in-95 duration-200">
+          <div className="bg-white dark:bg-[#000000] border border-border dark:border-neutral-800 max-w-lg w-full rounded-3xl p-8 text-center space-y-6 shadow-2xl relative animate-in fade-in zoom-in-95 duration-200">
             <button
               onClick={() => setShowSuccessModal(false)}
               className="absolute top-5 right-5 p-2 text-medium-gray hover:text-charcoal dark:hover:text-white rounded-xl hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"

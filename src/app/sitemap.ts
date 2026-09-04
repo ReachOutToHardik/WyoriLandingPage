@@ -12,8 +12,34 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/url-shortener`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
   ]
 
-  // Tool pages — high priority for programmatic SEO acquisition funnel
-  const toolPages: MetadataRoute.Sitemap = [
+  // Calculator & Converter tools (22 tools) — high intent SEO acquisition
+  const calculatorPages: MetadataRoute.Sitemap = [
+    { url: `${baseUrl}/tools/percentage-calculator`, lastModified: now, changeFrequency: 'weekly', priority: 0.93 },
+    { url: `${baseUrl}/tools/marks-percentage-calculator`, lastModified: now, changeFrequency: 'weekly', priority: 0.93 },
+    { url: `${baseUrl}/tools/cgpa-to-percentage-calculator`, lastModified: now, changeFrequency: 'weekly', priority: 0.93 },
+    { url: `${baseUrl}/tools/age-calculator`, lastModified: now, changeFrequency: 'weekly', priority: 0.93 },
+    { url: `${baseUrl}/tools/bmi-calculator`, lastModified: now, changeFrequency: 'weekly', priority: 0.93 },
+    { url: `${baseUrl}/tools/emi-calculator`, lastModified: now, changeFrequency: 'weekly', priority: 0.93 },
+    { url: `${baseUrl}/tools/home-loan-emi-calculator`, lastModified: now, changeFrequency: 'weekly', priority: 0.93 },
+    { url: `${baseUrl}/tools/car-loan-emi-calculator`, lastModified: now, changeFrequency: 'weekly', priority: 0.93 },
+    { url: `${baseUrl}/tools/personal-loan-emi-calculator`, lastModified: now, changeFrequency: 'weekly', priority: 0.93 },
+    { url: `${baseUrl}/tools/sip-calculator`, lastModified: now, changeFrequency: 'weekly', priority: 0.93 },
+    { url: `${baseUrl}/tools/fd-calculator`, lastModified: now, changeFrequency: 'weekly', priority: 0.93 },
+    { url: `${baseUrl}/tools/rd-calculator`, lastModified: now, changeFrequency: 'weekly', priority: 0.93 },
+    { url: `${baseUrl}/tools/ppf-calculator`, lastModified: now, changeFrequency: 'weekly', priority: 0.93 },
+    { url: `${baseUrl}/tools/simple-interest-calculator`, lastModified: now, changeFrequency: 'weekly', priority: 0.91 },
+    { url: `${baseUrl}/tools/compound-interest-calculator`, lastModified: now, changeFrequency: 'weekly', priority: 0.91 },
+    { url: `${baseUrl}/tools/gst-calculator`, lastModified: now, changeFrequency: 'weekly', priority: 0.93 },
+    { url: `${baseUrl}/tools/salary-calculator`, lastModified: now, changeFrequency: 'weekly', priority: 0.92 },
+    { url: `${baseUrl}/tools/gratuity-calculator`, lastModified: now, changeFrequency: 'weekly', priority: 0.92 },
+    { url: `${baseUrl}/tools/tip-calculator`, lastModified: now, changeFrequency: 'weekly', priority: 0.90 },
+    { url: `${baseUrl}/tools/discount-calculator`, lastModified: now, changeFrequency: 'weekly', priority: 0.90 },
+    { url: `${baseUrl}/tools/currency-converter`, lastModified: now, changeFrequency: 'weekly', priority: 0.92 },
+    { url: `${baseUrl}/tools/temperature-converter`, lastModified: now, changeFrequency: 'weekly', priority: 0.90 },
+  ]
+
+  // Image tools suite — programmatic SEO acquisition funnel
+  const imagePages: MetadataRoute.Sitemap = [
     { url: `${baseUrl}/tools`, lastModified: now, changeFrequency: 'weekly', priority: 0.95 },
     { url: `${baseUrl}/tools/image-compressor`, lastModified: now, changeFrequency: 'weekly', priority: 0.95 },
     { url: `${baseUrl}/tools/compress-image-to-10kb`, lastModified: now, changeFrequency: 'weekly', priority: 0.92 },
@@ -43,6 +69,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/tools/compress-photo-for-neet`, lastModified: now, changeFrequency: 'weekly', priority: 0.92 },
     { url: `${baseUrl}/tools/compress-image-for-email`, lastModified: now, changeFrequency: 'weekly', priority: 0.92 },
     { url: `${baseUrl}/tools/compress-image-for-instagram`, lastModified: now, changeFrequency: 'weekly', priority: 0.92 },
+  ]
+
+  // PDF & Audio suites
+  const documentAndAudioPages: MetadataRoute.Sitemap = [
     { url: `${baseUrl}/tools/merge-pdf`, lastModified: now, changeFrequency: 'monthly', priority: 0.88 },
     { url: `${baseUrl}/tools/split-pdf`, lastModified: now, changeFrequency: 'monthly', priority: 0.88 },
     { url: `${baseUrl}/tools/image-to-pdf`, lastModified: now, changeFrequency: 'monthly', priority: 0.88 },
@@ -60,48 +90,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/tools/audio-speed-changer`, lastModified: now, changeFrequency: 'monthly', priority: 0.88 },
   ]
 
-  // Feature pages — high priority
-  const featurePages: MetadataRoute.Sitemap = [
-    { url: `${baseUrl}/link-analytics`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
-    { url: `${baseUrl}/custom-domains`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
-    { url: `${baseUrl}/qr-code-generator`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${baseUrl}/bio-pages`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${baseUrl}/api-docs`, lastModified: now, changeFrequency: 'monthly', priority: 0.75 },
-    { url: `${baseUrl}/docs`, lastModified: now, changeFrequency: 'monthly', priority: 0.75 },
+  // Blog posts & guides
+  const blogPages: MetadataRoute.Sitemap = [
+    { url: `${baseUrl}/blog`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${baseUrl}/blog/why-branded-short-domains-matter-for-business`, lastModified: now, changeFrequency: 'monthly', priority: 0.75 },
+    { url: `${baseUrl}/blog/how-to-use-qr-codes-in-print-marketing`, lastModified: now, changeFrequency: 'monthly', priority: 0.75 },
+    { url: `${baseUrl}/blog/utm-parameters-complete-guide-for-marketers`, lastModified: now, changeFrequency: 'monthly', priority: 0.75 },
+    { url: `${baseUrl}/blog/link-tracking-vs-google-analytics`, lastModified: now, changeFrequency: 'monthly', priority: 0.75 },
+    { url: `${baseUrl}/blog/how-to-protect-links-with-passwords-and-expiry`, lastModified: now, changeFrequency: 'monthly', priority: 0.75 },
+    { url: `${baseUrl}/blog/free-url-shortener-no-sign-up-guide`, lastModified: now, changeFrequency: 'monthly', priority: 0.75 },
+    { url: `${baseUrl}/blog/top-link-management-strategies-for-agencies`, lastModified: now, changeFrequency: 'monthly', priority: 0.75 },
+    { url: `${baseUrl}/blog/how-to-fix-broken-links-without-losing-traffic`, lastModified: now, changeFrequency: 'monthly', priority: 0.75 },
+    { url: `${baseUrl}/blog/deep-linking-guide-for-mobile-apps`, lastModified: now, changeFrequency: 'monthly', priority: 0.75 },
   ]
 
-  // Content pages
-  const contentPages: MetadataRoute.Sitemap = [
-    { url: `${baseUrl}/blog`, lastModified: now, changeFrequency: 'daily', priority: 0.8 },
+  // Legal & informational pages
+  const infoPages: MetadataRoute.Sitemap = [
     { url: `${baseUrl}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${baseUrl}/contact`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
-  ]
-
-  // Legal pages
-  const legalPages: MetadataRoute.Sitemap = [
+    { url: `${baseUrl}/faq`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${baseUrl}/contact`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${baseUrl}/privacy`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${baseUrl}/terms`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${baseUrl}/security`, lastModified: now, changeFrequency: 'yearly', priority: 0.4 },
+    { url: `${baseUrl}/report-abuse`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
   ]
 
-  // Blog posts
-  const blogSlugs = [
-    'why-branded-links-get-more-clicks',
-    'complete-guide-qr-codes-2025',
-    'link-in-bio-strategy-instagram',
-    'utm-parameters-explained',
-    'url-shortener-comparison-2025',
-    'short-links-email-marketing',
-    'custom-domain-seo-benefits',
-    'link-analytics-beginners-guide',
-    'api-integration-guide',
-  ]
-
-  const blogEntries: MetadataRoute.Sitemap = blogSlugs.map((slug) => ({
-    url: `${baseUrl}/blog/${slug}`,
-    lastModified: now,
-    changeFrequency: 'monthly',
-    priority: 0.6,
-  }))
-
-  return [...corePages, ...toolPages, ...featurePages, ...contentPages, ...legalPages, ...blogEntries]
+  return [...corePages, ...calculatorPages, ...imagePages, ...documentAndAudioPages, ...blogPages, ...infoPages]
 }

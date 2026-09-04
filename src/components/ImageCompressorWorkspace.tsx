@@ -223,7 +223,7 @@ export default function ImageCompressorWorkspace({
 
       {/* MAIN COMPRESSOR WORKSPACE CARD */}
       <section className="py-6 px-4 md:px-8 max-w-5xl mx-auto">
-        <div className="bg-white dark:bg-[#070b14] border border-border/80 dark:border-neutral-800/80 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+        <div className="bg-white dark:bg-[#000000] border border-border/80 dark:border-neutral-800/80 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
 
           {/* TARGET SIZE SELECTION BAR */}
           <div className="space-y-3">
@@ -473,7 +473,7 @@ export default function ImageCompressorWorkspace({
       {/* BEFORE / AFTER COMPARISON MODAL */}
       {previewItem && (
         <div className="fixed inset-0 bg-neutral-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#070b14] border border-border dark:border-neutral-800 max-w-3xl w-full rounded-3xl p-6 md:p-8 space-y-5 shadow-2xl relative animate-in fade-in zoom-in-95 duration-200">
+          <div className="bg-white dark:bg-[#000000] border border-border dark:border-neutral-800 max-w-3xl w-full rounded-3xl p-6 md:p-8 space-y-5 shadow-2xl relative animate-in fade-in zoom-in-95 duration-200">
             <button
               onClick={() => setPreviewItem(null)}
               className="absolute top-5 right-5 p-2 text-medium-gray hover:text-charcoal dark:hover:text-white rounded-xl hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"

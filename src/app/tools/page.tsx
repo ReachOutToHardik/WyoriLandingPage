@@ -21,14 +21,50 @@ import {
   Music,
   Gauge,
   Video,
+  Percent,
+  Calendar,
+  Activity,
+  Landmark,
+  Receipt,
+  Wallet,
+  Coins,
+  Tag,
+  CircleDollarSign,
+  Thermometer,
 } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Free Browser Tools Suite — Image, PDF & Audio Tools | Wyori',
+  title: 'Free Browser Tools Suite — Calculators, Image, PDF & Audio Tools | Wyori',
   description:
-    '100% Free browser tools. Image compressor (exact KB sizes), PDF tools (Merge, Split, Convert), and Audio tools (Trimmer, Volume Booster, Extractor, Speed Changer). Zero file uploads, 100% private.',
+    '100% Free browser tools. Financial & mathematical calculators (Home Loan EMI, SIP, PPF, GST, Salary, Percentage, CGPA to %, Currency, BMI), Image compressor (exact KB sizes), PDF tools, and Audio studio. Zero file uploads, 100% private.',
   alternates: { canonical: 'https://wyori.app/tools' },
 }
+
+const calculatorTools = [
+  // High intent & Indian financial tools
+  { name: 'Home Loan EMI Calculator', desc: 'Calculate housing loan EMI, total interest, and prepayment savings for SBI, HDFC & ICICI.', href: '/tools/home-loan-emi-calculator', icon: Landmark, badge: 'High Intent' },
+  { name: 'SIP Calculator', desc: 'Calculate mutual fund monthly wealth compounding and potential returns across 5 to 25 years.', href: '/tools/sip-calculator', icon: Coins, badge: 'Popular' },
+  { name: 'Car Loan EMI Calculator', desc: 'Calculate auto loan EMI, down payment requirements, and total interest across 1 to 7 years.', href: '/tools/car-loan-emi-calculator', icon: Landmark, badge: 'Auto Finance' },
+  { name: 'Personal Loan EMI', desc: 'Compute monthly installments, processing fee, and total interest for unsecured loans.', href: '/tools/personal-loan-emi-calculator', icon: Landmark },
+  { name: 'FD Calculator', desc: 'Calculate Fixed Deposit guaranteed maturity value with quarterly compounding as per RBI standards.', href: '/tools/fd-calculator', icon: Landmark, badge: 'Guaranteed' },
+  { name: 'RD Calculator', desc: 'Calculate recurring deposit maturity and interest earned on disciplined monthly savings.', href: '/tools/rd-calculator', icon: Receipt },
+  { name: 'PPF Calculator', desc: 'Calculate 15-year Public Provident Fund sovereign maturity with 100% tax-free (EEE) status.', href: '/tools/ppf-calculator', icon: ShieldCheck, badge: 'Tax Free' },
+  { name: 'Gratuity Calculator', desc: 'Calculate statutory gratuity payout under Payment of Gratuity Act 1972 with ₹20 Lakh tax limit check.', href: '/tools/gratuity-calculator', icon: Wallet, badge: 'Official Act' },
+  { name: 'Marks Percentage Calculator', desc: 'Convert 10th and 12th board exam scores (CBSE, ICSE, State) into percentage and division.', href: '/tools/marks-percentage-calculator', icon: Percent, badge: '10th / 12th' },
+  { name: 'CGPA to Percentage', desc: 'Convert 10-point CGPA into percentage using official CBSE formula (CGPA × 9.5) and engineering rules.', href: '/tools/cgpa-to-percentage-calculator', icon: Percent, badge: 'CBSE × 9.5' },
+  { name: 'GST Calculator', desc: 'Add or remove Goods and Services Tax (GST) with 5%, 12%, 18%, 28% slab splits.', href: '/tools/gst-calculator', icon: Receipt, badge: 'Tax' },
+  { name: 'Percentage Calculator', desc: 'Compute percentage of numbers, percent change, markups, and fractional differences.', href: '/tools/percentage-calculator', icon: Percent, badge: 'Popular' },
+  { name: 'Salary Calculator', desc: 'Convert pay across hourly wage, daily, weekly, bi-weekly, monthly, and annual terms.', href: '/tools/salary-calculator', icon: Wallet, badge: 'Career' },
+  { name: 'Age Calculator', desc: 'Calculate exact chronological age in years, months, days, hours, and next birthday countdown.', href: '/tools/age-calculator', icon: Calendar, badge: 'Official Use' },
+  { name: 'BMI Calculator', desc: 'Calculate Body Mass Index (BMI) with metric and imperial units & healthy weight ranges.', href: '/tools/bmi-calculator', icon: Activity, badge: 'Health' },
+  { name: 'Currency Converter', desc: 'Live mid-market foreign exchange rates for 35+ global sovereign currencies.', href: '/tools/currency-converter', icon: CircleDollarSign, badge: 'Live Rates' },
+  { name: 'Simple Interest Calculator', desc: 'Calculate simple interest, principal, rate, time, and maturity with formula SI = (P × R × T) / 100.', href: '/tools/simple-interest-calculator', icon: Percent },
+  { name: 'Compound Interest Calculator', desc: 'Calculate exponential compound interest across daily, monthly, quarterly, and annual intervals.', href: '/tools/compound-interest-calculator', icon: Sparkles, badge: 'Compounding' },
+  { name: 'Discount Calculator', desc: 'Compute sale prices, total dollars saved, stacked promo codes, and post-tax checkout cost.', href: '/tools/discount-calculator', icon: Tag, badge: 'Shopping' },
+  { name: 'Tip Calculator', desc: 'Calculate restaurant bill tips, split checks between friends, and round up totals.', href: '/tools/tip-calculator', icon: Coins },
+  { name: 'Temperature Converter', desc: 'Instant synchronous conversion between Celsius (°C), Fahrenheit (°F), Kelvin, and Rankine.', href: '/tools/temperature-converter', icon: Thermometer },
+  { name: 'General Loan EMI', desc: 'Calculate equated monthly installments and view amortization table for any general loan.', href: '/tools/emi-calculator', icon: Landmark },
+]
 
 const imageTools = [
   { name: 'Image Compressor (Master)', desc: 'Compress JPG, PNG, and WebP images to exact target KB or MB limits.', href: '/tools/image-compressor', icon: ImageIcon, badge: 'Popular' },
@@ -81,10 +117,10 @@ export default function ToolsHubPage() {
             100% Free Browser Tools Suite
           </span>
           <h1 className="text-4xl md:text-6xl font-serif font-extrabold tracking-tight text-charcoal dark:text-white leading-tight">
-            Image, PDF & Audio Tools.<br />Zero Server Uploads. Total Privacy.
+            Calculators, Image, PDF & Audio Tools.<br />Zero Server Uploads. Total Privacy.
           </h1>
           <p className="text-base md:text-lg text-medium-gray dark:text-neutral-400 max-w-2xl mx-auto leading-relaxed">
-            Compress images to exact KB limits, edit PDFs, and cut audio directly in your web browser. Fast, secure, and free with no limits.
+            Financial & loan calculators, exact KB image compressors, PDF utilities, and audio editors running locally in your browser. Fast, secure, and free forever.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-medium-gray dark:text-neutral-400 pt-2">
@@ -100,8 +136,62 @@ export default function ToolsHubPage() {
         </div>
       </section>
 
-      {/* Image Tools Section — HIGHEST PRIORITY */}
+      {/* Calculators & Converters Section */}
       <section className="py-16 px-6 border-b border-border dark:border-neutral-800/40">
+        <div className="max-w-7xl mx-auto space-y-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <span className="text-[10px] font-bold uppercase tracking-widest text-[#FF5A00] bg-[#FF5A00]/10 px-3 py-1 rounded-full border border-[#FF5A00]/20 mb-2 inline-block">
+                Financial & Mathematical Suite (22 Tools)
+              </span>
+              <h2 className="text-2xl md:text-4xl font-serif font-extrabold text-charcoal dark:text-white">
+                Calculators & Financial Converters
+              </h2>
+            </div>
+            <p className="text-xs text-medium-gray dark:text-neutral-400 max-w-md">
+              Instant client-side calculators for Home Loan EMI, SIP investments, PPF, GST, exam marks %, CGPA to %, and currency exchange.
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {calculatorTools.map((tool) => {
+              const IconComponent = tool.icon
+              return (
+                <Link
+                  key={tool.name}
+                  href={tool.href}
+                  className="group relative bg-card-bg border border-border dark:border-neutral-800/80 hover:border-[#FF5A00]/40 rounded-2xl p-6 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="w-12 h-12 rounded-xl bg-light-gray dark:bg-white/[0.04] border border-border dark:border-white/[0.08] flex items-center justify-center group-hover:bg-[#FF5A00]/10 group-hover:border-[#FF5A00]/30 transition-colors">
+                        <IconComponent className="w-6 h-6 text-[#FF5A00]" />
+                      </div>
+                      {tool.badge && (
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF5A00] bg-[#FF5A00]/10 border border-[#FF5A00]/20 px-2.5 py-0.5 rounded-full">
+                          {tool.badge}
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="text-lg font-bold text-charcoal dark:text-white mb-2 group-hover:text-[#FF5A00] transition-colors">
+                      {tool.name}
+                    </h3>
+                    <p className="text-xs text-medium-gray dark:text-neutral-400 leading-relaxed mb-4">{tool.desc}</p>
+                  </div>
+
+                  <div className="flex items-center gap-1 text-xs font-bold text-[#FF5A00] group-hover:translate-x-1 transition-transform">
+                    <span>Calculate free</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </div>
+                </Link>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Image Tools Section */}
+      <section className="py-16 px-6 border-b border-border dark:border-neutral-800/40 bg-light-gray/20 dark:bg-white/[0.01]">
         <div className="max-w-7xl mx-auto space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
@@ -155,7 +245,7 @@ export default function ToolsHubPage() {
       </section>
 
       {/* PDF Tools Section */}
-      <section className="py-16 px-6 border-b border-border dark:border-neutral-800/40 bg-light-gray/20 dark:bg-white/[0.01]">
+      <section className="py-16 px-6 border-b border-border dark:border-neutral-800/40">
         <div className="max-w-7xl mx-auto space-y-10">
           <div>
             <span className="text-[10px] font-bold uppercase tracking-widest text-[#FF5A00] bg-[#FF5A00]/10 px-3 py-1 rounded-full border border-[#FF5A00]/20 mb-2 inline-block">
