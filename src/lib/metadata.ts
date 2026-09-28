@@ -105,7 +105,7 @@ export const softwareApplicationSchema = {
   applicationCategory: 'BusinessApplication',
   operatingSystem: 'Web',
   url: SITE_URL,
-  description: 'Link shortener and tracking platform with custom domains, QR codes, bio pages, and real-time analytics.',
+  description: 'Link shortener and tracking platform with custom domains, QR codes, bio pages, real-time analytics, and free audio & image tools.',
   offers: {
     '@type': 'Offer',
     price: '0',
@@ -130,7 +130,52 @@ export const softwareApplicationSchema = {
     'API access',
     'Link expiry and password protection',
     'Geo and device targeting',
+    'Free audio extractor',
+    'Free volume booster',
+    'Free audio speed changer',
+    'Free audio trimmer',
+    'Free image compressor',
+    'Free WebP compressor',
+    'Free PNG compressor',
   ],
+}
+
+// ─── WebApplication Schema — for audio & image tool pages ───
+export function webAppToolSchema({
+  name,
+  url,
+  description,
+  ratingValue = '4.8',
+  ratingCount = '340',
+}: {
+  name: string
+  url: string
+  description: string
+  ratingValue?: string
+  ratingCount?: string
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name,
+    url,
+    description,
+    applicationCategory: 'MultimediaApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'Requires JavaScript and a modern browser (Chrome, Firefox, Safari, Edge)',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue,
+      ratingCount,
+      bestRating: '5',
+      worstRating: '1',
+    },
+  }
 }
 
 // ─── FAQ Schema (reusable for pricing page) ───

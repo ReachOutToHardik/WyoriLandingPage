@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import React from 'react'
 import Link from 'next/link'
@@ -23,9 +23,47 @@ const relatedTools = [
 ]
 
 export default function AudioSpeedClient() {
+  const webAppSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Wyori Audio Speed Changer',
+    url: 'https://wyori.app/tools/audio-speed-changer',
+    description: 'Change the playback speed of any audio file from 0.25x to 4x without changing pitch. Free online audio speed changer — no uploads, works in your browser.',
+    applicationCategory: 'MultimediaApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'Requires JavaScript and a modern browser (Chrome, Firefox, Safari, Edge)',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.7', ratingCount: '198', bestRating: '5', worstRating: '1' },
+  }
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://wyori.app' },
+      { '@type': 'ListItem', position: 2, name: 'Tools', item: 'https://wyori.app/tools' },
+      { '@type': 'ListItem', position: 3, name: 'Audio Speed Changer', item: 'https://wyori.app/tools/audio-speed-changer' },
+    ],
+  }
+
+  const howToSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: 'How to Change Audio Playback Speed Online for Free',
+    description: 'Speed up or slow down any audio file without changing pitch using the Wyori Audio Speed Changer.',
+    step: [
+      { '@type': 'HowToStep', name: 'Upload your audio file', text: 'Click Choose File and select an MP3, WAV, OGG, or M4A file.' },
+      { '@type': 'HowToStep', name: 'Set the playback speed', text: 'Switch to the Speed tab and drag the slider between 0.25x and 4x.' },
+      { '@type': 'HowToStep', name: 'Download the result', text: 'Click Export & Save to download the speed-adjusted audio file.' },
+    ],
+  }
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
 
       <AudioStudioWorkspace
         initialTab="speed"

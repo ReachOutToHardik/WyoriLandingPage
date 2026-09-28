@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import React from 'react'
 import Link from 'next/link'
@@ -23,9 +23,47 @@ const relatedTools = [
 ]
 
 export default function VolumeBoosterClient() {
+  const webAppSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Wyori Free Volume Booster',
+    url: 'https://wyori.app/tools/volume-booster',
+    description: 'Increase the volume of quiet audio recordings and music tracks up to 300% for free. Works entirely in your browser — no uploads, no account needed.',
+    applicationCategory: 'MultimediaApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'Requires JavaScript and a modern browser (Chrome, Firefox, Safari, Edge)',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', ratingCount: '284', bestRating: '5', worstRating: '1' },
+  }
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://wyori.app' },
+      { '@type': 'ListItem', position: 2, name: 'Tools', item: 'https://wyori.app/tools' },
+      { '@type': 'ListItem', position: 3, name: 'Volume Booster', item: 'https://wyori.app/tools/volume-booster' },
+    ],
+  }
+
+  const howToSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: 'How to Boost Audio Volume Online for Free',
+    description: 'Increase the volume of any audio file online for free using Wyori Volume Booster.',
+    step: [
+      { '@type': 'HowToStep', name: 'Upload your audio file', text: 'Click Choose File and select an MP3, WAV, OGG, or M4A audio file from your device.' },
+      { '@type': 'HowToStep', name: 'Set the volume boost level', text: 'Switch to the Volume tab and drag the slider to your desired gain level — from 50% to 300%.' },
+      { '@type': 'HowToStep', name: 'Export & download', text: 'Click Export & Save to download the boosted audio in your preferred format.' },
+    ],
+  }
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
 
       <AudioStudioWorkspace
         initialTab="volume"

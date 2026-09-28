@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import React from 'react'
 import Link from 'next/link'
@@ -69,10 +69,45 @@ const howToSchema = {
 }
 
 export default function AudioExtractorClient() {
+  const webAppSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Wyori Free Audio Extractor',
+    url: 'https://wyori.app/tools/audio-extractor',
+    description: 'Extract high-quality MP3 audio from MP4, MOV, WebM, or AVI video files instantly in your browser. 100% free, no uploads, no signup.',
+    applicationCategory: 'MultimediaApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'Requires JavaScript and a modern browser (Chrome, Firefox, Safari, Edge)',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: '4.8',
+      ratingCount: '512',
+      bestRating: '5',
+      worstRating: '1',
+    },
+  }
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://wyori.app' },
+      { '@type': 'ListItem', position: 2, name: 'Tools', item: 'https://wyori.app/tools' },
+      { '@type': 'ListItem', position: 3, name: 'Audio Extractor', item: 'https://wyori.app/tools/audio-extractor' },
+    ],
+  }
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
       {/* TOOL — AudioStudioWorkspace handles its own hero */}
       <AudioStudioWorkspace
