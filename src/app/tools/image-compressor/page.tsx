@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import ImageCompressorWorkspace from '@/components/ImageCompressorWorkspace'
 
 export const metadata: Metadata = {
-  title: 'Free Online Image Compressor — Compress to Exact KB or MB | Wyori',
+  title: 'Free Online Image Compressor — Compress to Exact KB or MB',
   description:
     'Compress JPG, PNG, and WebP images to exact target sizes (20KB, 50KB, 100KB, 200KB, 1MB). 100% private in your browser, zero uploads, no file limits.',
   keywords: [
@@ -18,11 +18,11 @@ export const metadata: Metadata = {
     'image compressor to 50kb',
     'image compressor to 20kb',
   ],
-  alternates: { canonical: 'https://wyori.app/tools/image-compressor' },
+  alternates: { canonical: 'https://www.wyori.app/tools/image-compressor' },
   openGraph: {
-    title: 'Free Online Image Compressor — Compress to Exact KB | Wyori',
+    title: 'Free Online Image Compressor — Compress to Exact KB',
     description: 'Compress JPG, PNG, WebP to exact target sizes. 100% private in your browser.',
-    url: 'https://wyori.app/tools/image-compressor',
+    url: 'https://www.wyori.app/tools/image-compressor',
     siteName: 'Wyori',
     type: 'website',
   },

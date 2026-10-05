@@ -5,7 +5,7 @@ import { RechartsAnalyticsGraph } from '@/components/RechartsAnalyticsGraph'
 export const metadata: Metadata = {
   title: 'Link Analytics — Real-Time Click Tracking & Insights',
   description: 'Track every click on your short links with real-time analytics. Geographic data, device breakdown, referrer tracking, UTM parameters, and exportable reports.',
-  alternates: { canonical: 'https://wyori.app/link-analytics' },
+  alternates: { canonical: 'https://www.wyori.app/link-analytics' },
   keywords: [
     'link analytics', 'click tracking', 'url analytics', 'link click counter',
     'short link analytics', 'link performance tracking', 'click analytics dashboard',

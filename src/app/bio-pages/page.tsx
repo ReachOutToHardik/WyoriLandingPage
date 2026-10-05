@@ -4,7 +4,7 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: 'Bio Pages — Link in Bio Builder for Creators',
   description: 'Create beautiful link-in-bio pages for Instagram, TikTok, Twitter, and YouTube. Custom themes, click analytics, unlimited links. Free bio page builder.',
-  alternates: { canonical: 'https://wyori.app/bio-pages' },
+  alternates: { canonical: 'https://www.wyori.app/bio-pages' },
   keywords: [
     'link in bio', 'bio page builder', 'linktree alternative', 'free link in bio',
     'instagram bio link', 'tiktok bio link', 'link in bio tool',

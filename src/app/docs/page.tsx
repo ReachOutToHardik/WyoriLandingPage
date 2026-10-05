@@ -4,7 +4,7 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: 'Documentation — Getting Started with Wyori',
   description: 'Complete documentation for Wyori. Learn how to create short links, set up custom domains, integrate the API, manage teams, and use analytics.',
-  alternates: { canonical: 'https://wyori.app/docs' },
+  alternates: { canonical: 'https://www.wyori.app/docs' },
 }
 
 const sections = [

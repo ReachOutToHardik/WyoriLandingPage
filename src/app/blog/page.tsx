@@ -4,7 +4,7 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: 'Blog — Link Management Tips, Updates & Guides',
   description: 'Learn about link management, URL shortening best practices, marketing strategies, and Wyori product updates. Tips for creators, marketers, and teams.',
-  alternates: { canonical: 'https://wyori.app/blog' },
+  alternates: { canonical: 'https://www.wyori.app/blog' },
   keywords: [
     'link management blog', 'url shortener tips', 'short link best practices',
     'link marketing strategy', 'qr code tips', 'link analytics guide',

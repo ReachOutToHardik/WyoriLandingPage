@@ -166,7 +166,7 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Metadata {
   return {
-    title: 'Blog | Wyori',
+    title: 'Blog',
     description: 'Read the latest from the Wyori blog.',
   }
 }

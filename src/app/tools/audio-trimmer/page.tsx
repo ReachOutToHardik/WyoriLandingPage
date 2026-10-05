@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import AudioTrimmerClient from "./client"
 
 export const metadata: Metadata = {
-  title: 'Free Audio Trimmer Online — Cut, Crop & Trim MP3 Audio in Seconds | Wyori',
+  title: 'Free Audio Trimmer Online — Cut, Crop & Trim MP3 Audio in Seconds',
   description: 'Trim, cut, or crop any audio file online for free — MP3, WAV, OGG, FLAC. No upload, no signup, instant results. Works 100% in your browser. Start trimming →',
   keywords: [
     'audio trimmer online',
@@ -52,21 +52,21 @@ export const metadata: Metadata = {
     'free online audio trimmer',
   ],
   openGraph: {
-    title: 'Free Online Audio Trimmer — Cut & Crop MP3, WAV, OGG | Wyori',
+    title: 'Free Online Audio Trimmer — Cut & Crop MP3, WAV, OGG',
     description: 'Trim, cut, and crop audio files online for free. Works in your browser, no server uploads, no signup.',
-    url: 'https://wyori.app/tools/audio-trimmer',
+    url: 'https://www.wyori.app/tools/audio-trimmer',
     type: 'website',
     siteName: 'Wyori',
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Audio Trimmer Online - Wyori' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Free Audio Trimmer Online — Cut & Crop MP3 Audio | Wyori',
+    title: 'Free Audio Trimmer Online — Cut & Crop MP3 Audio',
     description: 'Trim audio online free. Cut MP3, WAV, OGG instantly in browser. No signup needed.',
     images: ['/og-image.png'],
     creator: '@wyoriapp',
   },
-  alternates: { canonical: 'https://wyori.app/tools/audio-trimmer' },
+  alternates: { canonical: 'https://www.wyori.app/tools/audio-trimmer' },
 }
 
 export default function AudioTrimmerPage() {

@@ -4,7 +4,7 @@ import PricingPageContent from './page-content'
 export const metadata: Metadata = {
   title: 'Pricing — Choose Your Link Management Plan',
   description: 'Pricing plans for Wyori. Get started with 50 links per month free, or upgrade for custom domains, real-time analytics, and advanced team workspaces.',
-  alternates: { canonical: 'https://wyori.app/pricing' },
+  alternates: { canonical: 'https://www.wyori.app/pricing' },
   keywords: [
     'url shortener pricing', 'link tracker plans', 'branded link domain cost',
     'cheap url shortener', 'bitly pricing alternative', 'dub.co free plan comparison',

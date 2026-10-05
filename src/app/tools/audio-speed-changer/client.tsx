@@ -27,7 +27,7 @@ export default function AudioSpeedClient() {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
     name: 'Wyori Audio Speed Changer',
-    url: 'https://wyori.app/tools/audio-speed-changer',
+    url: 'https://www.wyori.app/tools/audio-speed-changer',
     description: 'Change the playback speed of any audio file from 0.25x to 4x without changing pitch. Free online audio speed changer — no uploads, works in your browser.',
     applicationCategory: 'MultimediaApplication',
     operatingSystem: 'Any',
@@ -40,9 +40,9 @@ export default function AudioSpeedClient() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://wyori.app' },
-      { '@type': 'ListItem', position: 2, name: 'Tools', item: 'https://wyori.app/tools' },
-      { '@type': 'ListItem', position: 3, name: 'Audio Speed Changer', item: 'https://wyori.app/tools/audio-speed-changer' },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.wyori.app' },
+      { '@type': 'ListItem', position: 2, name: 'Tools', item: 'https://www.wyori.app/tools' },
+      { '@type': 'ListItem', position: 3, name: 'Audio Speed Changer', item: 'https://www.wyori.app/tools/audio-speed-changer' },
     ],
   }
 

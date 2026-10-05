@@ -285,7 +285,7 @@ export default function DashboardMockup() {
                   {[
                     { slug: '/mywebsite', dest: 'https://www.radicwebs.tech', clicks: '142' },
                     { slug: '/setup', dest: 'https://docs.wyori.app/setup', clicks: '89' },
-                    { slug: '/pricing', dest: 'https://wyori.app/pricing', clicks: '54' },
+                    { slug: '/pricing', dest: 'https://www.wyori.app/pricing', clicks: '54' },
                   ].map((l) => (
                     <div key={l.slug} className="flex items-center justify-between py-1 border-b border-border/30 dark:border-white/[0.04] last:border-0">
                       <div>

@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import AudioSpeedClient from "./client"
 
 export const metadata: Metadata = {
-  title: 'Audio Speed Changer Online — Speed Up or Slow Down Audio Free (0.25x–4x) | Wyori',
+  title: 'Audio Speed Changer Online — Speed Up or Slow Down Audio Free (0.25x–4x)',
   description: 'Change audio playback speed from 0.25x to 4x without pitch change — free, no upload, no signup. Works on MP3, WAV, OGG in your browser instantly. Try free →',
   keywords: [
     'audio speed changer',
@@ -56,21 +56,21 @@ export const metadata: Metadata = {
     'speed adjuster',
   ],
   openGraph: {
-    title: 'Free Audio Speed Changer Online — 0.25x to 4x Without Pitch Change | Wyori',
+    title: 'Free Audio Speed Changer Online — 0.25x to 4x Without Pitch Change',
     description: 'Change audio playback speed from 0.25x to 4x without pitch change. 100% free, works in browser, no signup.',
-    url: 'https://wyori.app/tools/audio-speed-changer',
+    url: 'https://www.wyori.app/tools/audio-speed-changer',
     type: 'website',
     siteName: 'Wyori',
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Audio Speed Changer Online - Wyori' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Audio Speed Changer — Speed Up or Slow Down Audio Free | Wyori',
+    title: 'Audio Speed Changer — Speed Up or Slow Down Audio Free',
     description: 'Change audio speed 0.25x–4x without pitch shift. Free, browser-based, no signup.',
     images: ['/og-image.png'],
     creator: '@wyoriapp',
   },
-  alternates: { canonical: 'https://wyori.app/tools/audio-speed-changer' },
+  alternates: { canonical: 'https://www.wyori.app/tools/audio-speed-changer' },
 }
 
 export default function AudioSpeedChangerPage() {

@@ -34,10 +34,10 @@ import {
 } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Free Browser Tools Suite — Calculators, Image, PDF & Audio Tools | Wyori',
+  title: 'Free Browser Tools Suite — Calculators, Image, PDF & Audio Tools',
   description:
     '100% Free browser tools. Financial & mathematical calculators (Home Loan EMI, SIP, PPF, GST, Salary, Percentage, CGPA to %, Currency, BMI), Image compressor (exact KB sizes), PDF tools, and Audio studio. Zero file uploads, 100% private.',
-  alternates: { canonical: 'https://wyori.app/tools' },
+  alternates: { canonical: 'https://www.wyori.app/tools' },
 }
 
 const calculatorTools = [

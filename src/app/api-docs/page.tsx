@@ -4,7 +4,7 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: 'Developer API — RESTful API & TypeScript SDK',
   description: 'Integrate Wyori into your apps with our RESTful API and TypeScript SDK. Full documentation, key management, webhooks, rate limiting, and code examples.',
-  alternates: { canonical: 'https://wyori.app/api-docs' },
+  alternates: { canonical: 'https://www.wyori.app/api-docs' },
   keywords: [
     'url shortener api', 'link shortener api', 'short link api',
     'url shortening api', 'link management api', 'api to shorten urls',

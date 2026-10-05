@@ -2,20 +2,20 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'Free QR Code Generator with Analytics — Dynamic QR Codes & Scan Tracking | Wyori',
+  title: 'Free QR Code Generator with Analytics — Dynamic QR Codes & Scan Tracking',
   description: 'Generate dynamic QR codes with real-time scan analytics for free. Track scans by location, device, and time. Custom colors, logos, SVG/PNG download. No signup to start →',
-  alternates: { canonical: 'https://wyori.app/qr-code-generator' },
+  alternates: { canonical: 'https://www.wyori.app/qr-code-generator' },
   openGraph: {
-    title: 'Free QR Code Generator with Analytics — Dynamic QR Codes | Wyori',
+    title: 'Free QR Code Generator with Analytics — Dynamic QR Codes',
     description: 'Create dynamic QR codes with real-time analytics. Update destinations anytime. Free, no signup needed.',
-    url: 'https://wyori.app/qr-code-generator',
+    url: 'https://www.wyori.app/qr-code-generator',
     type: 'website',
     siteName: 'Wyori',
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Free QR Code Generator with Analytics - Wyori' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Free QR Code Generator with Analytics | Wyori',
+    title: 'Free QR Code Generator with Analytics',
     description: 'Dynamic QR codes with scan analytics. Custom logos, colors. Free.',
     images: ['/og-image.png'],
     creator: '@wyoriapp',

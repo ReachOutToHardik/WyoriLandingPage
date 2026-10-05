@@ -8,11 +8,11 @@ export const metadata: Metadata = {
   title: config.metaTitle,
   description: config.metaDescription,
   keywords: config.keywords,
-  alternates: { canonical: `https://wyori.app/tools/${config.slug}` },
+  alternates: { canonical: `https://www.wyori.app/tools/${config.slug}` },
   openGraph: {
     title: config.metaTitle,
     description: config.metaDescription,
-    url: `https://wyori.app/tools/${config.slug}`,
+    url: `https://www.wyori.app/tools/${config.slug}`,
     siteName: 'Wyori',
     type: 'website',
   },

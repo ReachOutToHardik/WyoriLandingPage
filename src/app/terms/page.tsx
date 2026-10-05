@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Terms of Service',
   description: 'Wyori Terms of Service. Read our terms governing the use of the Wyori link management platform.',
-  alternates: { canonical: 'https://wyori.app/terms' },
+  alternates: { canonical: 'https://www.wyori.app/terms' },
 }
 
 export default function TermsPage() {

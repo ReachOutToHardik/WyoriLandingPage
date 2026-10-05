@@ -27,7 +27,7 @@ export default function VolumeBoosterClient() {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
     name: 'Wyori Free Volume Booster',
-    url: 'https://wyori.app/tools/volume-booster',
+    url: 'https://www.wyori.app/tools/volume-booster',
     description: 'Increase the volume of quiet audio recordings and music tracks up to 300% for free. Works entirely in your browser — no uploads, no account needed.',
     applicationCategory: 'MultimediaApplication',
     operatingSystem: 'Any',
@@ -40,9 +40,9 @@ export default function VolumeBoosterClient() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://wyori.app' },
-      { '@type': 'ListItem', position: 2, name: 'Tools', item: 'https://wyori.app/tools' },
-      { '@type': 'ListItem', position: 3, name: 'Volume Booster', item: 'https://wyori.app/tools/volume-booster' },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.wyori.app' },
+      { '@type': 'ListItem', position: 2, name: 'Tools', item: 'https://www.wyori.app/tools' },
+      { '@type': 'ListItem', position: 3, name: 'Volume Booster', item: 'https://www.wyori.app/tools/volume-booster' },
     ],
   }
 

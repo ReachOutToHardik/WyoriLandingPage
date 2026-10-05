@@ -16,7 +16,7 @@ import { InteractiveShortenerHero } from '@/components/InteractiveShortenerHero'
 export const metadata: Metadata = {
   title: 'Wyori  - Free URL Shortener, Link Tracker & Custom Branded Domains',
   description: 'Free URL shortener with real-time link tracker analytics, custom branded domains, QR codes, and team workspaces. Better than Bitly. No signup needed to start.',
-  alternates: { canonical: 'https://wyori.app' },
+  alternates: { canonical: 'https://www.wyori.app' },
   keywords: [
     'url shortener',
     'free url shortener',

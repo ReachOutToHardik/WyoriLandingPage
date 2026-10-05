@@ -1,7 +1,8 @@
 import type { MetadataRoute } from 'next'
+import { HOME_LOAN_AMOUNTS } from '@/lib/homeLoanAmounts'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://wyori.app'
+  const baseUrl = 'https://www.wyori.app'
   const now = new Date()
 
   // Core pages — highest priority
@@ -129,9 +130,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/report-abuse`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
   ]
 
+  // Programmatic home loan amount pages ("32 lakh home loan emi" etc.)
+  const homeLoanAmountPages: MetadataRoute.Sitemap = HOME_LOAN_AMOUNTS.map((a) => ({
+    url: `${baseUrl}/tools/home-loan-emi-calculator/${a.slug}`,
+    lastModified: now,
+    changeFrequency: 'monthly' as const,
+    priority: 0.8,
+  }))
+
   return [
     ...corePages,
     ...calculatorPages,
+    ...homeLoanAmountPages,
     ...imagePages,
     ...documentAndAudioPages,
     ...blogPages,

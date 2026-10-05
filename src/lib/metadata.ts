@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 
-const SITE_URL = 'https://wyori.app'
+const SITE_URL = 'https://www.wyori.app'
 const SITE_NAME = 'Wyori'
 const DEFAULT_DESCRIPTION = 'Shorten, brand, and track every link you share. Wyori gives you custom domains, real-time click analytics, QR codes, and team workspaces — all in one platform.'
 

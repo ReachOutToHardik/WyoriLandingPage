@@ -4,7 +4,7 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: 'Custom Domains — Your Brand, Your Links',
   description: 'Use your own domain for short links. Automatic SSL, DNS verification, wildcard support, and instant propagation. Connect go.yourbrand.com in minutes.',
-  alternates: { canonical: 'https://wyori.app/custom-domains' },
+  alternates: { canonical: 'https://www.wyori.app/custom-domains' },
   keywords: [
     'custom domain short links', 'branded short links', 'custom url shortener',
     'branded url', 'white label url shortener', 'custom domain link shortener',

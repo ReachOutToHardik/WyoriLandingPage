@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Privacy Policy',
   description: 'Wyori Privacy Policy. Learn how we collect, use, and protect your data. GDPR compliant. We track clicks, not people.',
-  alternates: { canonical: 'https://wyori.app/privacy' },
+  alternates: { canonical: 'https://www.wyori.app/privacy' },
 }
 
 export default function PrivacyPage() {

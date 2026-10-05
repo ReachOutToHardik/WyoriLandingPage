@@ -4,7 +4,7 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: 'About Wyori — Our Mission & Story',
   description: 'Wyori is the link intelligence platform for modern creators and teams. Learn about our mission to make link management simple, powerful, and accessible.',
-  alternates: { canonical: 'https://wyori.app/about' },
+  alternates: { canonical: 'https://www.wyori.app/about' },
 }
 
 export default function AboutPage() {

@@ -4,7 +4,7 @@ import ContactForm from '@/components/ContactForm'
 export const metadata: Metadata = {
   title: 'Contact Us — Get in Touch with Wyori',
   description: 'Have a question about Wyori? Contact our team for sales inquiries, enterprise pricing, technical support, or partnership opportunities.',
-  alternates: { canonical: 'https://wyori.app/contact' },
+  alternates: { canonical: 'https://www.wyori.app/contact' },
 }
 
 export default function ContactPage() {

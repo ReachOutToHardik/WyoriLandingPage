@@ -1,11 +1,11 @@
-﻿import type { Metadata } from 'next'
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { CheckCircle, X, ChevronDown, Star, BarChart2, Globe, Lock, Zap, Link2, Users } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Free URL Shortener  - Shorten, Brand & Track Links | Wyori',
+  title: 'Free URL Shortener  - Shorten, Brand & Track Links',
   description: 'The best free URL shortener with custom domains, branded links, real-time click analytics, and QR codes. Better than Bitly. No account needed for first 5 links.',
-  alternates: { canonical: 'https://wyori.app/url-shortener' },
+  alternates: { canonical: 'https://www.wyori.app/url-shortener' },
   keywords: [
     'url shortener', 'free url shortener', 'best url shortener 2025',
     'link shortener', 'shorten url free', 'short link generator',
@@ -16,9 +16,9 @@ export const metadata: Metadata = {
     'url shortener india', 'custom short links', 'short url free',
   ],
   openGraph: {
-    title: 'Free URL Shortener  - Shorten, Brand & Track Links | Wyori',
+    title: 'Free URL Shortener  - Shorten, Brand & Track Links',
     description: 'Better than Bitly. Free URL shortener with custom domains, click analytics, QR codes, and team workspaces.',
-    url: 'https://wyori.app/url-shortener',
+    url: 'https://www.wyori.app/url-shortener',
     images: [{ url: '/og-image.png', width: 1200, height: 630 }],
   },
 }
@@ -44,7 +44,7 @@ const softwareAppSchema = {
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   operatingSystem: 'Web',
   description: 'Free URL shortener with custom domains, branded links, real-time click analytics, QR codes, and team workspaces.',
-  url: 'https://wyori.app/url-shortener',
+  url: 'https://www.wyori.app/url-shortener',
 }
 
 const comparison = [

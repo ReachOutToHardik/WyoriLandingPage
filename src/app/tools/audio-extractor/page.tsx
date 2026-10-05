@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import AudioExtractorClient from './client'
 
 export const metadata: Metadata = {
-  title: 'Free Audio Extractor Online — Extract MP3 from Any Video Instantly | Wyori',
+  title: 'Free Audio Extractor Online — Extract MP3 from Any Video Instantly',
   description: 'Extract MP3 audio from MP4, MOV, WebM, or AVI video files instantly — free, no signup, no upload. Works 100% in your browser. Trusted by thousands. Try now →',
   keywords: [
     'audio extractor online',
@@ -52,21 +52,21 @@ export const metadata: Metadata = {
     'save audio from video online free',
   ],
   openGraph: {
-    title: 'Free Online Audio Extractor — Extract MP3 from Any Video | Wyori',
+    title: 'Free Online Audio Extractor — Extract MP3 from Any Video',
     description: 'Extract high-quality MP3 audio from MP4, MOV, WebM or AVI video files instantly in your browser. 100% free, no uploads, no signup.',
-    url: 'https://wyori.app/tools/audio-extractor',
+    url: 'https://www.wyori.app/tools/audio-extractor',
     type: 'website',
     siteName: 'Wyori',
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Audio Extractor Online - Wyori' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Free Online Audio Extractor — Extract MP3 from Video | Wyori',
+    title: 'Free Online Audio Extractor — Extract MP3 from Video',
     description: 'Extract MP3 audio from any video file free. No upload. No signup. Works in browser.',
     images: ['/og-image.png'],
     creator: '@wyoriapp',
   },
-  alternates: { canonical: 'https://wyori.app/tools/audio-extractor' },
+  alternates: { canonical: 'https://www.wyori.app/tools/audio-extractor' },
 }
 
 export default function AudioExtractorPage() {

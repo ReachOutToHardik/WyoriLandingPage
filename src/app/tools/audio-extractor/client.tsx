@@ -30,6 +30,22 @@ const faqs = [
     q: 'What is the audio quality of the extracted MP3?',
     a: 'The output matches the original audio bitrate in the video file. You can also re-trim, boost volume, or change speed using the studio tabs before exporting.',
   },
+  {
+    q: 'Can I extract audio from a video link or URL?',
+    a: 'For privacy, Wyori processes files locally and does not fetch remote URLs. Save the video to your device first (only from sources you have rights to), then drop it here — extraction takes a few seconds.',
+  },
+  {
+    q: 'How do I separate audio from video on my phone?',
+    a: 'Open this page in Chrome or Safari on Android or iPhone, tap "Select Audio or Video File", pick the video from your gallery, and download the MP3. No app install needed.',
+  },
+  {
+    q: 'Is this an audio ripper? Can I rip the soundtrack or music from a video?',
+    a: 'Yes. It rips the full audio track — music, dialogue, and effects — from any MP4, MOV, or WebM file into a single MP3 you can play anywhere.',
+  },
+  {
+    q: 'Can I extract only the voice from a video?',
+    a: 'The tool extracts the complete audio track. If you only need a section of speech, use the built-in Trim tab to cut it out, and the Volume tab to boost quiet voices.',
+  },
 ]
 
 const useCases = [
@@ -73,7 +89,7 @@ export default function AudioExtractorClient() {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
     name: 'Wyori Free Audio Extractor',
-    url: 'https://wyori.app/tools/audio-extractor',
+    url: 'https://www.wyori.app/tools/audio-extractor',
     description: 'Extract high-quality MP3 audio from MP4, MOV, WebM, or AVI video files instantly in your browser. 100% free, no uploads, no signup.',
     applicationCategory: 'MultimediaApplication',
     operatingSystem: 'Any',
@@ -96,9 +112,9 @@ export default function AudioExtractorClient() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://wyori.app' },
-      { '@type': 'ListItem', position: 2, name: 'Tools', item: 'https://wyori.app/tools' },
-      { '@type': 'ListItem', position: 3, name: 'Audio Extractor', item: 'https://wyori.app/tools/audio-extractor' },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.wyori.app' },
+      { '@type': 'ListItem', position: 2, name: 'Tools', item: 'https://www.wyori.app/tools' },
+      { '@type': 'ListItem', position: 3, name: 'Audio Extractor', item: 'https://www.wyori.app/tools/audio-extractor' },
     ],
   }
 
@@ -188,6 +204,55 @@ export default function AudioExtractorClient() {
                 </div>
               ))}
             </div>
+          </div>
+
+          {/* In-depth guide */}
+          <div className="space-y-6">
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">Extract audio from video online: complete guide</h2>
+            <div className="space-y-4 text-sm text-gray-600 dark:text-neutral-400 leading-relaxed">
+              <p>
+                Every video file is a container holding at least two streams: a video stream and an audio stream. An audio extractor
+                separates ("demuxes") the audio stream and saves it as a standalone MP3. Because Wyori does this with WebAssembly inside
+                your browser, the file is never uploaded — which makes it faster than online converters that upload, queue, and re-download
+                your video, and safer for private recordings like meetings, lectures, or interviews.
+              </p>
+              <p>
+                People typically use an audio extractor to turn a recorded lecture into a podcast-style MP3, rip a song or soundtrack from
+                a downloaded video, pull the voice-over from a screen recording for editing, or save the audio from a WhatsApp or Instagram
+                video so it can be played in the background.
+              </p>
+            </div>
+            <div className="overflow-x-auto border border-gray-100 dark:border-neutral-800 rounded-2xl bg-white dark:bg-neutral-900">
+              <table className="w-full text-left text-sm">
+                <thead>
+                  <tr className="border-b border-gray-100 dark:border-neutral-800 text-[11px] uppercase tracking-wider text-gray-500 dark:text-neutral-400">
+                    <th className="py-3 px-4">Video format</th>
+                    <th className="py-3 px-4">Typical source</th>
+                    <th className="py-3 px-4">Supported</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-100 dark:divide-neutral-800 text-gray-700 dark:text-neutral-300">
+                  {[
+                    ['MP4 (H.264 / AAC)', 'Phones, WhatsApp, YouTube downloads, screen recorders'],
+                    ['MOV', 'iPhone camera, macOS screen recordings'],
+                    ['WebM', 'Browser recordings, Chrome screen capture'],
+                    ['AVI', 'Older cameras and desktop software'],
+                  ].map(([fmt, src]) => (
+                    <tr key={fmt}>
+                      <td className="py-3 px-4 font-semibold text-gray-900 dark:text-white">{fmt}</td>
+                      <td className="py-3 px-4">{src}</td>
+                      <td className="py-3 px-4 text-[#FF5A00] font-semibold">✓ Extract to MP3</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="text-sm text-gray-600 dark:text-neutral-400 leading-relaxed">
+              After extracting, you can keep editing without re-uploading: cut the clip with the{' '}
+              <Link href="/tools/audio-trimmer" className="text-[#FF5A00] font-semibold hover:underline">audio trimmer</Link>, make quiet speech louder with the{' '}
+              <Link href="/tools/volume-booster" className="text-[#FF5A00] font-semibold hover:underline">volume booster</Link>, or speed up a lecture with the{' '}
+              <Link href="/tools/audio-speed-changer" className="text-[#FF5A00] font-semibold hover:underline">audio speed changer</Link>.
+            </p>
           </div>
 
           {/* FAQ */}

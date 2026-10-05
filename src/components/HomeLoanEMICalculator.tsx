@@ -3,8 +3,8 @@
 import React, { useState } from 'react'
 import { Landmark, Copy, Check, ChevronRight, Sparkles } from 'lucide-react'
 
-export default function HomeLoanEMICalculator() {
-  const [amount, setAmount] = useState<string>('5000000') // 50 Lakhs
+export default function HomeLoanEMICalculator({ initialAmount }: { initialAmount?: number } = {}) {
+  const [amount, setAmount] = useState<string>(initialAmount ? String(initialAmount) : '5000000') // 50 Lakhs default
   const [rate, setRate] = useState<string>('8.5') // 8.5%
   const [tenureYears, setTenureYears] = useState<string>('20')
   const [prepayAnnual, setPrepayAnnual] = useState<string>('50000')

@@ -191,7 +191,7 @@ export async function GET(
       const isBot = /bot|facebookexternalhit|whatsapp|slack|twitter|telegram|discord|googlebot|crawler|bingbot|yandex/i.test(userAgent)
 
       if (isBot) {
-        const ogTitle = link.og_title || `${link.slug} | Wyori`
+        const ogTitle = link.og_title || `${link.slug}`
         const ogDesc = link.og_description || "Branded short link powered by Wyori"
         const ogImg = link.og_image || ""
         return new NextResponse(`<!DOCTYPE html><html><head>

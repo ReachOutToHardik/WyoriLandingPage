@@ -4,7 +4,7 @@ import { pricingFaqSchema, breadcrumbSchema } from '@/lib/metadata'
 export const metadata: Metadata = {
   title: 'Pricing — Plans for Every Team Size',
   description: 'Compare Wyori pricing plans. Free tier with 50 links/month. Paid plans from ₹299/month with custom domains, analytics, QR codes, and team workspaces. No click limits.',
-  alternates: { canonical: 'https://wyori.app/pricing' },
+  alternates: { canonical: 'https://www.wyori.app/pricing' },
   keywords: [
     'wyori pricing',
     'url shortener pricing',
@@ -16,9 +16,9 @@ export const metadata: Metadata = {
     'short link plans India',
   ],
   openGraph: {
-    title: 'Pricing — Plans for Every Team Size | Wyori',
+    title: 'Pricing — Plans for Every Team Size',
     description: 'Compare Wyori plans. Free tier included. Custom domains, analytics, and team workspaces from ₹299/month.',
-    url: 'https://wyori.app/pricing',
+    url: 'https://www.wyori.app/pricing',
     type: 'website',
   },
 }
@@ -35,8 +35,8 @@ export default function PricingLayout({ children }: { children: React.ReactNode 
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(
             breadcrumbSchema([
-              { name: 'Home', url: 'https://wyori.app' },
-              { name: 'Pricing', url: 'https://wyori.app/pricing' },
+              { name: 'Home', url: 'https://www.wyori.app' },
+              { name: 'Pricing', url: 'https://www.wyori.app/pricing' },
             ])
           ),
         }}

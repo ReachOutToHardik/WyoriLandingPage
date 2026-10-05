@@ -4,7 +4,7 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: 'Features — Everything You Need to Own Your Links',
   description: 'Custom domains, edge redirects, QR codes, bio pages, team collaboration, developer API, real-time analytics, and more. Explore all Wyori features.',
-  alternates: { canonical: 'https://wyori.app/features' },
+  alternates: { canonical: 'https://www.wyori.app/features' },
   keywords: ['link shortener features', 'custom domain links', 'link analytics', 'qr code generator', 'bio page builder', 'team link management', 'url shortener features'],
 }
 

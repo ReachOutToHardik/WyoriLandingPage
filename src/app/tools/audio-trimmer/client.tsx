@@ -28,7 +28,7 @@ export default function AudioTrimmerClient() {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
     name: 'Wyori Free Audio Trimmer',
-    url: 'https://wyori.app/tools/audio-trimmer',
+    url: 'https://www.wyori.app/tools/audio-trimmer',
     description: 'Free online audio trimmer and cutter. Trim, cut, or crop any MP3, WAV, or OGG audio file directly in your browser. No uploads, 100% private, instant results.',
     applicationCategory: 'MultimediaApplication',
     operatingSystem: 'Any',
@@ -41,9 +41,9 @@ export default function AudioTrimmerClient() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://wyori.app' },
-      { '@type': 'ListItem', position: 2, name: 'Tools', item: 'https://wyori.app/tools' },
-      { '@type': 'ListItem', position: 3, name: 'Audio Trimmer', item: 'https://wyori.app/tools/audio-trimmer' },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.wyori.app' },
+      { '@type': 'ListItem', position: 2, name: 'Tools', item: 'https://www.wyori.app/tools' },
+      { '@type': 'ListItem', position: 3, name: 'Audio Trimmer', item: 'https://www.wyori.app/tools/audio-trimmer' },
     ],
   }
 

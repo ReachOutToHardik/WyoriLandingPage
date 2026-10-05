@@ -14,7 +14,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ['/api/', '/dashboard/', '/login', '/signup'],
       },
     ],
-    sitemap: 'https://wyori.app/sitemap.xml',
-    host: 'https://wyori.app',
+    sitemap: 'https://www.wyori.app/sitemap.xml',
+    host: 'https://www.wyori.app',
   }
 }
