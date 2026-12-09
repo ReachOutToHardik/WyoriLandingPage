@@ -4,7 +4,8 @@ import React, { useState } from 'react'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import WyoriFunnelBanner from '@/components/WyoriFunnelBanner'
-import { encryptPDF, downloadUint8Array } from '@/lib/pdf-utils'
+import { downloadUint8Array } from '@/lib/pdf-utils'
+import { protectPdf, preloadQpdf } from '@/lib/qpdf'
 import {
   Lock,
   ArrowRight,
@@ -39,6 +40,7 @@ export default function ProtectPdfPage() {
       const selected = e.target.files[0]
       setFile(selected)
       setStep('editor')
+      preloadQpdf()
     }
   }
 
@@ -58,16 +60,13 @@ export default function ProtectPdfPage() {
     setStep('loading')
 
     try {
-      const buffer = await file.arrayBuffer()
-      const bytes = await encryptPDF(buffer, password)
+      const bytes = await protectPdf(new Uint8Array(await file.arrayBuffer()), password)
       setProtectedBytes(bytes)
-      setTimeout(() => {
-        setStep('download')
-      }, 1400)
+      setStep('download')
     } catch (err: any) {
       setStep('editor')
       setIsLockedPreview(false)
-      setErrorMsg('Failed to encrypt PDF: ' + (err?.message || 'Unknown error'))
+      setErrorMsg(err?.message || 'Could not protect this PDF.')
     }
   }
 
@@ -113,7 +112,7 @@ export default function ProtectPdfPage() {
                 Protect PDF with Password
               </h1>
               <p className="text-sm md:text-base text-medium-gray dark:text-neutral-400">
-                AES password encryption directly in your web browser. 100% Client-Side.
+                Lock a PDF with a password using AES-256 encryption. Runs in your browser, so the file is never uploaded.
               </p>
             </div>
 
@@ -235,7 +234,7 @@ export default function ProtectPdfPage() {
                         <Lock className="w-8 h-8 text-red-500" />
                       </div>
                       <p className="text-sm font-bold text-white">Document Locked & Encrypted</p>
-                      <p className="text-xs text-neutral-400">AES-128 Bit Password Security Applied</p>
+                      <p className="text-xs text-neutral-400">AES-256 encryption applied</p>
                     </div>
                   )}
                 </div>

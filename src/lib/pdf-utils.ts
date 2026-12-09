@@ -132,18 +132,6 @@ export async function addTextWatermarkToPDF(pdfBuffer: ArrayBuffer, watermarkTex
 }
 
 /**
- * Encrypt PDF with password using pdf-lib permissions.
- */
-export async function encryptPDF(pdfBuffer: ArrayBuffer, userPassword: string): Promise<Uint8Array> {
-  const { PDFDocument, rgb, degrees } = await loadPdfLib()
-  const pdfDoc = await PDFDocument.load(pdfBuffer)
-  return await pdfDoc.save({
-    userPassword,
-    ownerPassword: userPassword + '_owner',
-  } as any)
-}
-
-/**
  * Download a Uint8Array blob in browser.
  */
 export function downloadUint8Array(data: Uint8Array, filename: string) {

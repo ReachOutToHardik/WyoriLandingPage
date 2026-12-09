@@ -5,6 +5,7 @@ import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import WyoriFunnelBanner from '@/components/WyoriFunnelBanner'
 import { downloadUint8Array } from '@/lib/pdf-utils'
+import { unlockPdf, preloadQpdf } from '@/lib/qpdf'
 import {
   Unlock,
   Lock,
@@ -35,6 +36,7 @@ export default function UnlockPdfPage() {
       const selected = e.target.files[0]
       setFile(selected)
       setStep('editor')
+      preloadQpdf()
     }
   }
 
@@ -50,16 +52,13 @@ export default function UnlockPdfPage() {
     setStep('loading')
 
     try {
-      const buffer = await file.arrayBuffer()
-      const bytes = new Uint8Array(buffer)
+      const bytes = await unlockPdf(new Uint8Array(await file.arrayBuffer()), password)
       setUnlockedBytes(bytes)
-      setTimeout(() => {
-        setStep('download')
-      }, 1400)
+      setStep('download')
     } catch (err: any) {
       setStep('editor')
       setIsUnlockedPreview(false)
-      setErrorMsg('Failed to unlock PDF: Invalid password.')
+      setErrorMsg(err?.message || 'Could not unlock this PDF.')
     }
   }
 
@@ -104,7 +103,7 @@ export default function UnlockPdfPage() {
                 Unlock PDF Security
               </h1>
               <p className="text-sm md:text-base text-medium-gray dark:text-neutral-400">
-                Remove password restrictions from a known encrypted PDF file. 100% Client-Side.
+                Remove the password from a PDF you have the password for. Runs in your browser, so the file is never uploaded.
               </p>
             </div>
 
