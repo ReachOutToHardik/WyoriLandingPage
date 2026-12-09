@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import IntentLink from '@/components/IntentLink'
 import type { Metadata } from 'next'
 import { ArrowRight, ShieldCheck, Zap, Smartphone, BadgeCheck, ChevronDown } from 'lucide-react'
 import ToolSearch from '@/components/ToolSearch'
@@ -126,7 +126,7 @@ function HeroArt() {
 
 function ToolCard({ t, big = false }: { t: Tool; big?: boolean }) {
   return (
-    <Link
+    <IntentLink
       href={t.href}
       className={`group relative bg-white dark:bg-neutral-950 border border-border dark:border-neutral-800 rounded-2xl hover:border-[#FF5A00]/50 hover:shadow-lg hover:-translate-y-0.5 transition-all ${big ? 'p-5' : 'p-4'}`}
     >
@@ -136,7 +136,7 @@ function ToolCard({ t, big = false }: { t: Tool; big?: boolean }) {
       </span>
       <span className={`block font-bold text-charcoal dark:text-white group-hover:text-[#FF5A00] transition-colors ${big ? 'text-[15px]' : 'text-sm'}`}>{t.name}</span>
       <span className="block text-xs text-medium-gray mt-1 leading-snug">{t.desc}</span>
-    </Link>
+    </IntentLink>
   )
 }
 
@@ -173,9 +173,9 @@ export default function HomePage() {
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 mt-5">
               <span className="text-xs font-semibold text-medium-gray mr-1">Popular:</span>
               {[...popular, ALL_TOOLS.find((t) => t.href === '/tools/merge-pdf')!, ALL_TOOLS.find((t) => t.href === '/tools/image-compressor')!].map((t) => (
-                <Link key={t.href} href={t.href} className="text-xs font-semibold px-3 py-1.5 rounded-full border border-border dark:border-neutral-800 text-charcoal dark:text-neutral-200 hover:border-[#FF5A00] hover:text-[#FF5A00] transition-colors bg-white/60 dark:bg-neutral-950/60">
+                <IntentLink key={t.href} href={t.href} className="text-xs font-semibold px-3 py-1.5 rounded-full border border-border dark:border-neutral-800 text-charcoal dark:text-neutral-200 hover:border-[#FF5A00] hover:text-[#FF5A00] transition-colors bg-white/60 dark:bg-neutral-950/60">
                   {t.name}
-                </Link>
+                </IntentLink>
               ))}
             </div>
           </div>
@@ -197,9 +197,9 @@ export default function HomePage() {
                   <h2 className="text-2xl md:text-3xl font-serif font-extrabold tracking-tight text-charcoal dark:text-white">{cat.name}</h2>
                   <p className="text-sm text-medium-gray mt-1.5">{cat.tagline}</p>
                 </div>
-                <Link href={`/tools#${cat.id}`} className="text-sm font-bold text-[#FF5A00] inline-flex items-center gap-1 hover:gap-2 transition-all">
+                <IntentLink href={`/tools#${cat.id}`} className="text-sm font-bold text-[#FF5A00] inline-flex items-center gap-1 hover:gap-2 transition-all">
                   All {cat.name.toLowerCase()} <ArrowRight className="w-4 h-4" />
-                </Link>
+                </IntentLink>
               </div>
               <div className={`grid gap-3 ${isAudio ? 'grid-cols-2 md:grid-cols-3 lg:grid-cols-5' : 'grid-cols-2 md:grid-cols-3 lg:grid-cols-4'}`}>
                 {shown.map((t) => (
@@ -238,15 +238,15 @@ export default function HomePage() {
           <div className="max-w-6xl mx-auto">
             <div className="flex items-end justify-between gap-3 mb-8">
               <h2 className="text-2xl md:text-3xl font-serif font-extrabold tracking-tight text-charcoal dark:text-white">Guides</h2>
-              <Link href="/blog" className="text-sm font-bold text-[#FF5A00] inline-flex items-center gap-1">All guides <ArrowRight className="w-4 h-4" /></Link>
+              <IntentLink href="/blog" className="text-sm font-bold text-[#FF5A00] inline-flex items-center gap-1">All guides <ArrowRight className="w-4 h-4" /></IntentLink>
             </div>
             <div className="grid md:grid-cols-3 gap-4">
               {guides.map(([slug, p]) => (
-                <Link key={slug} href={`/blog/${slug}`} className="group p-6 rounded-2xl border border-border dark:border-neutral-800 bg-white dark:bg-neutral-950 hover:border-[#FF5A00]/50 transition-colors">
+                <IntentLink key={slug} href={`/blog/${slug}`} className="group p-6 rounded-2xl border border-border dark:border-neutral-800 bg-white dark:bg-neutral-950 hover:border-[#FF5A00]/50 transition-colors">
                   <span className="text-[11px] font-semibold text-[#FF5A00]">{p.readTime}</span>
                   <h3 className="font-bold text-charcoal dark:text-white mt-2 mb-2 leading-snug group-hover:text-[#FF5A00] transition-colors">{p.title}</h3>
                   <p className="text-sm text-medium-gray leading-relaxed">{p.description}</p>
-                </Link>
+                </IntentLink>
               ))}
             </div>
           </div>

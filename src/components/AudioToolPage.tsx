@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import IntentLink from '@/components/IntentLink'
 import { ChevronDown, CheckCircle } from 'lucide-react'
 import AudioStudioWorkspace, { type StudioTab } from '@/components/AudioStudioWorkspace'
 import { AUDIO_TOOLS } from '@/lib/toolsCatalog'
@@ -132,11 +132,11 @@ export default function AudioToolPage({ c }: { c: AudioToolContent }) {
             <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-5">More free audio tools</h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
               {related.map((t) => (
-                <Link key={t.href} href={t.href} className="bg-white dark:bg-neutral-900 border border-gray-100 dark:border-neutral-800 rounded-xl p-4 hover:border-[#FF5A00]/40 hover:shadow-md transition-all group">
+                <IntentLink key={t.href} href={t.href} className="bg-white dark:bg-neutral-900 border border-gray-100 dark:border-neutral-800 rounded-xl p-4 hover:border-[#FF5A00]/40 hover:shadow-md transition-all group">
                   <t.icon className="w-5 h-5 text-[#FF5A00] mb-2.5" />
                   <div className="font-semibold text-gray-900 dark:text-white text-sm mb-1 group-hover:text-[#FF5A00] transition-colors">{t.name}</div>
                   <div className="text-xs text-gray-500 dark:text-neutral-400 leading-snug">{t.desc}</div>
-                </Link>
+                </IntentLink>
               ))}
             </div>
           </section>

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import IntentLink from '@/components/IntentLink'
 import { ShieldCheck } from 'lucide-react'
 import ToolSearch from '@/components/ToolSearch'
 import { TOOL_CATEGORIES, ALL_TOOLS, IMAGE_SIZE_PAGES } from '@/lib/toolsCatalog'
@@ -53,7 +53,7 @@ export default function ToolsHubPage() {
             <p className="text-sm text-medium-gray mt-1.5 mb-7">{cat.tagline}</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
               {cat.tools.map((t) => (
-                <Link
+                <IntentLink
                   key={t.href}
                   href={t.href}
                   className="group flex items-start gap-3 p-4 rounded-2xl border border-border dark:border-neutral-800 bg-white dark:bg-neutral-950 hover:border-[#FF5A00]/50 hover:shadow-md transition-all"
@@ -68,7 +68,7 @@ export default function ToolsHubPage() {
                     </span>
                     <span className="block text-xs text-medium-gray mt-0.5 leading-snug">{t.desc}</span>
                   </span>
-                </Link>
+                </IntentLink>
               ))}
             </div>
 
@@ -77,9 +77,9 @@ export default function ToolsHubPage() {
                 <h3 className="text-sm font-bold text-charcoal dark:text-white mb-3">Compress to an exact size or for a specific site</h3>
                 <div className="flex flex-wrap gap-2">
                   {IMAGE_SIZE_PAGES.map((p) => (
-                    <Link key={p.href} href={p.href} className="text-xs font-semibold px-3 py-1.5 rounded-full border border-border dark:border-neutral-800 text-medium-gray hover:text-[#FF5A00] hover:border-[#FF5A00]/50 transition-colors">
+                    <IntentLink key={p.href} href={p.href} className="text-xs font-semibold px-3 py-1.5 rounded-full border border-border dark:border-neutral-800 text-medium-gray hover:text-[#FF5A00] hover:border-[#FF5A00]/50 transition-colors">
                       {p.name}
-                    </Link>
+                    </IntentLink>
                   ))}
                 </div>
               </div>

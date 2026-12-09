@@ -326,6 +326,9 @@ export async function renderAudio(source: AudioBuffer, opts: RenderOptions, onPr
   return encodeMp3(outChannels, OUTPUT_SAMPLE_RATE, opts.bitrate, (p) => onProgress?.('Encoding MP3', 0.55 + p * 0.44))
 }
 
+/** Warm the MP3 encoder chunk so Export starts instantly. */
+export const preloadEncoder = () => import('@breezystack/lamejs').catch(() => {})
+
 export function formatBytes(bytes: number): string {
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`
   return `${(bytes / 1024 / 1024).toFixed(2)} MB`

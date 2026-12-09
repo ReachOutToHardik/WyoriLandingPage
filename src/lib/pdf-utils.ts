@@ -1,9 +1,11 @@
-import { PDFDocument, rgb, degrees } from 'pdf-lib'
+// pdf-lib is ~170 KB gzipped: load it only when a PDF is actually processed, not with the page.
+const loadPdfLib = () => import('pdf-lib')
 
 /**
  * Merge multiple PDF ArrayBuffers into a single PDF Uint8Array.
  */
 export async function mergePDFs(pdfBuffers: ArrayBuffer[]): Promise<Uint8Array> {
+  const { PDFDocument, rgb, degrees } = await loadPdfLib()
   const mergedPdf = await PDFDocument.create()
   for (const buffer of pdfBuffers) {
     const pdf = await PDFDocument.load(buffer)
@@ -17,6 +19,7 @@ export async function mergePDFs(pdfBuffers: ArrayBuffer[]): Promise<Uint8Array> 
  * Split a PDF by specific page indices (1-based array of numbers).
  */
 export async function extractPDFPages(pdfBuffer: ArrayBuffer, pageNumbers: number[]): Promise<Uint8Array> {
+  const { PDFDocument, rgb, degrees } = await loadPdfLib()
   const srcPdf = await PDFDocument.load(pdfBuffer)
   const newPdf = await PDFDocument.create()
   const pageIndices = pageNumbers.map((n) => n - 1).filter((i) => i >= 0 && i < srcPdf.getPageCount())
@@ -29,6 +32,7 @@ export async function extractPDFPages(pdfBuffer: ArrayBuffer, pageNumbers: numbe
  * Convert Image ArrayBuffers (JPG/PNG) into a single PDF Uint8Array.
  */
 export async function imagesToPDF(imageItems: { buffer: ArrayBuffer; type: string }[]): Promise<Uint8Array> {
+  const { PDFDocument, rgb, degrees } = await loadPdfLib()
   const pdfDoc = await PDFDocument.create()
   for (const item of imageItems) {
     let embeddedImg
@@ -52,6 +56,7 @@ export async function imagesToPDF(imageItems: { buffer: ArrayBuffer; type: strin
  * Rotate specified pages or all pages of a PDF by degrees (90, 180, 270).
  */
 export async function rotatePDFPages(pdfBuffer: ArrayBuffer, rotationDegrees: number): Promise<Uint8Array> {
+  const { PDFDocument, rgb, degrees } = await loadPdfLib()
   const pdfDoc = await PDFDocument.load(pdfBuffer)
   const pages = pdfDoc.getPages()
   pages.forEach((page) => {
@@ -65,6 +70,7 @@ export async function rotatePDFPages(pdfBuffer: ArrayBuffer, rotationDegrees: nu
  * Delete specified pages (1-based index) from a PDF.
  */
 export async function deletePDFPages(pdfBuffer: ArrayBuffer, pagesToDelete: number[]): Promise<Uint8Array> {
+  const { PDFDocument, rgb, degrees } = await loadPdfLib()
   const pdfDoc = await PDFDocument.load(pdfBuffer)
   const totalPages = pdfDoc.getPageCount()
   const newPdf = await PDFDocument.create()
@@ -86,6 +92,7 @@ export async function deletePDFPages(pdfBuffer: ArrayBuffer, pagesToDelete: numb
  * Add page numbers to footer of PDF pages.
  */
 export async function addPageNumbersToPDF(pdfBuffer: ArrayBuffer, formatStr: string = 'Page {n} of {total}'): Promise<Uint8Array> {
+  const { PDFDocument, rgb, degrees } = await loadPdfLib()
   const pdfDoc = await PDFDocument.load(pdfBuffer)
   const pages = pdfDoc.getPages()
   const total = pages.length
@@ -107,6 +114,7 @@ export async function addPageNumbersToPDF(pdfBuffer: ArrayBuffer, formatStr: str
  * Add text watermark to PDF pages.
  */
 export async function addTextWatermarkToPDF(pdfBuffer: ArrayBuffer, watermarkText: string): Promise<Uint8Array> {
+  const { PDFDocument, rgb, degrees } = await loadPdfLib()
   const pdfDoc = await PDFDocument.load(pdfBuffer)
   const pages = pdfDoc.getPages()
   pages.forEach((page) => {
@@ -127,6 +135,7 @@ export async function addTextWatermarkToPDF(pdfBuffer: ArrayBuffer, watermarkTex
  * Encrypt PDF with password using pdf-lib permissions.
  */
 export async function encryptPDF(pdfBuffer: ArrayBuffer, userPassword: string): Promise<Uint8Array> {
+  const { PDFDocument, rgb, degrees } = await loadPdfLib()
   const pdfDoc = await PDFDocument.load(pdfBuffer)
   return await pdfDoc.save({
     userPassword,

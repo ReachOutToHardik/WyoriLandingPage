@@ -25,7 +25,7 @@ import {
   TrendingDown,
   Lock,
 } from 'lucide-react'
-import { decodeFile, renderAudio, formatBytes, type OutputFormat, type RenderOptions } from '@/lib/audioEngine'
+import { decodeFile, renderAudio, formatBytes, preloadEncoder, type OutputFormat, type RenderOptions } from '@/lib/audioEngine'
 import { AUDIO_TOOLS } from '@/lib/toolsCatalog'
 
 const WaveSurferTrimmer = dynamic(() => import('@/components/WaveSurferTrimmer'), {
@@ -177,6 +177,14 @@ export default function AudioStudioWorkspace({
   useEffect(() => () => { if (result) URL.revokeObjectURL(result.url) }, [result])
   useEffect(() => () => stopPreview(), [])
 
+  // Download the waveform editor while the visitor is still reading, so it opens instantly
+  useEffect(() => {
+    const warm = () => { import('@/components/WaveSurferTrimmer').catch(() => {}) }
+    const w = window as Window & { requestIdleCallback?: (cb: () => void) => number }
+    if (w.requestIdleCallback) w.requestIdleCallback(warm)
+    else setTimeout(warm, 1500)
+  }, [])
+
   const duration = decoded?.duration ?? 0
   const effectiveEnd = endSec > 0 ? endSec : duration
 
@@ -199,6 +207,7 @@ export default function AudioStudioWorkspace({
     setDecoded(null)
     setFile(selected)
     setAudioUrl(URL.createObjectURL(selected))
+    preloadEncoder()
     const baseName = selected.name.substring(0, selected.name.lastIndexOf('.')) || selected.name
     setExportFilename(`${baseName}_wyori`)
     setStartSec(0)

@@ -8,12 +8,15 @@ import { organizationSchema, websiteSchema, softwareApplicationSchema } from '@/
 const sans = Plus_Jakarta_Sans({
   subsets: ['latin'],
   variable: '--font-sans',
+  display: 'swap',
 })
 
 const Bricolage = Bricolage_Grotesque({
   subsets: ['latin'],
   variable: '--font-bricolage',
-  weight: ['400', '600', '800'],
+  // Only the heading weight is used (font-serif + font-extrabold); one file instead of three
+  weight: ['800'],
+  display: 'swap',
 })
 
 export const metadata: Metadata = {
@@ -64,8 +67,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${Bricolage.variable}`}>
+    <html lang="en" className={`${sans.variable} ${Bricolage.variable}`} suppressHydrationWarning>
       <head>
+        {/* Apply the saved theme before first paint so dark-mode users never see a white flash */}
+        <script dangerouslySetInnerHTML={{ __html: "try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}" }} />
         <link rel="manifest" href="/manifest.json" />
         <meta name="theme-color" content="#FF5A00" />
         <script

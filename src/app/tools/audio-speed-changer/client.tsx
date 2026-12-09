@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import Link from 'next/link'
+import IntentLink from '@/components/IntentLink'
 import AudioStudioWorkspace from '@/components/AudioStudioWorkspace'
 import { AUDIO_TOOLS } from '@/lib/toolsCatalog'
 import { ChevronDown, Scissors, Volume2, Mic, CheckCircle, Star } from 'lucide-react'
@@ -133,11 +133,11 @@ export default function AudioSpeedClient() {
             <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-5">More free audio tools</h2>
             <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-4">
               {relatedTools.map((t) => (
-                <Link key={t.href} href={t.href} className="bg-white dark:bg-neutral-900 border border-gray-100 dark:border-neutral-800 rounded-xl p-5 hover:border-[#FF5A00]/40 hover:shadow-md transition-all group">
+                <IntentLink key={t.href} href={t.href} className="bg-white dark:bg-neutral-900 border border-gray-100 dark:border-neutral-800 rounded-xl p-5 hover:border-[#FF5A00]/40 hover:shadow-md transition-all group">
                   <t.icon className="w-5 h-5 text-[#FF5A00] mb-3" />
                   <div className="font-semibold text-gray-900 dark:text-white text-sm mb-1 group-hover:text-[#FF5A00] transition-colors">{t.name}</div>
                   <div className="text-xs text-gray-500 dark:text-neutral-400">{t.desc}</div>
-                </Link>
+                </IntentLink>
               ))}
             </div>
           </div>

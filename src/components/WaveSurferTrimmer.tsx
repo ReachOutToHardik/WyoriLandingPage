@@ -52,6 +52,9 @@ export default function WaveSurferTrimmer({
 
   const isLoopingRef = useRef<boolean>(false)
   isLoopingRef.current = isLooping
+  // latest selection from the parent, read when the waveform becomes ready
+  const selectionRef = useRef({ start: startSec, end: endSec })
+  selectionRef.current = { start: startSec, end: endSec }
 
   // Format seconds to mm:ss.ms
   const formatTime = (timeInSec: number) => {
@@ -109,9 +112,10 @@ export default function WaveSurferTrimmer({
       setDuration(dur)
       setIsReady(true)
 
-      const initialStart = startSec > 0 ? startSec : 0
+      const { start: selStart, end: selEnd } = selectionRef.current
+      const initialStart = selStart > 0 && selStart < dur ? selStart : 0
       // Default to the whole track so every tool exports the full file unless the user trims
-      const initialEnd = endSec > 0 && endSec <= dur ? endSec : dur
+      const initialEnd = selEnd > initialStart && selEnd <= dur ? selEnd : dur
 
       wsRegions.clearRegions()
       const region = wsRegions.addRegion({
@@ -138,9 +142,14 @@ export default function WaveSurferTrimmer({
         onCurrentTimeChange(time)
       }
 
-      if (isLoopingRef.current && activeRegionRef.current) {
-        if (time >= activeRegionRef.current.end) {
-          ws.setTime(activeRegionRef.current.start)
+      // Playback never runs past the selection: loop back to its start, or stop at its end.
+      const reg = activeRegionRef.current
+      if (reg && ws.isPlaying() && time >= reg.end) {
+        if (isLoopingRef.current) {
+          ws.setTime(reg.start)
+        } else {
+          ws.pause()
+          ws.setTime(reg.end)
         }
       }
     })

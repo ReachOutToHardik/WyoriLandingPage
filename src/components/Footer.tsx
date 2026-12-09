@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import IntentLink from '@/components/IntentLink'
 import Image from 'next/image'
 import { AUDIO_TOOLS, PDF_TOOLS, IMAGE_TOOLS, CALCULATOR_TOOLS_LIST } from '@/lib/toolsCatalog'
 
@@ -31,7 +31,7 @@ export default function Footer() {
           
           {/* Logo & Description */}
           <div className="md:col-span-4 space-y-5">
-            <Link href="/" className="inline-flex items-center">
+            <IntentLink href="/" className="inline-flex items-center">
               <Image
                 src="/wyori-footer-logo-lightmode.png"
                 alt="Wyori Logo"
@@ -46,7 +46,7 @@ export default function Footer() {
                 height={60}
                 className="h-12 w-auto object-contain hidden dark:block"
               />
-            </Link>
+            </IntentLink>
             <p className="text-[13px] text-medium-gray dark:text-neutral-400 leading-relaxed max-w-sm">
               Free audio, PDF and image tools plus everyday calculators. Everything runs in your browser, so your files stay on your device. No signup, no watermarks.
             </p>
@@ -62,9 +62,9 @@ export default function Footer() {
                 <ul className="space-y-3.5">
                   {links.map((link) => (
                     <li key={link.href} className="group">
-                      <Link href={link.href} className="block text-xs font-semibold text-medium-gray dark:text-neutral-300 hover:text-[#FF5A00] dark:hover:text-[#FF5A00] transition-colors">
+                      <IntentLink href={link.href} className="block text-xs font-semibold text-medium-gray dark:text-neutral-300 hover:text-[#FF5A00] dark:hover:text-[#FF5A00] transition-colors">
                         {link.label}
-                      </Link>
+                      </IntentLink>
                     </li>
                   ))}
                 </ul>
@@ -78,8 +78,8 @@ export default function Footer() {
         <div className="flex flex-col sm:flex-row items-center justify-between pt-8 border-t border-border dark:border-neutral-900 text-[11px] text-medium-gray dark:text-neutral-400 gap-4">
           <div className="flex items-center gap-6">
             <span>&copy; {new Date().getFullYear()} Wyori. All rights reserved.</span>
-            <Link href="/privacy" className="hover:text-charcoal dark:hover:text-white transition-colors">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-charcoal dark:hover:text-white transition-colors">Terms of Service</Link>
+            <IntentLink href="/privacy" className="hover:text-charcoal dark:hover:text-white transition-colors">Privacy Policy</IntentLink>
+            <IntentLink href="/terms" className="hover:text-charcoal dark:hover:text-white transition-colors">Terms of Service</IntentLink>
           </div>
           <div className="flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
