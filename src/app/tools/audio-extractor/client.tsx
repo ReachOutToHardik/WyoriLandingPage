@@ -3,6 +3,7 @@
 import React from 'react'
 import Link from 'next/link'
 import AudioStudioWorkspace from '@/components/AudioStudioWorkspace'
+import { AUDIO_TOOLS } from '@/lib/toolsCatalog'
 import { ChevronDown, Scissors, Volume2, Gauge, Mic, CheckCircle, Star } from 'lucide-react'
 
 const faqs = [
@@ -55,12 +56,7 @@ const useCases = [
   { title: 'Save audio from interview or lecture videos', icon: Gauge },
 ]
 
-const relatedTools = [
-  { name: 'Audio Trimmer', desc: 'Cut or crop any audio file online', href: '/tools/audio-trimmer', icon: Scissors },
-  { name: 'Volume Booster', desc: 'Amplify quiet audio up to 300%', href: '/tools/volume-booster', icon: Volume2 },
-  { name: 'Audio Speed Changer', desc: 'Speed up or slow down audio without pitch change', href: '/tools/audio-speed-changer', icon: Gauge },
-  { name: 'Voice Recorder', desc: 'Record microphone audio online', href: '/tools/voice-recorder', icon: Mic },
-]
+const relatedTools = AUDIO_TOOLS.filter((t) => t.href !== '/tools/audio-extractor').slice(0, 8)
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -80,7 +76,7 @@ const howToSchema = {
   step: [
     { '@type': 'HowToStep', name: 'Upload your video file', text: 'Click Choose File and select an MP4, MOV, or WebM video from your device.' },
     { '@type': 'HowToStep', name: 'Let the tool process it', text: 'The browser extracts the MP3 audio track using WebAssembly — no upload needed.' },
-    { '@type': 'HowToStep', name: 'Download your MP3', text: 'Click Export & Save to download the extracted audio file to your device.' },
+    { '@type': 'HowToStep', name: 'Download your MP3', text: 'Click Export to download the extracted audio file to your device.' },
   ],
 }
 
@@ -98,13 +94,6 @@ export default function AudioExtractorClient() {
       '@type': 'Offer',
       price: '0',
       priceCurrency: 'USD',
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.8',
-      ratingCount: '512',
-      bestRating: '5',
-      worstRating: '1',
     },
   }
 
@@ -127,9 +116,10 @@ export default function AudioExtractorClient() {
 
       {/* TOOL — AudioStudioWorkspace handles its own hero */}
       <AudioStudioWorkspace
+        currentPath="/tools/audio-extractor"
         initialTab="trim"
-        toolTitle="Free Online Audio Extractor"
-        toolSubtitle="Upload an MP4, MOV, or WebM video and extract high-quality MP3 audio directly in your browser. No uploads. 100% free."
+        toolTitle="Audio Extractor: Video to MP3"
+        toolSubtitle="Drop an MP4, WebM or MOV video and save its soundtrack as a real MP3 or WAV. It runs on your device, so nothing is uploaded."
       />
 
       {/* ─── SEO CONTENT SECTION ──────────────────────────────── */}
@@ -142,7 +132,7 @@ export default function AudioExtractorClient() {
               { num: '100%', label: 'Free forever' },
               { num: '0 uploads', label: 'Files stay on device' },
               { num: 'MP4/MOV/WebM', label: 'Supported formats' },
-              { num: '<5 sec', label: 'Average processing time' },
+              { num: 'Seconds', label: 'Typical processing time' },
             ].map((s) => (
               <div key={s.label} className="bg-white dark:bg-neutral-900 border border-gray-100 dark:border-neutral-800 rounded-2xl p-5 text-center">
                 <div className="text-xl font-extrabold text-[#FF5A00] mb-1">{s.num}</div>
@@ -159,7 +149,7 @@ export default function AudioExtractorClient() {
               {[
                 { n: '01', title: 'Upload your video file', body: 'Click the "Choose File" button above and select an MP4, MOV, WebM, or AVI video file from your device. Drag & drop also works.' },
                 { n: '02', title: 'Browser extracts the audio', body: 'WebAssembly processes the file locally in your browser. No server upload. No waiting in a queue. No watermarks on the output.' },
-                { n: '03', title: 'Download as MP3', body: 'Hit "Export & Save" to download the extracted audio. You can also trim, boost volume, or change speed before saving.' },
+                { n: '03', title: 'Download as MP3', body: 'Hit "Export" to download the extracted audio. You can also trim, boost volume, or change speed before saving.' },
               ].map((step) => (
                 <div key={step.n} className="bg-white dark:bg-neutral-900 border border-gray-100 dark:border-neutral-800 rounded-2xl p-6">
                   <div className="text-4xl font-black text-gray-100 dark:text-neutral-800 mb-3 leading-none">{step.n}</div>
@@ -287,15 +277,6 @@ export default function AudioExtractorClient() {
                 </Link>
               ))}
             </div>
-          </div>
-
-          {/* CTA to shortener */}
-          <div className="bg-gradient-to-r from-[#FF5A00] to-[#FF8C42] rounded-2xl p-8 text-center text-white">
-            <h2 className="text-xl font-bold mb-2">Need to share this audio file?</h2>
-            <p className="text-sm text-orange-100 mb-5">Create a short, branded link for your audio download. Track clicks with real-time analytics.</p>
-            <Link href="/url-shortener" className="inline-block px-7 py-3 bg-white text-[#FF5A00] font-bold rounded-xl text-sm hover:bg-orange-50 transition-colors">
-              Create a short link — it&apos;s free
-            </Link>
           </div>
 
         </div>

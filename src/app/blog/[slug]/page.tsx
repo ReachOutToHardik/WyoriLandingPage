@@ -1,233 +1,130 @@
+import React from 'react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { POSTS, BLOG_SLUGS } from '@/lib/blogPosts'
 
-const posts: Record<string, { title: string; content: string; category: string; date: string; readTime: string; description: string }> = {
-  'why-branded-links-get-more-clicks': {
-    title: 'Why Branded Links Get 34% More Clicks',
-    description: 'Studies show branded short links dramatically outperform generic ones. Learn the data behind branded links and how to set up your own.',
-    category: 'Strategy',
-    date: '2025-01-15',
-    readTime: '5 min read',
-    content: `When someone sees a link like bit.ly/3xK9mP2, they have no idea where it leads. But when they see go.yourbrand.com/launch — that's a completely different story.
+const SITE = 'https://www.wyori.app'
 
-Research consistently shows that branded short links receive significantly more clicks than generic shortened URLs. The reason is simple: trust.
-
-## The Trust Factor
-
-People are increasingly cautious about clicking unknown links. Phishing attacks, malicious redirects, and spam have made internet users wary. A branded link immediately signals legitimacy because:
-
-- It contains a recognizable domain name
-- It suggests an established organization
-- It gives context about the destination
-- It looks professional and intentional
-
-## The Data
-
-Studies from multiple link management platforms confirm the trend:
-
-- Branded links see 34% higher click-through rates on average
-- Social media posts with branded links get 2x more engagement
-- Email campaigns with branded links have 18% better open-to-click ratios
-
-## How to Get Started
-
-Setting up branded links with Wyori takes under 5 minutes:
-
-1. Register a short domain (like go.yourbrand.com)
-2. Add it to your Wyori dashboard
-3. Point the DNS to our edge network
-4. Start creating branded links immediately
-
-Every link you create with your custom domain inherits the trust and recognition of your brand. Over time, your audience learns to associate your short domain with quality content — making them even more likely to click.
-
-## Best Practices
-
-- Keep your branded domain short (under 15 characters total)
-- Use a subdomain of your main website for maximum trust
-- Be consistent — use the same short domain everywhere
-- Combine with custom slugs for extra context (go.brand.com/summer-sale)
-
-Branded links aren't just about vanity — they're a measurable improvement to your marketing performance.`,
-  },
-  'complete-guide-qr-codes-2025': {
-    title: 'The Complete Guide to QR Codes in 2025',
-    description: 'Everything you need to know about QR codes in 2025 — creating dynamic codes, tracking scans, and optimizing placement.',
-    category: 'Guide',
-    date: '2025-01-10',
-    readTime: '8 min read',
-    content: `QR codes have evolved from a novelty to a necessity. Post-pandemic adoption has made them a standard part of the physical-to-digital bridge. Here's everything you need to know about using them effectively in 2025.
-
-## Static vs Dynamic QR Codes
-
-Static QR codes encode the URL directly — once printed, you can't change where they point. Dynamic QR codes point to a short URL that can be updated anytime.
-
-Always use dynamic QR codes for:
-- Printed materials (flyers, business cards, packaging)
-- Anything with a lifespan longer than one day
-- Content you might want to update or A/B test
-- Anywhere you want scan analytics
-
-## Tracking QR Code Performance
-
-With Wyori's dynamic QR codes, every scan is tracked with:
-- Geographic location (country, city)
-- Device type (iOS, Android, model)
-- Time and date
-- Total vs unique scans
-
-This data helps you understand which physical placements drive the most engagement.
-
-## Design Best Practices
-
-- Maintain at least 30% contrast between foreground and background
-- Keep a quiet zone (white border) of at least 4 modules
-- Test at the smallest size you'll print — minimum 2cm x 2cm
-- Add a short CTA near the code ("Scan for menu" vs just a bare code)
-- Adding a logo to the center is fine — QR codes have built-in error correction
-
-## Where to Use QR Codes
-
-The most effective placements in 2025:
-- Product packaging (links to instructions, reviews, reorder)
-- Restaurant menus (dynamic menus that update daily)
-- Event materials (tickets, badges, posters)
-- Business cards (vCard or portfolio link)
-- Retail displays (product details, AR experiences)
-- Real estate signs (virtual tours)
-
-## Measuring ROI
-
-Track these metrics to measure QR code ROI:
-- Scan rate (scans / impressions estimate)
-- Conversion rate (actions taken after scan)
-- Cost per scan (material cost / total scans)
-- Geographic distribution of scans
-
-With Wyori, all scan data feeds into your link analytics dashboard alongside your other short links — one unified view of all your link performance.`,
-  },
-  'link-in-bio-strategy-instagram': {
-    title: 'Link in Bio Strategy: Beyond the Basics',
-    description: 'Learn how top creators optimize their link-in-bio pages to drive traffic, sales, and engagement beyond just listing links.',
-    category: 'Strategy',
-    date: '2025-01-05',
-    readTime: '6 min read',
-    content: `Your link in bio is the single most valuable piece of real estate in your social media presence. It's the one clickable link Instagram gives you, and it needs to work hard.
-
-## Beyond the Link List
-
-Most creators treat their bio page as a dump of links. The best creators treat it as a conversion funnel.
-
-Think about your bio page visitor's journey:
-1. They just watched your content
-2. They're interested enough to tap your profile
-3. They're curious enough to click your link
-4. They land on your bio page — now what?
-
-## Structure for Conversion
-
-Organize your bio page with intent:
-
-**Top section**: Your most important current CTA (new launch, sale, latest video)
-**Middle section**: Evergreen links (shop, course, newsletter)
-**Bottom section**: Social proof and secondary links
-
-## Rotate Your Top Link
-
-Your top link should change frequently:
-- New YouTube video? Top link for 48 hours.
-- Product launch? Top link for the launch week.
-- Sale running? Top link until it ends.
-
-The rest of your page stays stable. This trains your audience to check your bio link regularly because there's always something new.
-
-## Track Everything
-
-Use Wyori's bio page analytics to understand:
-- Which links get the most clicks
-- What time of day people visit
-- Which social platform drives the most traffic
-- How many unique vs returning visitors you get
-
-## Design Tips
-
-- Keep it clean — 5-7 links maximum visible at once
-- Use clear, action-oriented link titles ("Shop the collection" not "Store")
-- Match your bio page style to your brand aesthetic
-- Use a custom domain for professionalism (links.yourbrand.com)
-
-Your bio page isn't just a list of links — it's a mini landing page. Treat it like one.`,
-  },
-}
+export const dynamicParams = false
 
 export function generateStaticParams() {
-  return Object.keys(posts).map((slug) => ({ slug }))
+  return BLOG_SLUGS.map((slug) => ({ slug }))
 }
 
-export function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Metadata {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params
+  const post = POSTS[slug]
+  if (!post) return {}
+  const url = `${SITE}/blog/${slug}`
   return {
-    title: 'Blog',
-    description: 'Read the latest from the Wyori blog.',
+    title: post.title,
+    description: post.description,
+    alternates: { canonical: url },
+    openGraph: { title: post.title, description: post.description, url, type: 'article', publishedTime: post.date, siteName: 'Wyori' },
+    twitter: { card: 'summary_large_image', title: post.title, description: post.description },
   }
+}
+
+/** Renders **bold** and [text](/path) inside a line of text. */
+function Inline({ text }: { text: string }) {
+  const parts = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g)
+  return (
+    <>
+      {parts.map((p, i) => {
+        const bold = p.match(/^\*\*([^*]+)\*\*$/)
+        if (bold) return <strong key={i} className="font-semibold text-charcoal dark:text-white">{bold[1]}</strong>
+        const link = p.match(/^\[([^\]]+)\]\(([^)]+)\)$/)
+        if (link) {
+          const internal = link[2].startsWith('/')
+          return internal ? (
+            <Link key={i} href={link[2]} className="text-[#FF5A00] font-semibold hover:underline">{link[1]}</Link>
+          ) : (
+            <a key={i} href={link[2]} rel="noopener" className="text-[#FF5A00] font-semibold hover:underline">{link[1]}</a>
+          )
+        }
+        return <React.Fragment key={i}>{p}</React.Fragment>
+      })}
+    </>
+  )
 }
 
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const post = posts[slug]
+  const post = POSTS[slug]
+  if (!post) notFound()
 
-  if (!post) {
-    notFound()
+  const articleSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: post.title,
+    description: post.description,
+    datePublished: post.date,
+    author: { '@type': 'Organization', name: 'Wyori', url: SITE },
+    publisher: { '@type': 'Organization', name: 'Wyori', url: SITE },
+    mainEntityOfPage: `${SITE}/blog/${slug}`,
   }
 
   return (
-    <article className="py-24 md:py-32">
+    <article className="py-20 md:py-28">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <div className="max-w-3xl mx-auto px-6">
         <div className="mb-8">
-          <Link href="/blog" className="text-sm text-medium-gray hover:text-charcoal transition-colors">&larr; Back to blog</Link>
+          <Link href="/blog" className="text-sm text-medium-gray hover:text-charcoal dark:hover:text-white transition-colors">&larr; All guides</Link>
         </div>
         <div className="flex items-center gap-3 mb-6">
-          <span className="text-[11px] font-semibold text-orange bg-orange-light px-2.5 py-1 rounded-full">{post.category}</span>
+          <span className="text-[11px] font-semibold text-[#FF5A00] bg-[#FF5A00]/10 px-2.5 py-1 rounded-full">{post.category}</span>
           <span className="text-[11px] text-medium-gray">{post.readTime}</span>
-          <span className="text-[11px] text-medium-gray">{new Date(post.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
+          <time dateTime={post.date} className="text-[11px] text-medium-gray">
+            {new Date(post.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+          </time>
         </div>
-        <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-charcoal mb-8 leading-tight">{post.title}</h1>
-        <div className="prose prose-sm max-w-none">
+        <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-charcoal dark:text-white mb-8 leading-tight">{post.title}</h1>
+
+        {post.tool && (
+          <Link href={post.tool.href} className="mb-10 flex items-center justify-between gap-4 p-5 rounded-2xl border border-[#FF5A00]/30 bg-[#FF5A00]/5 hover:bg-[#FF5A00]/10 transition-colors">
+            <span className="text-sm text-charcoal dark:text-white"><strong>Skip the reading:</strong> open the free {post.tool.name} and do it now.</span>
+            <span className="shrink-0 px-4 py-2 rounded-xl bg-[#FF5A00] text-white text-xs font-bold">Open tool →</span>
+          </Link>
+        )}
+
+        <div className="max-w-none">
           {post.content.split('\n\n').map((paragraph, i) => {
             if (paragraph.startsWith('## ')) {
-              return <h2 key={i} className="text-xl font-bold text-charcoal mt-10 mb-4">{paragraph.replace('## ', '')}</h2>
+              return <h2 key={i} className="text-xl md:text-2xl font-bold text-charcoal dark:text-white mt-10 mb-4">{paragraph.replace('## ', '')}</h2>
             }
-            if (paragraph.startsWith('**') && paragraph.endsWith('**')) {
-              return <p key={i} className="text-sm font-bold text-charcoal mb-2">{paragraph.replace(/\*\*/g, '')}</p>
+            if (/^\*\*[^*]+\*\*$/.test(paragraph)) {
+              return <h3 key={i} className="text-base font-bold text-charcoal dark:text-white mt-6 mb-2">{paragraph.replace(/\*\*/g, '')}</h3>
             }
             if (paragraph.startsWith('- ')) {
-              const items = paragraph.split('\n').filter(l => l.startsWith('- '))
+              const items = paragraph.split('\n').filter((l) => l.startsWith('- '))
               return (
-                <ul key={i} className="space-y-2 mb-4 ml-4">
+                <ul key={i} className="space-y-2 mb-5 ml-5 list-disc">
                   {items.map((item, j) => (
-                    <li key={j} className="text-sm text-medium-gray leading-relaxed list-disc">{item.replace('- ', '')}</li>
+                    <li key={j} className="text-[15px] text-medium-gray dark:text-neutral-300 leading-relaxed"><Inline text={item.slice(2)} /></li>
                   ))}
                 </ul>
               )
             }
-            if (paragraph.match(/^\d\./)) {
-              const items = paragraph.split('\n').filter(l => l.match(/^\d/))
+            if (/^\d+\./.test(paragraph)) {
+              const items = paragraph.split('\n').filter((l) => /^\d+\./.test(l))
               return (
-                <ol key={i} className="space-y-2 mb-4 ml-4">
+                <ol key={i} className="space-y-2 mb-5 ml-5 list-decimal">
                   {items.map((item, j) => (
-                    <li key={j} className="text-sm text-medium-gray leading-relaxed list-decimal">{item.replace(/^\d+\.\s*/, '')}</li>
+                    <li key={j} className="text-[15px] text-medium-gray dark:text-neutral-300 leading-relaxed"><Inline text={item.replace(/^\d+\.\s*/, '')} /></li>
                   ))}
                 </ol>
               )
             }
-            return <p key={i} className="text-sm text-medium-gray leading-relaxed mb-4">{paragraph}</p>
+            return <p key={i} className="text-[15px] text-medium-gray dark:text-neutral-300 leading-relaxed mb-5"><Inline text={paragraph} /></p>
           })}
         </div>
 
-        <div className="mt-16 p-8 bg-light-gray rounded-2xl text-center">
-          <h3 className="text-lg font-bold text-charcoal mb-2">Ready to try Wyori?</h3>
-          <p className="text-sm text-medium-gray mb-5">Start creating branded short links, QR codes, and bio pages for free.</p>
-          <Link href="/signup" className="inline-block px-6 py-3 bg-orange hover:bg-orange-hover text-white font-semibold rounded-xl transition-all text-sm">
-            Get started free
+        <div className="mt-16 p-8 bg-neutral-100 dark:bg-neutral-900 rounded-2xl text-center">
+          <h2 className="text-lg font-bold text-charcoal dark:text-white mb-2">{post.tool ? `Try the ${post.tool.name}` : 'Free tools that run in your browser'}</h2>
+          <p className="text-sm text-medium-gray mb-5">No signup, no watermark, and your files never leave your device.</p>
+          <Link href={post.tool?.href ?? '/tools'} className="inline-block px-6 py-3 bg-[#FF5A00] hover:bg-[#E65100] text-white font-semibold rounded-xl transition-all text-sm">
+            {post.tool ? `Open ${post.tool.name}` : 'Browse all tools'}
           </Link>
         </div>
       </div>

@@ -77,11 +77,6 @@ export default function ImageCompressorMasterPage() {
       price: '0',
       priceCurrency: 'USD',
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '2840',
-    },
   }
 
   return (

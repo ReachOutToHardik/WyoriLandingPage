@@ -6,12 +6,12 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/', '/dashboard/', '/login', '/signup', '/coming-soon'],
+        disallow: ['/api/', '/dashboard', '/login', '/signup', '/coming-soon', '/adminlanding'],
       },
       {
         userAgent: 'Googlebot',
         allow: '/',
-        disallow: ['/api/', '/dashboard/', '/login', '/signup'],
+        disallow: ['/api/', '/dashboard', '/login', '/signup', '/coming-soon', '/adminlanding'],
       },
     ],
     sitemap: 'https://www.wyori.app/sitemap.xml',

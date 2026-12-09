@@ -53,6 +53,8 @@ export async function generateMetadata({
       `${a.short.toLowerCase()} home loan emi for 10 years`,
     ],
     alternates: { canonical: url },
+    // Thin amount variants: keep them usable but out of the index so they do not dilute the site
+    robots: { index: false, follow: true },
     openGraph: { title, description, url, siteName: 'Wyori', type: 'website' },
     twitter: { card: 'summary_large_image', title, description },
   }

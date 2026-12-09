@@ -3,6 +3,8 @@ import Link from 'next/link'
 import { RechartsAnalyticsGraph } from '@/components/RechartsAnalyticsGraph'
 
 export const metadata: Metadata = {
+  // Link-shortener product page: kept reachable, but out of the index while Wyori focuses on tools
+  robots: { index: false, follow: true },
   title: 'Link Analytics — Real-Time Click Tracking & Insights',
   description: 'Track every click on your short links with real-time analytics. Geographic data, device breakdown, referrer tracking, UTM parameters, and exportable reports.',
   alternates: { canonical: 'https://www.wyori.app/link-analytics' },

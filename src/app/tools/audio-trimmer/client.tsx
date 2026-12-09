@@ -3,25 +3,21 @@
 import React from 'react'
 import Link from 'next/link'
 import AudioStudioWorkspace from '@/components/AudioStudioWorkspace'
+import { AUDIO_TOOLS } from '@/lib/toolsCatalog'
 import { ChevronDown, Volume2, Gauge, Mic, CheckCircle, Star } from 'lucide-react'
 
 const faqs = [
-  { q: 'How do I trim an MP3 audio file online?', a: 'Upload your MP3, WAV, or OGG file above. Drag the waveform handles to set your start and end points, then click "Export & Save" to download the trimmed audio.' },
+  { q: 'How do I trim an MP3 audio file online?', a: 'Upload your MP3, WAV, or OGG file above. Drag the waveform handles to set your start and end points, then click "Export" to download the trimmed audio.' },
   { q: 'Can I cut out a section from the middle of a track?', a: 'Yes. Use the start and end time inputs to select any section of the audio to keep or remove. You can trim from the beginning, end, or any point in the middle.' },
   { q: 'How do I remove silence from an audio file?', a: 'Upload the audio, identify the silent sections on the waveform, set the trim handles to cut them out, then export. Works for silence at the start, end, or middle.' },
-  { q: 'What audio formats does the trimmer support?', a: 'MP3, WAV, OGG, M4A, and AAC. The output can be exported as MP3, WAV, FLAC, or OGG.' },
+  { q: 'What audio formats does the trimmer support?', a: 'MP3, WAV, M4A, AAC, OGG, FLAC and the audio from MP4/WebM videos. You can export a real MP3 (128–320 kbps) or a lossless WAV.' },
   { q: 'Is the audio trimmer free with no watermarks?', a: 'Yes — completely free. No account required. No watermarks added. Your file never leaves your browser.' },
   { q: 'Can I trim audio on my phone?', a: 'Yes. The audio trimmer works on iOS Safari and Android Chrome. No app download required.' },
 ]
 
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }
 
-const relatedTools = [
-  { name: 'Volume Booster', desc: 'Amplify quiet audio up to 300%', href: '/tools/volume-booster', icon: Volume2 },
-  { name: 'Audio Extractor', desc: 'Extract MP3 audio from video files', href: '/tools/audio-extractor', icon: Gauge },
-  { name: 'Audio Speed Changer', desc: 'Speed up or slow down audio', href: '/tools/audio-speed-changer', icon: Gauge },
-  { name: 'Voice Recorder', desc: 'Record microphone audio online', href: '/tools/voice-recorder', icon: Mic },
-]
+const relatedTools = AUDIO_TOOLS.filter((t) => t.href !== '/tools/audio-trimmer').slice(0, 8)
 
 export default function AudioTrimmerClient() {
   const webAppSchema = {
@@ -34,7 +30,6 @@ export default function AudioTrimmerClient() {
     operatingSystem: 'Any',
     browserRequirements: 'Requires JavaScript and a modern browser (Chrome, Firefox, Safari, Edge)',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '156', bestRating: '5', worstRating: '1' },
   }
 
   const breadcrumbSchema = {
@@ -55,7 +50,7 @@ export default function AudioTrimmerClient() {
     step: [
       { '@type': 'HowToStep', name: 'Upload your audio file', text: 'Click Choose File and select an MP3, WAV, OGG, or M4A file from your device.' },
       { '@type': 'HowToStep', name: 'Set trim points', text: 'Drag the waveform handles to set your desired start and end points.' },
-      { '@type': 'HowToStep', name: 'Export the trimmed audio', text: 'Click Export & Save to download the trimmed audio file.' },
+      { '@type': 'HowToStep', name: 'Export the trimmed audio', text: 'Click Export to download the trimmed audio file.' },
     ],
   }
 
@@ -67,9 +62,10 @@ export default function AudioTrimmerClient() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
 
       <AudioStudioWorkspace
+        currentPath="/tools/audio-trimmer"
         initialTab="trim"
-        toolTitle="Free Online Audio Trimmer & Cutter"
-        toolSubtitle="Cut, trim, or crop MP3, WAV, and OGG audio files directly in your browser. Set precise start and end points using the waveform editor."
+        toolTitle="Audio Trimmer & MP3 Cutter"
+        toolSubtitle="Cut, trim or crop MP3, WAV, M4A and more to the exact second. Drag the handles on the waveform, add fades, and download. Free and private."
       />
 
       <div className="bg-[#fafafa] dark:bg-[#080f1a] border-t border-gray-100 dark:border-neutral-900">
@@ -78,7 +74,7 @@ export default function AudioTrimmerClient() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {[
               { num: 'Waveform', label: 'Precision editor' },
-              { num: 'MP3/WAV/OGG', label: 'Input formats' },
+              { num: '8+ formats', label: 'MP3, WAV, M4A, FLAC, video' },
               { num: '100%', label: 'Free, no limits' },
               { num: '0 uploads', label: 'Stays on your device' },
             ].map((s) => (
@@ -96,7 +92,7 @@ export default function AudioTrimmerClient() {
               {[
                 { n: '01', title: 'Upload your audio file', body: 'Click "Choose File" and select an MP3, WAV, OGG, or M4A audio file from your device. Drag & drop also works.' },
                 { n: '02', title: 'Set your trim points', body: 'Use the waveform editor to drag the start and end handles to the exact points you want to keep. Preview in real time.' },
-                { n: '03', title: 'Export & download', body: 'Click "Export & Save" to download your trimmed audio file. Choose MP3, WAV, FLAC, or OGG as your output format.' },
+                { n: '03', title: 'Export & download', body: 'Click "Export" to download your trimmed audio file. Choose MP3 or WAV as your output format.' },
               ].map((step) => (
                 <div key={step.n} className="bg-white dark:bg-neutral-900 border border-gray-100 dark:border-neutral-800 rounded-2xl p-6">
                   <div className="text-4xl font-black text-gray-100 dark:text-neutral-800 mb-3 leading-none">{step.n}</div>
@@ -145,12 +141,6 @@ export default function AudioTrimmerClient() {
                 </Link>
               ))}
             </div>
-          </div>
-
-          <div className="bg-gradient-to-r from-[#FF5A00] to-[#FF8C42] rounded-2xl p-8 text-center text-white">
-            <h2 className="text-xl font-bold mb-2">Share your trimmed audio with a short link</h2>
-            <p className="text-sm text-orange-100 mb-5">Create a clean, branded, trackable link for your audio file. Real-time click analytics included.</p>
-            <Link href="/url-shortener" className="inline-block px-7 py-3 bg-white text-[#FF5A00] font-bold rounded-xl text-sm hover:bg-orange-50 transition-colors">Create a free short link</Link>
           </div>
 
         </div>

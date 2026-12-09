@@ -52,11 +52,6 @@ export default function CompressImagePage() {
       price: '0',
       priceCurrency: 'USD',
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '1240',
-    },
   }
 
   return (

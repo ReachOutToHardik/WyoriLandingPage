@@ -6,12 +6,11 @@ import { useState, useEffect } from 'react'
 import { Sun, Moon } from 'lucide-react'
 
 const navLinks = [
-  { href: '/tools', label: 'Tools' },
-  { href: '/pricing', label: 'Pricing' },
-  { href: '/features', label: 'Features' },
-  { href: '/blog', label: 'Blogs' },
-  { href: '/docs', label: 'Docs' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/tools#audio', label: 'Audio' },
+  { href: '/tools#pdf', label: 'PDF' },
+  { href: '/tools#image', label: 'Image' },
+  { href: '/tools#calculators', label: 'Calculators' },
+  { href: '/blog', label: 'Guides' },
 ]
 
 export default function Header() {
@@ -77,7 +76,6 @@ export default function Header() {
                 priority
               />
             </Link>
-            <span className="text-[10px] font-extrabold px-2 py-0.5 rounded bg-[#FF5A00]/10 text-[#FF5A00] uppercase tracking-wider">Beta</span>
           </div>
 
           <nav className="hidden md:flex items-center gap-8">
@@ -97,7 +95,7 @@ export default function Header() {
             <button
               onClick={toggleTheme}
               className="p-2 rounded-lg text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800/60 transition-all cursor-pointer"
-              aria-label="Toggle Theme"
+              aria-label="Toggle dark mode"
             >
               {theme === 'light' ? (
                 <Moon className="w-5 h-5" />
@@ -106,18 +104,12 @@ export default function Header() {
               )}
             </button>
 
-            <a
-              href="https://dashboard.wyori.app/login"
-              className="text-[13.5px] font-bold text-neutral-700 dark:text-neutral-200 px-4 py-2 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800/60 transition-all"
-            >
-              Log in
-            </a>
-            <a
-              href="https://dashboard.wyori.app/signup"
+            <Link
+              href="/tools"
               className="text-[13.5px] font-bold text-white px-5 py-2.5 rounded-xl bg-[#FF5A00] hover:bg-[#E65100] transition-all"
             >
-              Get started
-            </a>
+              All tools
+            </Link>
           </div>
 
           <button
@@ -152,15 +144,12 @@ export default function Header() {
                   onClick={toggleTheme}
                   className="text-xs font-bold px-3 py-1.5 rounded-lg border border-neutral-200 dark:border-neutral-800 text-neutral-800 dark:text-white transition-all"
                 >
-                  {theme === 'light' ? 'Dark Mode 🌙' : 'Light Mode ☀️'}
+                  {theme === 'light' ? 'Dark mode' : 'Light mode'}
                 </button>
               </div>
-              <a href="https://dashboard.wyori.app/login" onClick={() => setMobileOpen(false)} className="block text-[14px] font-bold text-center text-neutral-800 dark:text-white py-2 rounded-lg border border-neutral-200 dark:border-neutral-800">
-                Log in
-              </a>
-              <a href="https://dashboard.wyori.app/signup" onClick={() => setMobileOpen(false)} className="block text-[14px] font-bold text-center text-white py-2 rounded-lg bg-[#FF5A00]">
-                Get started free
-              </a>
+              <Link href="/tools" onClick={() => setMobileOpen(false)} className="block text-[14px] font-bold text-center text-white py-2.5 rounded-lg bg-[#FF5A00]">
+                Browse all tools
+              </Link>
             </div>
           </div>
         )}

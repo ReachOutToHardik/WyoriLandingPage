@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
+  // Link-shortener product page: kept reachable, but out of the index while Wyori focuses on tools
+  robots: { index: false, follow: true },
   title: 'Developer API — RESTful API & TypeScript SDK',
   description: 'Integrate Wyori into your apps with our RESTful API and TypeScript SDK. Full documentation, key management, webhooks, rate limiting, and code examples.',
   alternates: { canonical: 'https://www.wyori.app/api-docs' },

@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
+  // Link-shortener product page: kept reachable, but out of the index while Wyori focuses on tools
+  robots: { index: false, follow: true },
   title: 'Bio Pages — Link in Bio Builder for Creators',
   description: 'Create beautiful link-in-bio pages for Instagram, TikTok, Twitter, and YouTube. Custom themes, click analytics, unlimited links. Free bio page builder.',
   alternates: { canonical: 'https://www.wyori.app/bio-pages' },

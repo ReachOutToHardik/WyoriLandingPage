@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
+  // Link-shortener product page: kept reachable, but out of the index while Wyori focuses on tools
+  robots: { index: false, follow: true },
   title: 'Documentation — Getting Started with Wyori',
   description: 'Complete documentation for Wyori. Learn how to create short links, set up custom domains, integrate the API, manage teams, and use analytics.',
   alternates: { canonical: 'https://www.wyori.app/docs' },

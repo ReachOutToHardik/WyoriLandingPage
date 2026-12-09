@@ -53,11 +53,6 @@ export default function PersonalLoanEmiCalculatorPage() {
       price: '0',
       priceCurrency: 'INR',
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '1840',
-    },
   }
 
   return (

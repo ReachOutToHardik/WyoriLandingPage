@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { pricingFaqSchema, breadcrumbSchema } from '@/lib/metadata'
 
 export const metadata: Metadata = {
+  // Link-shortener product page: kept reachable, but out of the index while Wyori focuses on tools
+  robots: { index: false, follow: true },
   title: 'Pricing — Plans for Every Team Size',
   description: 'Compare Wyori pricing plans. Free tier with 50 links/month. Paid plans from ₹299/month with custom domains, analytics, QR codes, and team workspaces. No click limits.',
   alternates: { canonical: 'https://www.wyori.app/pricing' },

@@ -110,7 +110,8 @@ export default function WaveSurferTrimmer({
       setIsReady(true)
 
       const initialStart = startSec > 0 ? startSec : 0
-      const initialEnd = endSec > 0 && endSec <= dur ? endSec : Math.min(dur, 30)
+      // Default to the whole track so every tool exports the full file unless the user trims
+      const initialEnd = endSec > 0 && endSec <= dur ? endSec : dur
 
       wsRegions.clearRegions()
       const region = wsRegions.addRegion({
@@ -265,7 +266,7 @@ export default function WaveSurferTrimmer({
     const handleKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null
       const tagName = target?.tagName?.toLowerCase()
-      if (tagName === 'input' || tagName === 'textarea' || target?.isContentEditable) {
+      if (tagName === 'input' || tagName === 'textarea' || tagName === 'select' || target?.isContentEditable) {
         return
       }
 
@@ -297,7 +298,7 @@ export default function WaveSurferTrimmer({
   return (
     <div className="space-y-4">
       {/* Outer Studio Shell - Beautiful Wyori Theme */}
-      <div className="bg-neutral-50/80 dark:bg-[#050811] border border-border/80 dark:border-neutral-800/80 rounded-2xl p-5 md:p-6 transition-colors relative">
+      <div className="relative">
         {/* Waveform Telemetry Header */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4 text-xs">
           {/* Live Playhead Indicator */}
@@ -343,12 +344,12 @@ export default function WaveSurferTrimmer({
         </div>
 
         {/* Waveform Canvas Area */}
-        <div className="bg-white dark:bg-[#070b16] border border-border/70 dark:border-neutral-800 rounded-xl p-4 relative overflow-hidden shadow-inner">
+        <div className="bg-neutral-50 dark:bg-neutral-900/60 rounded-xl px-3 py-4 relative overflow-hidden">
           <div ref={containerRef} className="w-full relative z-10 cursor-pointer" />
         </div>
 
         {/* Transport Controls Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-4 mt-6 pt-5 border-t border-border/60 dark:border-neutral-800/80">
+        <div className="flex items-center justify-between gap-2 sm:gap-4 mt-4">
           {/* Left: Secondary actions */}
           <div className="flex items-center gap-2">
             <button
@@ -374,7 +375,7 @@ export default function WaveSurferTrimmer({
           <div className="flex items-center gap-3">
             <button
               onClick={togglePlay}
-              className="group relative w-12 h-12 rounded-full bg-[#FF5A00] hover:bg-[#E65100] text-white flex items-center justify-center shadow-lg shadow-[#FF5A00]/25 transition-all hover:scale-105 active:scale-95"
+              className="group relative w-12 h-12 rounded-full bg-[#FF5A00] hover:bg-[#E65100] text-white flex items-center justify-center transition-colors"
               title={isPlaying ? 'Pause (Space)' : 'Play (Space)'}
             >
               {isPlaying ? (
@@ -400,7 +401,7 @@ export default function WaveSurferTrimmer({
               <span className="hidden sm:inline">Loop</span>
             </button>
 
-            <div className="flex items-center gap-2 bg-white dark:bg-neutral-900 border border-border/70 dark:border-neutral-800 rounded-xl px-2.5 py-1.5 shadow-xs">
+            <div className="hidden sm:flex items-center gap-2 bg-white dark:bg-neutral-900 border border-border/70 dark:border-neutral-800 rounded-xl px-2.5 py-1.5 shadow-xs">
               <button
                 onClick={() => setIsMuted(!isMuted)}
                 className="text-medium-gray hover:text-charcoal dark:hover:text-white transition-colors"
@@ -424,25 +425,10 @@ export default function WaveSurferTrimmer({
           </div>
         </div>
 
-        {/* Keyboard Shortcuts Hint Pill */}
-        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 mt-4 pt-3 border-t border-border/40 dark:border-neutral-800/40 text-[11px] text-medium-gray dark:text-neutral-400 font-medium">
-          <span className="flex items-center gap-1">
-            <kbd className="px-1.5 py-0.5 bg-white dark:bg-neutral-900 border border-border dark:border-neutral-800 rounded text-[10px] font-mono font-bold text-charcoal dark:text-white shadow-2xs">SPACE</kbd>
-            <span>Play / Pause</span>
-          </span>
-          <span>•</span>
-          <span className="flex items-center gap-1">
-            <kbd className="px-1.5 py-0.5 bg-white dark:bg-neutral-900 border border-border dark:border-neutral-800 rounded text-[10px] font-mono font-bold text-charcoal dark:text-white shadow-2xs">L</kbd>
-            <span>Loop Cut</span>
-          </span>
-          <span>•</span>
-          <span className="flex items-center gap-1">
-            <kbd className="px-1.5 py-0.5 bg-white dark:bg-neutral-900 border border-border dark:border-neutral-800 rounded text-[10px] font-mono font-bold text-charcoal dark:text-white shadow-2xs">← / →</kbd>
-            <span>Seek 1s</span>
-          </span>
-          <span>•</span>
-          <span>Drag orange handles to trim</span>
-        </div>
+        {/* Keyboard shortcuts */}
+        <p className="hidden md:block text-center text-[11px] text-medium-gray mt-3">
+          <kbd className="font-mono">Space</kbd> play/pause · <kbd className="font-mono">L</kbd> loop · <kbd className="font-mono">← →</kbd> seek 1 s · drag the orange edges to select
+        </p>
       </div>
     </div>
   )

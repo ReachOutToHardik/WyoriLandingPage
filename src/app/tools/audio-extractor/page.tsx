@@ -3,7 +3,7 @@ import AudioExtractorClient from './client'
 
 export const metadata: Metadata = {
   title: 'Free Audio Extractor Online — Extract MP3 from Any Video Instantly',
-  description: 'Extract MP3 audio from MP4, MOV, WebM, or AVI video files instantly — free, no signup, no upload. Works 100% in your browser. Trusted by thousands. Try now →',
+  description: 'Extract MP3 audio from MP4, WebM or MOV video files instantly — free, no signup, no upload. Works 100% in your browser. Try now →',
   keywords: [
     'audio extractor online',
     'extract audio from video',

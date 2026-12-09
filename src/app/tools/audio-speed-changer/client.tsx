@@ -3,24 +3,20 @@
 import React from 'react'
 import Link from 'next/link'
 import AudioStudioWorkspace from '@/components/AudioStudioWorkspace'
+import { AUDIO_TOOLS } from '@/lib/toolsCatalog'
 import { ChevronDown, Scissors, Volume2, Mic, CheckCircle, Star } from 'lucide-react'
 
 const faqs = [
   { q: 'Can I change audio speed without changing the pitch?', a: 'Yes. Wyori preserves pitch when changing playback speed, so a 2x speed-up sounds natural — not like a chipmunk — and 0.5x sounds normal, just slower.' },
-  { q: 'What speed range can I set?', a: 'The speed slider goes from 0.5x (half speed) to 2.0x (double speed). 1.5x and 1.75x are the most popular for podcasts and lectures.' },
+  { q: 'What speed range can I set?', a: 'The slider goes from 0.25x (quarter speed) to 4x. 1.25x–2x is most popular for podcasts and lectures; 0.5x–0.75x for learning music.' },
   { q: 'Can I use this to practice music at a slower tempo?', a: 'Yes. Slowing audio to 0.5x–0.75x is popular with musicians who want to learn complex parts. The pitch stays in tune so the music does not sound distorted.' },
-  { q: 'What formats are supported?', a: 'MP3, WAV, OGG, M4A, and AAC. The output is a downloadable audio file.' },
+  { q: 'What formats are supported?', a: 'Input: MP3, WAV, M4A, AAC, OGG, FLAC and the audio from MP4/WebM videos. Output: a real MP3 (128–320 kbps) or a lossless WAV.' },
   { q: 'Is this tool free with no watermarks?', a: 'Yes — 100% free. No account needed. No watermarks. Your file never leaves your device.' },
 ]
 
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }
 
-const relatedTools = [
-  { name: 'Audio Trimmer', desc: 'Cut or crop any audio file online', href: '/tools/audio-trimmer', icon: Scissors },
-  { name: 'Volume Booster', desc: 'Amplify quiet audio up to 300%', href: '/tools/volume-booster', icon: Volume2 },
-  { name: 'Audio Extractor', desc: 'Extract MP3 audio from video files', href: '/tools/audio-extractor', icon: Mic },
-  { name: 'Voice Recorder', desc: 'Record microphone audio online', href: '/tools/voice-recorder', icon: Mic },
-]
+const relatedTools = AUDIO_TOOLS.filter((t) => t.href !== '/tools/audio-speed-changer').slice(0, 8)
 
 export default function AudioSpeedClient() {
   const webAppSchema = {
@@ -33,7 +29,6 @@ export default function AudioSpeedClient() {
     operatingSystem: 'Any',
     browserRequirements: 'Requires JavaScript and a modern browser (Chrome, Firefox, Safari, Edge)',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.7', ratingCount: '198', bestRating: '5', worstRating: '1' },
   }
 
   const breadcrumbSchema = {
@@ -54,7 +49,7 @@ export default function AudioSpeedClient() {
     step: [
       { '@type': 'HowToStep', name: 'Upload your audio file', text: 'Click Choose File and select an MP3, WAV, OGG, or M4A file.' },
       { '@type': 'HowToStep', name: 'Set the playback speed', text: 'Switch to the Speed tab and drag the slider between 0.25x and 4x.' },
-      { '@type': 'HowToStep', name: 'Download the result', text: 'Click Export & Save to download the speed-adjusted audio file.' },
+      { '@type': 'HowToStep', name: 'Download the result', text: 'Click Export to download the speed-adjusted audio file.' },
     ],
   }
 
@@ -66,9 +61,10 @@ export default function AudioSpeedClient() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
 
       <AudioStudioWorkspace
+        currentPath="/tools/audio-speed-changer"
         initialTab="speed"
         toolTitle="Free Audio Speed Changer"
-        toolSubtitle="Speed up or slow down any audio file from 0.5x to 2x without changing pitch. 100% free, works in your browser."
+        toolSubtitle="Speed up or slow down any audio from 0.25x to 4x and keep the original pitch. No chipmunk voices. Free, and your file never leaves your device."
       />
 
       <div className="bg-[#fafafa] dark:bg-[#080f1a] border-t border-gray-100 dark:border-neutral-900">
@@ -76,7 +72,7 @@ export default function AudioSpeedClient() {
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {[
-              { num: '0.5x – 2x', label: 'Speed range' },
+              { num: '0.25x – 4x', label: 'Speed range' },
               { num: 'Pitch safe', label: 'No chipmunk effect' },
               { num: '100%', label: 'Free, no limits' },
               { num: '0 uploads', label: 'Stays on your device' },
@@ -94,8 +90,8 @@ export default function AudioSpeedClient() {
             <div className="grid md:grid-cols-3 gap-5">
               {[
                 { n: '01', title: 'Upload your audio file', body: 'Click "Choose File" and select an MP3, WAV, OGG, or M4A file from your device.' },
-                { n: '02', title: 'Set the playback speed', body: 'Click the Speed tab and use the slider to choose your speed — 0.5x, 1.25x, 1.5x, 1.75x, 2x or anywhere in between.' },
-                { n: '03', title: 'Export & download', body: 'Click "Export & Save" to download the speed-adjusted audio. Pick MP3, WAV, FLAC or OGG as output.' },
+                { n: '02', title: 'Set the playback speed', body: 'The Speed tab opens automatically. Pick a preset like 0.75x, 1.5x or 2x, or drag the slider anywhere from 0.25x to 4x.' },
+                { n: '03', title: 'Export & download', body: 'Click "Export" to download the speed-adjusted audio. Pick MP3 or WAV as output.' },
               ].map((step) => (
                 <div key={step.n} className="bg-white dark:bg-neutral-900 border border-gray-100 dark:border-neutral-800 rounded-2xl p-6">
                   <div className="text-4xl font-black text-gray-100 dark:text-neutral-800 mb-3 leading-none">{step.n}</div>
@@ -144,12 +140,6 @@ export default function AudioSpeedClient() {
                 </Link>
               ))}
             </div>
-          </div>
-
-          <div className="bg-gradient-to-r from-[#FF5A00] to-[#FF8C42] rounded-2xl p-8 text-center text-white">
-            <h2 className="text-xl font-bold mb-2">Share your audio with a branded short link</h2>
-            <p className="text-sm text-orange-100 mb-5">Create a clean, trackable link for your audio file. See clicks and analytics in real time.</p>
-            <Link href="/url-shortener" className="inline-block px-7 py-3 bg-white text-[#FF5A00] font-bold rounded-xl text-sm hover:bg-orange-50 transition-colors">Create a free short link</Link>
           </div>
 
         </div>

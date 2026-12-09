@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 const SITE_URL = 'https://www.wyori.app'
 const SITE_NAME = 'Wyori'
-const DEFAULT_DESCRIPTION = 'Shorten, brand, and track every link you share. Wyori gives you custom domains, real-time click analytics, QR codes, and team workspaces — all in one platform.'
+const DEFAULT_DESCRIPTION = 'Free online audio, PDF and image tools plus everyday calculators. Everything runs in your browser, so your files never leave your device.'
 
 export function createMetadata({
   title,
@@ -87,56 +87,29 @@ export const websiteSchema = {
   name: 'Wyori',
   url: SITE_URL,
   description: DEFAULT_DESCRIPTION,
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: {
-      '@type': 'EntryPoint',
-      urlTemplate: `${SITE_URL}/search?q={search_term_string}`,
-    },
-    'query-input': 'required name=search_term_string',
-  },
 }
 
 // ─── SoftwareApplication Schema (for rich results) ───
 export const softwareApplicationSchema = {
   '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
+  '@type': 'WebApplication',
   name: 'Wyori',
-  applicationCategory: 'BusinessApplication',
-  operatingSystem: 'Web',
+  applicationCategory: 'MultimediaApplication',
+  operatingSystem: 'Any (runs in the browser)',
   url: SITE_URL,
-  description: 'Link shortener and tracking platform with custom domains, QR codes, bio pages, real-time analytics, and free audio & image tools.',
-  offers: {
-    '@type': 'Offer',
-    price: '0',
-    priceCurrency: 'INR',
-    description: 'Free plan with 50 short links per month',
-  },
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.8',
-    ratingCount: '120',
-    bestRating: '5',
-    worstRating: '1',
-  },
+  description: 'Free online tools that run in your browser: audio cutter, speed changer, volume booster, MP3 converter, PDF tools, image compressor and calculators. Files never leave your device.',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   featureList: [
-    'URL shortening',
-    'Custom branded domains',
-    'Real-time click analytics',
-    'QR code generation',
-    'Bio page builder',
-    'Team workspaces',
-    'UTM campaign tracking',
-    'API access',
-    'Link expiry and password protection',
-    'Geo and device targeting',
-    'Free audio extractor',
-    'Free volume booster',
-    'Free audio speed changer',
-    'Free audio trimmer',
-    'Free image compressor',
-    'Free WebP compressor',
-    'Free PNG compressor',
+    'Audio cutter and trimmer',
+    'Audio speed changer that keeps pitch',
+    'Volume booster with limiter',
+    'MP3 converter',
+    'Pitch changer',
+    'Bass booster',
+    'Extract audio from video',
+    'Merge, split and convert PDF',
+    'Image compressor to exact KB',
+    'Everyday calculators',
   ],
 }
 
@@ -145,14 +118,10 @@ export function webAppToolSchema({
   name,
   url,
   description,
-  ratingValue = '4.8',
-  ratingCount = '340',
 }: {
   name: string
   url: string
   description: string
-  ratingValue?: string
-  ratingCount?: string
 }) {
   return {
     '@context': 'https://schema.org',
@@ -167,13 +136,6 @@ export function webAppToolSchema({
       '@type': 'Offer',
       price: '0',
       priceCurrency: 'USD',
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue,
-      ratingCount,
-      bestRating: '5',
-      worstRating: '1',
     },
   }
 }
