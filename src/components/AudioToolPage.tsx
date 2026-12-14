@@ -1,7 +1,7 @@
 import IntentLink from '@/components/IntentLink'
 import { ChevronDown, CheckCircle } from 'lucide-react'
 import AudioStudioWorkspace, { type StudioTab } from '@/components/AudioStudioWorkspace'
-import { AUDIO_TOOLS } from '@/lib/toolsCatalog'
+import { AUDIO_TOOLS, FORMAT_PAGES } from '@/lib/toolsCatalog'
 import type { OutputFormat } from '@/lib/audioEngine'
 
 const SITE = 'https://www.wyori.app'
@@ -127,6 +127,19 @@ export default function AudioToolPage({ c }: { c: AudioToolContent }) {
               ))}
             </div>
           </section>
+
+          {(c.path === '/tools/mp3-converter' || FORMAT_PAGES.some((f) => f.href === c.path)) && (
+            <section>
+              <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-4">Convert a specific format</h2>
+              <div className="flex flex-wrap gap-2">
+                {FORMAT_PAGES.filter((f) => f.href !== c.path).map((f) => (
+                  <IntentLink key={f.name} href={f.href} className="text-sm font-semibold px-3.5 py-2 rounded-full border border-gray-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-gray-700 dark:text-neutral-300 hover:border-[#FF5A00]/50 hover:text-[#FF5A00] transition-colors">
+                    {f.name}
+                  </IntentLink>
+                ))}
+              </div>
+            </section>
+          )}
 
           <section>
             <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-5">More free audio tools</h2>

@@ -150,3 +150,14 @@ export const GUIDE_FOR_TOOL: Record<string, { slug: string; title: string }> = {
   '/tools/audio-speed-changer': { slug: 'how-to-speed-up-audio-without-changing-pitch', title: 'How to speed up audio without the chipmunk effect' },
   '/tools/protect-pdf': { slug: 'how-to-password-protect-a-pdf', title: 'How to password protect a PDF' },
 }
+
+/** Format-specific converter pages (each targets a distinct search, with its own format facts). */
+export const FORMAT_PAGES: { name: string; href: string }[] = [
+  { name: 'WhatsApp audio to MP3', href: '/tools/whatsapp-audio-to-mp3' },
+  { name: 'WAV to MP3', href: '/tools/wav-to-mp3' },
+  { name: 'FLAC to MP3', href: '/tools/flac-to-mp3' },
+  { name: 'OGG to MP3', href: '/tools/ogg-to-mp3' },
+  { name: 'MP3 to WAV', href: '/tools/mp3-to-wav' },
+  { name: 'M4A to MP3', href: '/tools/mp3-converter' },
+  { name: 'MP4 to MP3', href: '/tools/audio-extractor' },
+]

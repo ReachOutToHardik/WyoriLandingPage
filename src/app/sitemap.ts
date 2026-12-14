@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next'
-import { ALL_TOOLS, AUDIO_TOOLS, IMAGE_TOOLS, IMAGE_SIZE_PAGES } from '@/lib/toolsCatalog'
+import { ALL_TOOLS, AUDIO_TOOLS, IMAGE_TOOLS, IMAGE_SIZE_PAGES, FORMAT_PAGES } from '@/lib/toolsCatalog'
 import { BLOG_SLUGS } from '@/lib/blogPosts'
 
 const BASE = 'https://www.wyori.app'
@@ -19,7 +19,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const toolPaths = new Set(ALL_TOOLS.map((t) => t.href))
   for (const p of IMAGE_SIZE_PAGES) toolPaths.add(p.href)
-  const audio = new Set(AUDIO_TOOLS.map((t) => t.href))
+  for (const p of FORMAT_PAGES) toolPaths.add(p.href)
+  const audio = new Set([...AUDIO_TOOLS.map((t) => t.href), ...FORMAT_PAGES.map((p) => p.href)])
   const image = new Set([...IMAGE_TOOLS.map((t) => t.href)])
 
   return [

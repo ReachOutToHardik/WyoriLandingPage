@@ -15,8 +15,8 @@ export function toolMeta({ title, description, path, ogTitle }: { title: string;
       url,
       siteName: 'Wyori',
       type: 'website',
-      images: [{ url: '/og-image.png', width: 1200, height: 630, alt: ogTitle ?? title }],
+      images: [{ url: `/og?p=${path}`, width: 1200, height: 630, alt: ogTitle ?? title }],
     },
-    twitter: { card: 'summary_large_image', title: ogTitle ?? title, description, images: ['/og-image.png'] },
+    twitter: { card: 'summary_large_image', title: ogTitle ?? title, description, images: [`/og?p=${path}`] },
   }
 }

@@ -7,6 +7,7 @@ import { AUDIO_TOOLS } from '@/lib/toolsCatalog'
 import { ChevronDown, Volume2, Gauge, Mic, CheckCircle, Star } from 'lucide-react'
 
 const faqs = [
+  { q: 'What is the difference between cutting, cropping and trimming audio?', a: 'They mean the same job here: keeping one part of a recording and removing the rest. Trimming usually means shaving the start and end, cropping or cutting means keeping a section from anywhere in the track. In Wyori you do all three by dragging the two orange edges around the part you want.' },
   { q: 'How do I trim an MP3 audio file online?', a: 'Upload your MP3, WAV, or OGG file above. Drag the waveform handles to set your start and end points, then click "Export" to download the trimmed audio.' },
   { q: 'Can I cut out a section from the middle of a track?', a: 'Yes. Use the start and end time inputs to select any section of the audio to keep or remove. You can trim from the beginning, end, or any point in the middle.' },
   { q: 'How do I remove silence from an audio file?', a: 'Upload the audio, identify the silent sections on the waveform, set the trim handles to cut them out, then export. Works for silence at the start, end, or middle.' },

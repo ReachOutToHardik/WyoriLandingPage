@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import AudioExtractorClient from './client'
 
 export const metadata: Metadata = {
-  title: 'Free Audio Extractor Online — Extract MP3 from Any Video Instantly',
-  description: 'Extract MP3 audio from MP4, WebM or MOV video files instantly — free, no signup, no upload. Works 100% in your browser. Try now →',
+  title: 'Audio Extractor: Extract MP3 from Video Online',
+  description: 'Extract the audio from MP4, WebM or MOV videos and save it as a real MP3 or WAV. Free, runs in your browser, so the video is never uploaded.',
   keywords: [
     'audio extractor online',
     'extract audio from video',
@@ -57,13 +57,13 @@ export const metadata: Metadata = {
     url: 'https://www.wyori.app/tools/audio-extractor',
     type: 'website',
     siteName: 'Wyori',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Audio Extractor Online - Wyori' }],
+    images: [{ url: '/og?p=/tools/audio-extractor', width: 1200, height: 630, alt: 'Audio Extractor Online - Wyori' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Free Online Audio Extractor — Extract MP3 from Video',
     description: 'Extract MP3 audio from any video file free. No upload. No signup. Works in browser.',
-    images: ['/og-image.png'],
+    images: ['/og?p=/tools/audio-extractor'],
     creator: '@wyoriapp',
   },
   alternates: { canonical: 'https://www.wyori.app/tools/audio-extractor' },

@@ -2,8 +2,8 @@ import type { Metadata } from "next"
 import AudioTrimmerClient from "./client"
 
 export const metadata: Metadata = {
-  title: 'Free Audio Trimmer Online — Cut, Crop & Trim MP3 Audio in Seconds',
-  description: 'Trim, cut, or crop any audio file online for free — MP3, WAV, OGG, FLAC. No upload, no signup, instant results. Works 100% in your browser. Start trimming →',
+  title: 'Audio Cutter & MP3 Trimmer: Crop Audio Online',
+  description: 'Cut, crop or trim MP3, WAV, M4A and more to the exact second. Drag the edges on the waveform, add fades, export a real MP3. Free, no upload, no signup.',
   keywords: [
     'audio trimmer online',
     'mp3 cutter online',
@@ -57,13 +57,13 @@ export const metadata: Metadata = {
     url: 'https://www.wyori.app/tools/audio-trimmer',
     type: 'website',
     siteName: 'Wyori',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Audio Trimmer Online - Wyori' }],
+    images: [{ url: '/og?p=/tools/audio-trimmer', width: 1200, height: 630, alt: 'Audio Trimmer Online - Wyori' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Free Audio Trimmer Online — Cut & Crop MP3 Audio',
     description: 'Trim audio online free. Cut MP3, WAV, OGG instantly in browser. No signup needed.',
-    images: ['/og-image.png'],
+    images: ['/og?p=/tools/audio-trimmer'],
     creator: '@wyoriapp',
   },
   alternates: { canonical: 'https://www.wyori.app/tools/audio-trimmer' },

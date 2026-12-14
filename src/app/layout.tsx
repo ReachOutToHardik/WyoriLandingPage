@@ -3,6 +3,8 @@ import { Plus_Jakarta_Sans, Bricolage_Grotesque } from 'next/font/google'
 import './globals.css'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+import { Analytics } from '@vercel/analytics/next'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 import { organizationSchema, websiteSchema, softwareApplicationSchema } from '@/lib/metadata'
 
 const sans = Plus_Jakarta_Sans({
@@ -90,6 +92,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main className="pt-16">{children}</main>
         <Footer />
+        {/* Cookie-free page analytics and real-user Core Web Vitals (enable both in the Vercel dashboard) */}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   )

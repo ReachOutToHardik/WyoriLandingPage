@@ -7,6 +7,7 @@ import { AUDIO_TOOLS } from '@/lib/toolsCatalog'
 import { ChevronDown, Scissors, Gauge, Mic, CheckCircle, Star } from 'lucide-react'
 
 const faqs = [
+  { q: 'How do I make an MP3 louder for my phone or car?', a: 'Add the MP3, set the volume to 150% or 200%, export and copy the new file back to your phone or USB stick. The limiter keeps the loudest parts under the ceiling, so the louder file does not distort on car speakers.' },
   { q: 'How much can I boost the volume of an audio file?', a: 'Use the Volume Boost slider to increase gain up to 400% of the original. Moderate boosts (up to 200%) preserve audio quality well. A built-in limiter catches the loudest peaks, so even big boosts do not crackle.' },
   { q: 'What file formats does the volume booster support?', a: 'MP3, WAV, OGG, M4A, and AAC files. The output is a downloadable WAV or MP3 file depending on your export setting.' },
   { q: 'Does boosting volume reduce the audio quality?', a: 'No. Above 100%, a fast limiter holds the loudest peaks just under 0 dB, so quiet parts get louder without the harsh clipping most online boosters produce.' },

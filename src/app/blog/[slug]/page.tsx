@@ -30,9 +30,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       publishedTime: post.date,
       modifiedTime: post.updated ?? post.date,
       siteName: 'Wyori',
-      images: [{ url: '/og-image.png', width: 1200, height: 630 }],
+      images: [{ url: `/og?p=/blog/${slug}`, width: 1200, height: 630 }],
     },
-    twitter: { card: 'summary_large_image', title: post.title, description: post.description },
+    twitter: { card: 'summary_large_image', title: post.title, description: post.description, images: [`/og?p=/blog/${slug}`] },
   }
 }
 
@@ -71,7 +71,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     description: post.description,
     datePublished: post.date,
     dateModified: post.updated ?? post.date,
-    image: `${SITE}/og-image.png`,
+    image: `${SITE}/og?p=/blog/${slug}`,
     ...(post.answer ? { abstract: post.answer } : {}),
     author: { '@type': 'Organization', name: 'Wyori', url: SITE },
     publisher: { '@type': 'Organization', name: 'Wyori', url: SITE, logo: { '@type': 'ImageObject', url: `${SITE}/icon.png` } },

@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import VolumeBoosterClient from './client'
 
 export const metadata: Metadata = {
-  title: 'Free Volume Booster Online — Make Audio Louder Instantly (Up to 300%)',
-  description: 'Boost audio volume online for free — increase MP3, WAV, or OGG volume up to 300% in seconds. No download, no signup. Works in your browser. Try it free →',
+  title: 'Volume Booster: Make MP3 & Audio Louder Online',
+  description: 'Boost quiet MP3s, voice notes and videos up to 400% with a built-in limiter that stops crackling. Free, runs in your browser, nothing is uploaded.',
   keywords: [
     'volume booster online',
     'mp3 volume booster',
@@ -50,13 +50,13 @@ export const metadata: Metadata = {
     url: 'https://www.wyori.app/tools/volume-booster',
     type: 'website',
     siteName: 'Wyori',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Volume Booster Online - Wyori' }],
+    images: [{ url: '/og?p=/tools/volume-booster', width: 1200, height: 630, alt: 'Volume Booster Online - Wyori' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Free Volume Booster Online — Boost MP3 Volume Up to 300%',
     description: 'Increase audio volume online for free. No download, no signup. Works in browser.',
-    images: ['/og-image.png'],
+    images: ['/og?p=/tools/volume-booster'],
     creator: '@wyoriapp',
   },
   alternates: { canonical: 'https://www.wyori.app/tools/volume-booster' },

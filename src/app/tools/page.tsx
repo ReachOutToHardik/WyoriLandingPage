@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import IntentLink from '@/components/IntentLink'
 import { ShieldCheck } from 'lucide-react'
 import ToolSearch from '@/components/ToolSearch'
-import { TOOL_CATEGORIES, ALL_TOOLS, IMAGE_SIZE_PAGES } from '@/lib/toolsCatalog'
+import { TOOL_CATEGORIES, ALL_TOOLS, IMAGE_SIZE_PAGES, FORMAT_PAGES } from '@/lib/toolsCatalog'
 
 export const metadata: Metadata = {
   title: 'All Free Online Tools: Audio, PDF, Image & Calculators',
@@ -71,6 +71,19 @@ export default function ToolsHubPage() {
                 </IntentLink>
               ))}
             </div>
+
+            {cat.id === 'audio' && (
+              <div className="mt-6">
+                <h3 className="text-sm font-bold text-charcoal dark:text-white mb-3">Convert a specific format</h3>
+                <div className="flex flex-wrap gap-2">
+                  {FORMAT_PAGES.map((p) => (
+                    <IntentLink key={p.name} href={p.href} className="text-xs font-semibold px-3 py-1.5 rounded-full border border-border dark:border-neutral-800 text-medium-gray hover:text-[#FF5A00] hover:border-[#FF5A00]/50 transition-colors">
+                      {p.name}
+                    </IntentLink>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {cat.id === 'image' && (
               <div className="mt-6">

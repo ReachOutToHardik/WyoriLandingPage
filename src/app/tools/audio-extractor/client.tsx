@@ -7,6 +7,7 @@ import { AUDIO_TOOLS } from '@/lib/toolsCatalog'
 import { ChevronDown, Scissors, Volume2, Gauge, Mic, CheckCircle, Star } from 'lucide-react'
 
 const faqs = [
+  { q: 'Is this the same as an audio ripper or MP3 extractor?', a: 'Yes. Audio ripper, MP3 extractor and audio extractor all describe the same thing: saving the sound from a video as its own audio file. Wyori does it on your device from a video file you have, without uploading it.' },
   {
     q: 'How do I extract audio from a video file online for free?',
     a: 'Click "Choose File" above, select your MP4, MOV, or WebM video. The tool processes the file in your browser using WebAssembly and extracts the MP3 audio track instantly. No upload to any server — everything happens locally.',
