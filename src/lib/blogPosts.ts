@@ -279,5 +279,200 @@ Sometimes you do want both, for example a "nightcore" or "slowed + reverb" edit.
   },
 }
 
-export const POSTS: Record<string, BlogPost> = { ...AUDIO_GUIDES, ...LEGACY_POSTS }
+const TOOL_GUIDES: Record<string, BlogPost> = {
+  'how-to-cut-mp3-online': {
+    title: 'How to Cut an MP3 on Any Phone or Computer (No App Needed)',
+    description: 'Trim the start and end of a song, crop out one part, or cut a voice note to the exact second, right in your browser on Android, iPhone, Windows or Mac.',
+    category: 'Audio guide',
+    date: '2026-12-14',
+    readTime: '4 min read',
+    tool: { name: 'Audio Cutter & Trimmer', href: '/tools/audio-trimmer' },
+    content: `Cutting an MP3 is one of the most common audio jobs: removing silence at the start of a voice note, keeping only the chorus of a song, or trimming a recording before sending it on WhatsApp. You don't need to install an app for it.
+
+## Cut an MP3 in four steps
+
+1. Open the [Audio Cutter & Trimmer](/tools/audio-trimmer) and add your file. MP3, WAV, M4A, AAC, OGG and FLAC all work, and so does the audio inside an MP4 video.
+2. Drag the two orange edges on the waveform around the part you want to keep. Press Space to listen.
+3. For exact cuts, type the start and end times in seconds, or press "Playhead" to set a point where the playhead is now.
+4. Choose MP3 and press Export. Listen to the result in the preview, then download.
+
+Only the part inside the orange selection is saved. Everything outside it is cut.
+
+## Tips for clean cuts
+
+- **Zoom in** on the waveform to place the edges exactly between words or beats.
+- **Add a fade.** A 0.5–1 second fade in and fade out (in the Fade section) stops the clip starting or ending with a click.
+- **Use Loop** to hear the selection over and over while you adjust the edges.
+- **Keep quality high:** export at 192 or 320 kbps for music. 128 kbps is fine for speech.
+
+## Cutting on a phone
+
+The cutter works in Chrome and Safari on Android and iPhone. On a phone, tap the waveform to move the playhead and use the "Playhead" buttons to set the start and end, which is easier than dragging small handles with a finger.
+
+## Common questions
+
+**Does cutting reduce the quality?**
+
+If you export to MP3 again, the audio is re-encoded once. At 192 kbps or higher you won't hear a difference. Choose WAV if you need a lossless copy.
+
+**Is my file uploaded?**
+
+No. The cutting happens on your own device, so private recordings stay private.
+
+**Can I cut out a part in the middle and keep the rest?**
+
+The cutter keeps one continuous selection. To remove a middle section, export the first part and the second part separately.`,
+  },
+  'how-to-make-a-ringtone-from-any-song': {
+    title: 'How to Make a Ringtone From Any Song (Android and iPhone)',
+    description: 'Pick the best 30 seconds of a song, add a smooth fade, and set it as your ringtone. Step-by-step for Android and iPhone, free and without installing an app.',
+    category: 'Audio guide',
+    date: '2026-12-14',
+    readTime: '5 min read',
+    tool: { name: 'Ringtone Maker', href: '/tools/ringtone-maker' },
+    content: `A custom ringtone is the easiest way to know it's your phone ringing. The trick is to pick a short, catchy part and fade it in and out so it doesn't start or stop abruptly.
+
+## Step 1: cut the ringtone
+
+1. Open the [Ringtone Maker](/tools/ringtone-maker) and add your song.
+2. Press "30 s from playhead" after moving the playhead to the chorus, or drag the orange edges around the part you want. 20–30 seconds is ideal.
+3. In the Fade section, set fade in to about 1 second and fade out to about 2 seconds.
+4. Export as MP3 and download it.
+
+## Step 2: set it on Android
+
+The exact menu names vary by phone brand, but the path is usually:
+
+1. Open **Settings → Sound & vibration → Phone ringtone**.
+2. Tap **+**, "My sounds" or "Add ringtone".
+3. Pick the MP3 you downloaded (it will be in your Downloads folder).
+
+Samsung, Pixel, OnePlus and Xiaomi phones all support MP3 ringtones this way.
+
+## Step 2: set it on iPhone
+
+iPhones need ringtones in their own format, so the easiest free route is GarageBand (made by Apple):
+
+1. Save the MP3 to the Files app.
+2. Open **GarageBand**, start any new project, switch to the track view and import the MP3 from Files using the loop browser.
+3. Go back to **My Songs**, long-press the project and choose **Share → Ringtone**.
+4. Tap **Export**, then **Use sound as → Standard Ringtone**.
+
+iPhone ringtones can be up to 30 seconds long, so keep your selection within that.
+
+## Tips for a good ringtone
+
+- Start on a strong beat or the first word of the chorus.
+- Avoid long quiet intros: the first second is what you'll hear most.
+- If the song is quiet, raise the volume to 150% in the Volume section before exporting.
+
+The song never leaves your device while you make the ringtone, and there's no watermark or sign-up.`,
+  },
+  'how-to-change-the-key-of-a-song': {
+    title: 'How to Change the Key of a Song Without Changing Its Speed',
+    description: 'Lower a song to fit your voice, match a detuned guitar, or practise in a different key. How pitch shifting works and how many semitones to use.',
+    category: 'Audio guide',
+    date: '2026-12-14',
+    readTime: '4 min read',
+    tool: { name: 'Pitch Changer', href: '/tools/pitch-changer' },
+    content: `Singers often find a song is just a little too high, and guitarists find a track recorded half a step down. Both problems are solved by changing the key (the pitch) while keeping the tempo the same.
+
+## How to do it
+
+1. Open the [Pitch Changer](/tools/pitch-changer) and add the song.
+2. Choose how many semitones to move it. −1 or −2 makes it lower, +1 or +2 makes it higher.
+3. Press "Hear 10 s" to check it, then Export and download the MP3.
+
+The length of the song doesn't change, only the key.
+
+## How many semitones?
+
+- **Too high to sing:** try −2 first, then −3 if it's still a strain. Most people only need 1–3 semitones.
+- **Guitar tuned to E♭ (half step down):** −1 makes a standard-tuned recording match your guitar. Many rock and metal songs are recorded this way.
+- **Drop D or D standard:** −2.
+- **Capo:** if a tutorial uses a capo on fret 2 and you don't have one, shift the song −2 and play the open shapes.
+
+## Why big changes sound strange
+
+Pitch shifting stretches the sound and then resamples it. Small shifts are almost invisible, but moving a voice up a full octave (+12) makes it sound like a cartoon, and −12 makes it deep and robotic. That's normal for any pitch shifter, and it's also why ±12 is fun for sound effects.
+
+## Change speed and key together
+
+If you want a "nightcore" or "slowed" edit, change the speed as well as the pitch. The [Audio Speed Changer](/tools/audio-speed-changer) handles both: set the speed, then open the Pitch section in the same editor.`,
+  },
+  'how-to-password-protect-a-pdf': {
+    title: 'How to Password Protect a PDF for Free (Without Uploading It)',
+    description: 'Lock a PDF with AES-256 encryption so it only opens with your password. Free, works in any browser, and the file never leaves your device.',
+    category: 'PDF guide',
+    date: '2026-12-14',
+    readTime: '4 min read',
+    tool: { name: 'Protect PDF', href: '/tools/protect-pdf' },
+    content: `Bank statements, ID scans, contracts and payslips are often sent as PDFs. Adding a password means only someone who knows it can open the file, even if the email or chat gets forwarded.
+
+## Protect a PDF in three steps
+
+1. Open [Protect PDF](/tools/protect-pdf) and choose your file.
+2. Type a password twice.
+3. Press the protect button and download the locked PDF.
+
+The file is encrypted with **AES-256**, the strongest standard PDF encryption. It opens normally in Adobe Acrobat, Chrome, Edge, Firefox and the Preview app on Mac. They all ask for the password first.
+
+## Why it matters that the file isn't uploaded
+
+Many online PDF tools upload your document to their server to process it. For a private document, that defeats the point of adding a password. Wyori encrypts the file inside your browser, so the unprotected version is never sent anywhere.
+
+## Choosing a good password
+
+- Use at least 10 characters, ideally a short phrase like "blue-river-tiger-42".
+- Don't reuse your email or bank password.
+- Send the password through a different channel than the file. For example, email the PDF and share the password by phone or SMS.
+
+## If you forget the password
+
+There is no recovery: real encryption can't be bypassed, which is the whole point. Keep an unprotected copy somewhere safe, or store the password in a password manager.
+
+## Removing a password later
+
+If you know the password, [Unlock PDF](/tools/unlock-pdf) removes it so the file opens without asking. It checks the password for real, so it can't be used on someone else's locked file.`,
+  },
+  'how-to-convert-m4a-to-mp3': {
+    title: 'How to Convert M4A to MP3 (iPhone Voice Memos Included)',
+    description: 'Turn M4A files, including iPhone voice memos, into MP3 that plays on any phone, PC or car stereo. Free, in your browser, no upload.',
+    category: 'Audio guide',
+    date: '2026-12-14',
+    readTime: '3 min read',
+    tool: { name: 'MP3 Converter', href: '/tools/mp3-converter' },
+    content: `M4A is the format Apple uses for voice memos and many downloaded songs. It sounds great, but some Android apps, older car stereos, Windows programs and upload forms only accept MP3.
+
+## Convert M4A to MP3
+
+1. Open the [MP3 Converter](/tools/mp3-converter) and add the M4A file.
+2. Leave the format on MP3 and pick a quality: 128 kbps for voice, 192 kbps for music.
+3. Press Export MP3 and download it.
+
+You can trim the start and end or raise the volume before exporting, in the same step.
+
+## Getting a voice memo off your iPhone
+
+1. Open **Voice Memos** and tap the recording.
+2. Tap the **⋯** (more) button, then **Share**, then **Save to Files**.
+3. In Safari, open the MP3 Converter and choose the file from the Files app.
+
+The converted MP3 is saved to your Downloads, ready to share on WhatsApp, email or anywhere else.
+
+## Which quality should I pick?
+
+- **128 kbps:** about 1 MB per minute. Perfect for voice notes, lectures and interviews.
+- **192 kbps:** about 1.4 MB per minute. The best default for music.
+- **320 kbps:** about 2.4 MB per minute, for music you want at the highest MP3 quality.
+
+Converting won't make a recording sound better than the original, so there's no benefit to choosing 320 kbps for a voice memo.
+
+## Other formats
+
+The same converter turns WAV, OGG, FLAC, AAC and the audio from MP4 or WebM videos into MP3. Nothing is uploaded: the conversion runs on your device.`,
+  },
+}
+
+export const POSTS: Record<string, BlogPost> = { ...TOOL_GUIDES, ...AUDIO_GUIDES, ...LEGACY_POSTS }
 export const BLOG_SLUGS = Object.keys(POSTS)
