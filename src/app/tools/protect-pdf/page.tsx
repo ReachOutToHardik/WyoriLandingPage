@@ -114,6 +114,12 @@ export default function ProtectPdfPage() {
               <p className="text-sm md:text-base text-medium-gray dark:text-neutral-400">
                 Lock a PDF with a password using AES-256 encryption. Runs in your browser, so the file is never uploaded.
               </p>
+              <p className="text-sm text-medium-gray">
+                New to this? Read the guide:{' '}
+                <Link href="/blog/how-to-password-protect-a-pdf" className="font-semibold text-[#FF5A00] hover:underline">
+                  How to password protect a PDF →
+                </Link>
+              </p>
             </div>
 
             <div className="border-2 border-dashed border-border dark:border-neutral-700 hover:border-[#FF5A00] rounded-3xl p-12 text-center bg-card-bg transition-colors relative cursor-pointer group shadow-xl">

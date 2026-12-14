@@ -2,7 +2,8 @@ import React from 'react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { POSTS, BLOG_SLUGS } from '@/lib/blogPosts'
+import { POSTS, BLOG_SLUGS, extractFaqs } from '@/lib/blogPosts'
+import GuideArt from '@/components/GuideArt'
 
 const SITE = 'https://www.wyori.app'
 
@@ -21,7 +22,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: post.title,
     description: post.description,
     alternates: { canonical: url },
-    openGraph: { title: post.title, description: post.description, url, type: 'article', publishedTime: post.date, siteName: 'Wyori' },
+    openGraph: {
+      title: post.title,
+      description: post.description,
+      url,
+      type: 'article',
+      publishedTime: post.date,
+      modifiedTime: post.updated ?? post.date,
+      siteName: 'Wyori',
+      images: [{ url: '/og-image.png', width: 1200, height: 630 }],
+    },
     twitter: { card: 'summary_large_image', title: post.title, description: post.description },
   }
 }
@@ -60,14 +70,47 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     headline: post.title,
     description: post.description,
     datePublished: post.date,
+    dateModified: post.updated ?? post.date,
+    image: `${SITE}/og-image.png`,
+    ...(post.answer ? { abstract: post.answer } : {}),
     author: { '@type': 'Organization', name: 'Wyori', url: SITE },
-    publisher: { '@type': 'Organization', name: 'Wyori', url: SITE },
+    publisher: { '@type': 'Organization', name: 'Wyori', url: SITE, logo: { '@type': 'ImageObject', url: `${SITE}/icon.png` } },
     mainEntityOfPage: `${SITE}/blog/${slug}`,
+    ...(post.tool
+      ? {
+          about: {
+            '@type': 'WebApplication',
+            name: post.tool.name,
+            url: `${SITE}${post.tool.href}`,
+            applicationCategory: 'MultimediaApplication',
+            offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+          },
+        }
+      : {}),
+  }
+  const faqs = extractFaqs(post.content)
+  const faqSchema = faqs.length
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+      }
+    : null
+  const breadcrumb = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE },
+      { '@type': 'ListItem', position: 2, name: 'Guides', item: `${SITE}/blog` },
+      { '@type': 'ListItem', position: 3, name: post.title, item: `${SITE}/blog/${slug}` },
+    ],
   }
 
   return (
     <article className="py-20 md:py-28">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
+      {faqSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />}
       <div className="max-w-3xl mx-auto px-6">
         <div className="mb-8">
           <Link href="/blog" className="text-sm text-medium-gray hover:text-charcoal dark:hover:text-white transition-colors">&larr; All guides</Link>
@@ -78,8 +121,29 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <time dateTime={post.date} className="text-[11px] text-medium-gray">
             {new Date(post.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
           </time>
+          {post.updated && post.updated !== post.date && (
+            <span className="text-[11px] text-medium-gray">
+              · Updated{' '}
+              <time dateTime={post.updated}>
+                {new Date(post.updated).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+              </time>
+            </span>
+          )}
         </div>
         <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-charcoal dark:text-white mb-8 leading-tight">{post.title}</h1>
+
+        {post.answer && (
+          <section aria-label="Quick answer" className="mb-8 p-5 rounded-2xl border-l-4 border-[#FF5A00] bg-neutral-50 dark:bg-neutral-900">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#FF5A00] mb-1.5">Quick answer</p>
+            <p className="text-[15px] leading-relaxed text-charcoal dark:text-white">{post.answer}</p>
+          </section>
+        )}
+
+        {post.art && (
+          <figure className="mb-8">
+            <GuideArt kind={post.art} />
+          </figure>
+        )}
 
         {post.tool && (
           <Link href={post.tool.href} className="mb-10 flex items-center justify-between gap-4 p-5 rounded-2xl border border-[#FF5A00]/30 bg-[#FF5A00]/5 hover:bg-[#FF5A00]/10 transition-colors">
@@ -119,6 +183,18 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             return <p key={i} className="text-[15px] text-medium-gray dark:text-neutral-300 leading-relaxed mb-5"><Inline text={paragraph} /></p>
           })}
         </div>
+
+        {post.tested && post.tested.length > 0 && (
+          <section className="mt-10 p-6 rounded-2xl border border-border dark:border-neutral-800">
+            <h2 className="text-lg font-bold text-charcoal dark:text-white mb-3">What we measured</h2>
+            <ul className="space-y-2 ml-5 list-disc">
+              {post.tested.map((t) => (
+                <li key={t} className="text-[15px] text-medium-gray dark:text-neutral-300 leading-relaxed">{t}</li>
+              ))}
+            </ul>
+            <p className="text-xs text-medium-gray mt-3">Tested with the Wyori tool on generated test files, December 2026.</p>
+          </section>
+        )}
 
         <div className="mt-16 p-8 bg-neutral-100 dark:bg-neutral-900 rounded-2xl text-center">
           <h2 className="text-lg font-bold text-charcoal dark:text-white mb-2">{post.tool ? `Try the ${post.tool.name}` : 'Free tools that run in your browser'}</h2>

@@ -138,3 +138,15 @@ export const IMAGE_SIZE_PAGES: { name: string; href: string }[] = [
     { name: 'UPSC photo & sign', href: '/tools/compress-photo-for-upsc' },
     { name: 'NEET photo', href: '/tools/compress-photo-for-neet' },
   ])
+
+/** Guide that explains each tool (tool ↔ guide links build a topic cluster). Kept small for client bundles. */
+export const GUIDE_FOR_TOOL: Record<string, { slug: string; title: string }> = {
+  '/tools/audio-trimmer': { slug: 'how-to-cut-mp3-online', title: 'How to cut an MP3 on any phone or computer' },
+  '/tools/ringtone-maker': { slug: 'how-to-make-a-ringtone-from-any-song', title: 'How to make a ringtone from any song' },
+  '/tools/pitch-changer': { slug: 'how-to-change-the-key-of-a-song', title: 'How to change the key of a song' },
+  '/tools/mp3-converter': { slug: 'how-to-convert-m4a-to-mp3', title: 'How to convert M4A to MP3' },
+  '/tools/audio-extractor': { slug: 'how-to-extract-audio-from-video-online-free', title: 'How to extract audio from a video' },
+  '/tools/volume-booster': { slug: 'how-to-boost-audio-volume-online', title: 'How to make quiet audio louder without distortion' },
+  '/tools/audio-speed-changer': { slug: 'how-to-speed-up-audio-without-changing-pitch', title: 'How to speed up audio without the chipmunk effect' },
+  '/tools/protect-pdf': { slug: 'how-to-password-protect-a-pdf', title: 'How to password protect a PDF' },
+}

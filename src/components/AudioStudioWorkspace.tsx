@@ -26,7 +26,7 @@ import {
   Lock,
 } from 'lucide-react'
 import { decodeFile, renderAudio, formatBytes, preloadEncoder, type OutputFormat, type RenderOptions } from '@/lib/audioEngine'
-import { AUDIO_TOOLS } from '@/lib/toolsCatalog'
+import { AUDIO_TOOLS, GUIDE_FOR_TOOL } from '@/lib/toolsCatalog'
 
 const WaveSurferTrimmer = dynamic(() => import('@/components/WaveSurferTrimmer'), {
   ssr: false,
@@ -454,6 +454,14 @@ export default function AudioStudioWorkspace({
               <Lock className="inline w-3.5 h-3.5 mr-1 -mt-0.5" />Processed on your device. Nothing is uploaded.
             </span>
           </label>
+          {currentPath && GUIDE_FOR_TOOL[currentPath] && (
+            <p className="max-w-3xl mx-auto mt-4 text-center text-sm text-medium-gray">
+              New to this? Read the guide:{' '}
+              <Link href={`/blog/${GUIDE_FOR_TOOL[currentPath].slug}`} className="font-semibold text-[#FF5A00] hover:underline">
+                {GUIDE_FOR_TOOL[currentPath].title} →
+              </Link>
+            </p>
+          )}
         </section>
       </div>
     )

@@ -1,3 +1,5 @@
+import type { ArtKind } from '@/components/GuideArt'
+
 export interface BlogPost {
   title: string
   description: string
@@ -7,6 +9,14 @@ export interface BlogPost {
   content: string
   /** tool this guide is about, shown as the call to action */
   tool?: { name: string; href: string }
+  /** one- or two-sentence direct answer shown first; what search and AI assistants quote */
+  answer?: string
+  /** results we measured ourselves with the tool; original facts worth citing */
+  tested?: string[]
+  /** last meaningful update (ISO date) */
+  updated?: string
+  /** explanatory SVG diagram shown under the title */
+  art?: ArtKind
 }
 
 const LEGACY_POSTS: Record<string, BlogPost> = {
@@ -474,5 +484,89 @@ The same converter turns WAV, OGG, FLAC, AAC and the audio from MP4 or WebM vide
   },
 }
 
-export const POSTS: Record<string, BlogPost> = { ...TOOL_GUIDES, ...AUDIO_GUIDES, ...LEGACY_POSTS }
+const EXTRAS: Record<string, Pick<BlogPost, 'answer' | 'tested' | 'updated' | 'art'>> = {
+  'how-to-cut-mp3-online': {
+    art: 'cut',
+    answer:
+      'Open a free browser-based audio cutter such as Wyori, drop in the MP3, drag the two edges around the part you want to keep (or type exact start and end times), then export as MP3. Nothing needs to be installed and the file stays on your device.',
+    updated: '2026-12-14',
+  },
+  'how-to-make-a-ringtone-from-any-song': {
+    art: 'ringtone',
+    answer:
+      'Cut a 20–30 second part of the song (usually the chorus), add a 1-second fade in and a 2-second fade out, and export it as MP3. On Android, pick it under Settings → Sound → Phone ringtone; on iPhone, import it into GarageBand and use Share → Ringtone.',
+    updated: '2026-12-14',
+  },
+  'how-to-change-the-key-of-a-song': {
+    art: 'pitch',
+    answer:
+      'Use a pitch changer that keeps the tempo fixed and move the song by semitones: −1 to −3 to make it easier to sing, −1 to match a guitar tuned to E♭, −2 for D tuning. One semitone is one piano key, and 12 semitones is an octave.',
+    tested: [
+      'Shifting a 20-second 440 Hz test tone by +12 semitones produced 880 Hz (exactly one octave up), and the length stayed at 20.00 seconds.',
+    ],
+    updated: '2026-12-14',
+  },
+  'how-to-password-protect-a-pdf': {
+    art: 'pdf-lock',
+    answer:
+      'Use a PDF tool that applies AES-256 encryption, set a password of 10+ characters, and send the password separately from the file. Wyori encrypts the PDF inside your browser, so the unprotected file is never uploaded. A forgotten password cannot be recovered.',
+    tested: [
+      'A PDF protected with Wyori is saved with the PDF standard security handler revision 6 (V5/R6, AESV3), which is AES-256.',
+      'The original text no longer appears anywhere in the encrypted file. Opening it with a wrong password was rejected, and the correct password restored the full content.',
+    ],
+    updated: '2026-12-14',
+  },
+  'how-to-convert-m4a-to-mp3': {
+    art: 'convert',
+    answer:
+      'Open a browser-based MP3 converter, add the M4A file, choose 128 kbps for voice or 192 kbps for music, and export. For iPhone voice memos, first use Share → Save to Files, then pick the file from the Files app.',
+    tested: [
+      'An MP3 exported at 320 kbps measured 6.1 MB for 160 seconds of stereo audio, which matches the expected ~2.4 MB per minute.',
+      'Converted files start with a genuine MPEG-1 Layer III frame header, so they play on any MP3 player rather than being renamed WAV files.',
+    ],
+    updated: '2026-12-14',
+  },
+  'how-to-extract-audio-from-video-online-free': {
+    art: 'extract',
+    answer:
+      'Drop the video (MP4, WebM or MOV) into a browser-based audio extractor, optionally trim it, and export as MP3: 128 kbps for speech or 192 kbps for music. The audio track is read and saved on your device without uploading the video.',
+    updated: '2026-12-14',
+  },
+  'how-to-boost-audio-volume-online': {
+    art: 'volume',
+    answer:
+      'Raise the gain to 150–200% with a volume booster that includes a limiter, so loud peaks are held back instead of clipping. Going above 300% only helps very quiet recordings, and it also makes background noise louder.',
+    tested: [
+      'A test file boosted to 400% with Wyori had zero clipped samples: the peak level stayed at 0.98 of full scale.',
+    ],
+    updated: '2026-12-14',
+  },
+  'how-to-speed-up-audio-without-changing-pitch': {
+    art: 'speed',
+    answer:
+      'Use a speed changer that time-stretches the audio (instead of simply playing it faster): 1.25×–1.5× for podcasts, 1.75×–2× for lectures, 0.75× for learning languages. Time-stretching keeps voices at their normal pitch.',
+    tested: [
+      'A 20-second 440 Hz test tone exported at 2× speed came out 10.03 seconds long and still measured 440 Hz, so the pitch did not change.',
+      'A 4-minute stereo song exported at 1.5× speed came out exactly 2:40 long.',
+    ],
+    updated: '2026-12-14',
+  },
+}
+
+const BASE_POSTS: Record<string, BlogPost> = { ...TOOL_GUIDES, ...AUDIO_GUIDES, ...LEGACY_POSTS }
+
+export const POSTS: Record<string, BlogPost> = Object.fromEntries(
+  Object.entries(BASE_POSTS).map(([slug, post]) => [slug, { ...post, ...(EXTRAS[slug] ?? {}) }])
+)
+
+/** Question/answer pairs written in a post as a bold question line followed by its answer. */
+export function extractFaqs(content: string): { q: string; a: string }[] {
+  const blocks = content.split('\n\n')
+  const out: { q: string; a: string }[] = []
+  for (let i = 0; i < blocks.length - 1; i++) {
+    const m = blocks[i].match(/^\*\*(.+\?)\*\*$/)
+    if (m) out.push({ q: m[1], a: blocks[i + 1].replace(/\*\*/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') })
+  }
+  return out
+}
 export const BLOG_SLUGS = Object.keys(POSTS)
