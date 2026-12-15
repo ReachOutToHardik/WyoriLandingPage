@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: 'Are Wyori tools really free?',
-    a: 'Yes. Every tool is free to use with no account, no watermark and no daily limit. The site is supported by ads, not by charging you.',
+    a: 'Yes. Every tool is free to use with no ads, no account, no watermark and no daily limit.',
   },
   {
     q: 'Do my files get uploaded to a server?',

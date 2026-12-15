@@ -11,7 +11,7 @@
 
 <p align="center">
   Cut audio, merge PDFs, shrink photos to an exact size and more.<br>
-  Free, no signup, no watermark, and <b>your files never leave your device.</b>
+  Free, no ads, no signup, no watermark, and <b>your files never leave your device.</b>
 </p>
 
 <p align="center">
@@ -36,7 +36,7 @@ Wyori works differently. **The tool comes to your file, not the other way round.
 
 - 🔒 **Private by design.** Your audio, PDFs and photos are processed on your own phone or computer. Nothing is uploaded, so there is nothing for us to store, read or leak.
 - ⚡ **Fast.** No upload, no queue, no download wait. Big files start working straight away.
-- 🆓 **Actually free.** No account, no daily limit, no watermark on your result, no "upgrade to download".
+- 🆓 **Actually free.** No ads, no account, no daily limit, no watermark on your result, no "upgrade to download".
 - 📱 **Works everywhere.** Any modern browser on Android, iPhone, Windows, Mac or Linux. Nothing to install.
 - ✅ **Real results.** MP3s are real MP3s. Protected PDFs use real AES-256 encryption. A "20 KB" photo is under 20 KB.
 
@@ -110,7 +110,7 @@ Your file never travels over the internet, so it can't be intercepted, stored or
 ## Questions
 
 **Is it really free?**
-Yes. Wyori is kept free by advertising on the site, never by charging you or selling your files. There are no paid plans and no locked features.
+Yes. There are no ads, no paid plans and no locked features, and we never sell your files.
 
 **Do I need an account?**
 No. Open a tool and use it.
