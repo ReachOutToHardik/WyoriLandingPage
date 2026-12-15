@@ -6,7 +6,7 @@ const OLD_URLS: Record<string, string> = {
   "/blog/best-free-online-audio-speed-changer-tools": "/blog/how-to-speed-up-audio-without-changing-pitch",
   "/blog/how-to-compress-image-to-10kb-online": "/tools/compress-image-to-10kb",
   "/blog/why-branded-short-domains-matter-for-business": "/url-shortener",
-  "/blog/how-to-use-qr-codes-in-print-marketing": "/qr-code-generator",
+  "/blog/how-to-use-qr-codes-in-print-marketing": "/tools",
   "/blog/utm-parameters-complete-guide-for-marketers": "/url-shortener",
   "/blog/utm-parameters-explained": "/url-shortener",
   "/blog/link-tracking-vs-google-analytics": "/url-shortener",
@@ -39,23 +39,6 @@ const nextConfig: NextConfig = {
       },
       ...Object.entries(OLD_URLS).map(([source, destination]) => ({ source, destination, permanent: true })),
     ];
-  },
-  async rewrites() {
-    return {
-      // Fallback runs AFTER Next.js routing — only catches paths with no matching page
-      // So /about, /pricing, /blog etc. are served normally by this app
-      // Unknown slugs like /abc123 or /abc123/click get proxied to dashboard.wyori.app
-      fallback: [
-        {
-          source: "/:slug/:path*",
-          destination: "https://dashboard.wyori.app/:slug/:path*",
-        },
-        {
-          source: "/:slug",
-          destination: "https://dashboard.wyori.app/:slug",
-        },
-      ],
-    };
   },
 };
 
