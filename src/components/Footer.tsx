@@ -81,6 +81,12 @@ export default function Footer() {
             <IntentLink href="/privacy" className="hover:text-charcoal dark:hover:text-white transition-colors">Privacy Policy</IntentLink>
             <IntentLink href="/terms" className="hover:text-charcoal dark:hover:text-white transition-colors">Terms of Service</IntentLink>
           </div>
+          <nav aria-label="Languages" className="flex items-center gap-3">
+            <IntentLink href="/" hrefLang="en" className="hover:text-charcoal dark:hover:text-white transition-colors">English</IntentLink>
+            <IntentLink href="/es" hrefLang="es" lang="es" className="hover:text-charcoal dark:hover:text-white transition-colors">Español</IntentLink>
+            <IntentLink href="/id" hrefLang="id" lang="id" className="hover:text-charcoal dark:hover:text-white transition-colors">Bahasa Indonesia</IntentLink>
+            <IntentLink href="/hi" hrefLang="hi" lang="hi" className="hover:text-charcoal dark:hover:text-white transition-colors">हिन्दी</IntentLink>
+          </nav>
           <div className="flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
             <span>Built in India for the world.</span>

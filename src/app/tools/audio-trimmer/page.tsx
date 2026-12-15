@@ -1,3 +1,4 @@
+import { hreflang } from '@/lib/i18n/routes'
 import type { Metadata } from "next"
 import AudioTrimmerClient from "./client"
 
@@ -66,7 +67,7 @@ export const metadata: Metadata = {
     images: ['/og?p=/tools/audio-trimmer'],
     creator: '@wyoriapp',
   },
-  alternates: { canonical: 'https://www.wyori.app/tools/audio-trimmer' },
+  alternates: { canonical: 'https://www.wyori.app/tools/audio-trimmer', languages: hreflang('/tools/audio-trimmer') },
 }
 
 export default function AudioTrimmerPage() {

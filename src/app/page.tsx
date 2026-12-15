@@ -1,3 +1,4 @@
+import { HOME_HREFLANG } from '@/lib/i18n/routes'
 import IntentLink from '@/components/IntentLink'
 import type { Metadata } from 'next'
 import { ArrowRight, ShieldCheck, Zap, Smartphone, BadgeCheck, ChevronDown } from 'lucide-react'
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
   title: { absolute: 'Wyori: Free Online Audio, PDF & Image Tools (No Upload)' },
   description:
     'Cut MP3s, change audio speed without the chipmunk effect, boost volume, convert to MP3, merge PDFs and compress photos, all free in your browser. No signup, no upload.',
-  alternates: { canonical: 'https://www.wyori.app' },
+  alternates: { canonical: 'https://www.wyori.app', languages: HOME_HREFLANG },
 }
 
 const FAQS = [

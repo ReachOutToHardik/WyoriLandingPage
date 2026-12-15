@@ -1,3 +1,4 @@
+import { hreflang } from '@/lib/i18n/routes'
 import type { Metadata } from 'next'
 import VolumeBoosterClient from './client'
 
@@ -59,7 +60,7 @@ export const metadata: Metadata = {
     images: ['/og?p=/tools/volume-booster'],
     creator: '@wyoriapp',
   },
-  alternates: { canonical: 'https://www.wyori.app/tools/volume-booster' },
+  alternates: { canonical: 'https://www.wyori.app/tools/volume-booster', languages: hreflang('/tools/volume-booster') },
 }
 
 export default function VolumeBoosterPage() {

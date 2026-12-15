@@ -24,6 +24,8 @@ interface WaveSurferTrimmerProps {
   audioSpeed?: number
   onRegionChange?: (start: number, end: number) => void
   onCurrentTimeChange?: (time: number) => void
+  /** translated button labels */
+  labels?: { toStart: string; playCut: string; loop: string; cut: string; fit: string; keysHint: string }
 }
 
 export default function WaveSurferTrimmer({
@@ -35,7 +37,9 @@ export default function WaveSurferTrimmer({
   audioSpeed = 1.0,
   onRegionChange,
   onCurrentTimeChange,
+  labels,
 }: WaveSurferTrimmerProps) {
+  const L = labels ?? { toStart: 'To Start', playCut: 'Play Cut', loop: 'Loop', cut: 'Cut:', fit: 'Fit', keysHint: 'play/pause · loop · seek 1 s · drag the orange edges to select' }
   const containerRef = useRef<HTMLDivElement>(null)
   const wavesurferRef = useRef<WaveSurfer | null>(null)
   const regionsRef = useRef<any>(null)
@@ -324,7 +328,7 @@ export default function WaveSurferTrimmer({
           {/* Region Duration Badge */}
           <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-white dark:bg-neutral-900/90 border border-border/70 dark:border-neutral-800 rounded-full font-mono text-xs font-semibold text-charcoal dark:text-white shadow-xs">
             <Scissors className="w-3 h-3 text-[#FF5A00]" />
-            <span>Cut: {formatTime(startSec)} → {formatTime(endSec)}</span>
+            <span>{L.cut} {formatTime(startSec)} → {formatTime(endSec)}</span>
             <span className="text-[#FF5A00] font-bold">({regionLength.toFixed(2)}s)</span>
           </div>
 
@@ -339,7 +343,7 @@ export default function WaveSurferTrimmer({
               <ZoomOut className="w-3.5 h-3.5" />
             </button>
             <span className="text-[10px] font-mono font-bold text-medium-gray px-1">
-              {zoomLevel > 0 ? `${zoomLevel}px` : 'Fit'}
+              {zoomLevel > 0 ? `${zoomLevel}px` : L.fit}
             </span>
             <button
               onClick={() => handleZoom(20)}
@@ -367,7 +371,7 @@ export default function WaveSurferTrimmer({
               title="Return to cut start"
             >
               <RotateCcw className="w-3.5 h-3.5 text-medium-gray dark:text-neutral-400" />
-              <span className="hidden sm:inline">To Start</span>
+              <span className="hidden sm:inline">{L.toStart}</span>
             </button>
 
             <button
@@ -376,7 +380,7 @@ export default function WaveSurferTrimmer({
               title="Play only the selected trim cut"
             >
               <Scissors className="w-3.5 h-3.5 text-[#FF5A00]" />
-              <span>Play Cut</span>
+              <span>{L.playCut}</span>
             </button>
           </div>
 
@@ -407,7 +411,7 @@ export default function WaveSurferTrimmer({
               title="Toggle loop playback (L)"
             >
               <Repeat className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Loop</span>
+              <span className="hidden sm:inline">{L.loop}</span>
             </button>
 
             <div className="hidden sm:flex items-center gap-2 bg-white dark:bg-neutral-900 border border-border/70 dark:border-neutral-800 rounded-xl px-2.5 py-1.5 shadow-xs">
@@ -436,7 +440,7 @@ export default function WaveSurferTrimmer({
 
         {/* Keyboard shortcuts */}
         <p className="hidden md:block text-center text-[11px] text-medium-gray mt-3">
-          <kbd className="font-mono">Space</kbd> play/pause · <kbd className="font-mono">L</kbd> loop · <kbd className="font-mono">← →</kbd> seek 1 s · drag the orange edges to select
+          <kbd className="font-mono">Space</kbd> · <kbd className="font-mono">L</kbd> · <kbd className="font-mono">← →</kbd> · {L.keysHint}
         </p>
       </div>
     </div>

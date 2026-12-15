@@ -27,6 +27,8 @@ import {
 } from 'lucide-react'
 import { decodeFile, renderAudio, formatBytes, preloadEncoder, type OutputFormat, type RenderOptions } from '@/lib/audioEngine'
 import { AUDIO_TOOLS, GUIDE_FOR_TOOL } from '@/lib/toolsCatalog'
+import { STUDIO_EN, type StudioStrings } from '@/lib/studioStrings'
+import LanguageLinks from '@/components/LanguageLinks'
 
 const WaveSurferTrimmer = dynamic(() => import('@/components/WaveSurferTrimmer'), {
   ssr: false,
@@ -48,6 +50,13 @@ interface AudioStudioProps {
   defaultFormat?: OutputFormat
   /** current page path, used to hide this tool from the "next tool" links */
   currentPath?: string
+  /** translated UI strings (defaults to English) */
+  ui?: Partial<StudioStrings>
+  /** breadcrumb targets for translated pages */
+  homeHref?: string
+  toolsHref?: string
+  /** "Next" links in the result dialog (defaults to the English audio tools) */
+  nextLinks?: { name: string; href: string }[]
 }
 
 const CONTROL_ORDER: ControlId[] = ['volume', 'speed', 'pitch', 'bass', 'fade', 'reverse']
@@ -139,7 +148,12 @@ export default function AudioStudioWorkspace({
   toolSubtitle,
   defaultFormat = 'mp3',
   currentPath,
+  ui,
+  homeHref = '/',
+  toolsHref = '/tools#audio',
+  nextLinks,
 }: AudioStudioProps) {
+  const S: StudioStrings = { ...STUDIO_EN, ...ui }
   const [file, setFile] = useState<File | null>(null)
   const [audioUrl, setAudioUrl] = useState<string | null>(null)
   const [decoded, setDecoded] = useState<AudioBuffer | null>(null)
@@ -225,7 +239,7 @@ export default function AudioStudioWorkspace({
       setEndSec((e) => (e > 0 ? e : buf.duration))
     } catch {
       setErrorMsg(
-        "Your browser can't read the audio in this file. Try MP3, WAV, M4A, OGG, FLAC, MP4 or WebM. Some MOV, AVI and MKV files use codecs browsers don't support; Chrome and Edge support the most."
+        S.unreadable
       )
     }
   }
@@ -295,7 +309,7 @@ export default function AudioStudioWorkspace({
       setResult({ url: URL.createObjectURL(blob), size: formatBytes(blob.size), name: `${exportFilename.trim() || 'wyori_audio'}.${exportFormat}` })
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err)
-      setErrorMsg(`Couldn't process this file: ${msg}. Try a shorter clip or a different format.`)
+      setErrorMsg(`${S.processFail}: ${msg}. ${S.tryOther}`)
     } finally {
       setIsProcessing(false)
     }
@@ -319,19 +333,19 @@ export default function AudioStudioWorkspace({
 
   const isTrimmed = duration > 0 && (startSec > 0.05 || effectiveEnd < duration - 0.05)
   const edits: string[] = []
-  if (isTrimmed) edits.push(`Cut ${fmtTime(startSec)}–${fmtTime(effectiveEnd)}`)
-  if (volumeGain !== 100) edits.push(`Volume ${volumeGain}%`)
-  if (audioSpeed !== 1) edits.push(`Speed ${audioSpeed}×`)
-  if (semitones !== 0) edits.push(`Pitch ${semitones > 0 ? '+' : ''}${semitones}`)
-  if (bassDb > 0) edits.push(`Bass +${bassDb} dB`)
-  if (fadeIn > 0) edits.push(`Fade in ${fadeIn}s`)
-  if (fadeOut > 0) edits.push(`Fade out ${fadeOut}s`)
-  if (reverse) edits.push('Reversed')
-  if (mono) edits.push('Mono')
+  if (isTrimmed) edits.push(`${S.cut} ${fmtTime(startSec)}–${fmtTime(effectiveEnd)}`)
+  if (volumeGain !== 100) edits.push(`${S.volume} ${volumeGain}%`)
+  if (audioSpeed !== 1) edits.push(`${S.speed} ${audioSpeed}×`)
+  if (semitones !== 0) edits.push(`${S.pitch} ${semitones > 0 ? '+' : ''}${semitones}`)
+  if (bassDb > 0) edits.push(`${S.bass} +${bassDb} dB`)
+  if (fadeIn > 0) edits.push(`${S.fadeIn} ${fadeIn}s`)
+  if (fadeOut > 0) edits.push(`${S.fadeOut} ${fadeOut}s`)
+  if (reverse) edits.push(S.reversed)
+  if (mono) edits.push(S.mono)
 
   const focusId: ControlId | null = initialTab === 'trim' ? null : initialTab
   const controls = focusId ? [focusId, ...CONTROL_ORDER.filter((c) => c !== focusId)] : CONTROL_ORDER
-  const nextTools = AUDIO_TOOLS.filter((t) => t.href !== currentPath).slice(0, 4)
+  const nextTools: { name: string; href: string; icon?: React.ComponentType<{ className?: string }> }[] = (nextLinks ?? AUDIO_TOOLS).filter((t) => t.href !== currentPath).slice(0, 4)
   const dbText = (pct: number) => `${pct >= 100 ? '+' : ''}${(20 * Math.log10(Math.max(0.01, pct / 100))).toFixed(1)} dB`
 
   const renderControl = (id: ControlId) => {
@@ -339,47 +353,47 @@ export default function AudioStudioWorkspace({
     switch (id) {
       case 'volume':
         return (
-          <Control key={id} icon={Volume2} label="Volume" value={`${volumeGain}% · ${dbText(volumeGain)}`} changed={volumeGain !== 100} focus={focus} onReset={() => setVolumeGain(100)}>
+          <Control key={id} icon={Volume2} label={S.volume} value={`${volumeGain}% · ${dbText(volumeGain)}`} changed={volumeGain !== 100} focus={focus} onReset={() => setVolumeGain(100)}>
             <input type="range" min="10" max="400" step="5" value={volumeGain} onChange={(e) => setVolumeGain(Number(e.target.value))} className={slider} aria-label="Volume percent" />
             <Segmented label="Volume presets" value={volumeGain} onChange={setVolumeGain} options={[50, 100, 150, 200, 300, 400].map((v) => ({ value: v, label: `${v}%` }))} />
-            {volumeGain > 100 && <p className="text-[11px] text-medium-gray">Limiter on: loud peaks are held back so the boost doesn’t crackle.</p>}
+            {volumeGain > 100 && <p className="text-[11px] text-medium-gray">{S.limiterOn}</p>}
           </Control>
         )
       case 'speed':
         return (
-          <Control key={id} icon={Gauge} label="Speed" value={`${audioSpeed.toFixed(2)}× · ${fmtTime(outLen)}`} changed={audioSpeed !== 1} focus={focus} onReset={() => setAudioSpeed(1)}>
+          <Control key={id} icon={Gauge} label={S.speed} value={`${audioSpeed.toFixed(2)}× · ${fmtTime(outLen)}`} changed={audioSpeed !== 1} focus={focus} onReset={() => setAudioSpeed(1)}>
             <input type="range" min="0.25" max="4" step="0.05" value={audioSpeed} onChange={(e) => setAudioSpeed(Number(e.target.value))} className={slider} aria-label="Speed" />
             <Segmented label="Speed presets" value={audioSpeed} onChange={setAudioSpeed} options={[0.5, 0.75, 1, 1.25, 1.5, 2, 3].map((v) => ({ value: v, label: `${v}×` }))} />
-            <p className="text-[11px] text-medium-gray">Pitch stays the same. You hear speed changes live while playing.</p>
+            <p className="text-[11px] text-medium-gray">{S.speedHint}</p>
           </Control>
         )
       case 'pitch':
         return (
-          <Control key={id} icon={Music2} label="Pitch" value={`${semitones > 0 ? '+' : ''}${semitones} semitones`} changed={semitones !== 0} focus={focus} onReset={() => setSemitones(0)}>
+          <Control key={id} icon={Music2} label={S.pitch} value={`${semitones > 0 ? '+' : ''}${semitones} ${S.semitones}`} changed={semitones !== 0} focus={focus} onReset={() => setSemitones(0)}>
             <input type="range" min="-12" max="12" step="1" value={semitones} onChange={(e) => setSemitones(Number(e.target.value))} className={slider} aria-label="Pitch in semitones" />
             <Segmented label="Pitch presets" value={semitones} onChange={setSemitones} options={[-12, -5, -2, -1, 0, 1, 2, 5, 12].map((v) => ({ value: v, label: v > 0 ? `+${v}` : `${v}` }))} />
-            <p className="text-[11px] text-medium-gray">Speed stays the same. Press “Hear 10 s” to listen.</p>
+            <p className="text-[11px] text-medium-gray">{S.pitchHint}</p>
           </Control>
         )
       case 'bass':
         return (
-          <Control key={id} icon={Waves} label="Bass boost" value={bassDb === 0 ? 'Off' : `+${bassDb} dB`} changed={bassDb > 0} focus={focus} onReset={() => setBassDb(0)}>
+          <Control key={id} icon={Waves} label={S.bass} value={bassDb === 0 ? S.off : `+${bassDb} dB`} changed={bassDb > 0} focus={focus} onReset={() => setBassDb(0)}>
             <input type="range" min="0" max="18" step="1" value={bassDb} onChange={(e) => setBassDb(Number(e.target.value))} className={slider} aria-label="Bass boost in decibels" />
-            <Segmented label="Bass presets" value={bassDb} onChange={setBassDb} options={[{ value: 0, label: 'Off' }, { value: 4, label: 'Light' }, { value: 8, label: 'Punchy' }, { value: 12, label: 'Heavy' }, { value: 18, label: 'Max' }]} />
+            <Segmented label="Bass presets" value={bassDb} onChange={setBassDb} options={[{ value: 0, label: S.off }, { value: 4, label: S.light }, { value: 8, label: S.punchy }, { value: 12, label: S.heavy }, { value: 18, label: S.max }]} />
           </Control>
         )
       case 'fade':
         return (
-          <Control key={id} icon={TrendingUp} label="Fade in / out" value={fadeIn || fadeOut ? `${fadeIn}s / ${fadeOut}s` : 'Off'} changed={fadeIn > 0 || fadeOut > 0} focus={focus} onReset={() => { setFadeIn(0); setFadeOut(0) }}>
+          <Control key={id} icon={TrendingUp} label={S.fade} value={fadeIn || fadeOut ? `${fadeIn}s / ${fadeOut}s` : S.off} changed={fadeIn > 0 || fadeOut > 0} focus={focus} onReset={() => { setFadeIn(0); setFadeOut(0) }}>
             <label className="flex items-center gap-3 text-[12px] text-medium-gray">
               <TrendingUp className="w-3.5 h-3.5 shrink-0" />
-              <span className="w-8">In</span>
+              <span className="w-8">{S.in}</span>
               <input type="range" min="0" max="10" step="0.5" value={fadeIn} onChange={(e) => setFadeIn(Number(e.target.value))} className={slider} aria-label="Fade in seconds" />
               <span className="font-mono w-9 text-right tabular-nums">{fadeIn}s</span>
             </label>
             <label className="flex items-center gap-3 text-[12px] text-medium-gray">
               <TrendingDown className="w-3.5 h-3.5 shrink-0" />
-              <span className="w-8">Out</span>
+              <span className="w-8">{S.out}</span>
               <input type="range" min="0" max="10" step="0.5" value={fadeOut} onChange={(e) => setFadeOut(Number(e.target.value))} className={slider} aria-label="Fade out seconds" />
               <span className="font-mono w-9 text-right tabular-nums">{fadeOut}s</span>
             </label>
@@ -387,9 +401,9 @@ export default function AudioStudioWorkspace({
         )
       case 'reverse':
         return (
-          <Control key={id} icon={Undo2} label="Reverse" value={reverse ? 'On' : 'Off'} changed={reverse} focus={focus} onReset={() => setReverse(false)}>
+          <Control key={id} icon={Undo2} label={S.reverse} value={reverse ? S.on : S.off} changed={reverse} focus={focus} onReset={() => setReverse(false)}>
             <label className="flex items-center justify-between gap-3 cursor-pointer">
-              <span className="text-[12px] text-medium-gray">Play the selection backwards</span>
+              <span className="text-[12px] text-medium-gray">{S.reverseHint}</span>
               <button
                 type="button"
                 role="switch"
@@ -413,9 +427,9 @@ export default function AudioStudioWorkspace({
         <section className="px-6 pt-12 md:pt-16 pb-6">
           <div className="max-w-3xl mx-auto text-center">
             <nav aria-label="Breadcrumb" className="flex items-center justify-center gap-1.5 text-xs text-medium-gray mb-5">
-              <Link href="/" className="hover:text-charcoal dark:hover:text-white">Home</Link>
+              <Link href={homeHref} className="hover:text-charcoal dark:hover:text-white">{S.home}</Link>
               <span aria-hidden>›</span>
-              <Link href="/tools#audio" className="hover:text-charcoal dark:hover:text-white">Audio tools</Link>
+              <Link href={toolsHref} className="hover:text-charcoal dark:hover:text-white">{S.audioTools}</Link>
               <span aria-hidden>›</span>
               <span className="text-charcoal dark:text-white">{toolTitle}</span>
             </nav>
@@ -445,18 +459,19 @@ export default function AudioStudioWorkspace({
               className="sr-only"
             />
             <Upload className="w-8 h-8 mx-auto text-[#FF5A00] mb-4" />
-            <span className="block text-lg font-bold mb-1">Drop your audio or video here</span>
+            <span className="block text-lg font-bold mb-1">{S.drop}</span>
             <span className="block text-sm text-medium-gray mb-6">MP3, WAV, M4A, AAC, OGG, FLAC, MP4, WebM</span>
             <span className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#FF5A00] hover:bg-[#E65100] text-white text-sm font-bold transition-colors">
-              Choose file
+              {S.choose}
             </span>
             <span className="block text-xs text-medium-gray mt-6">
-              <Lock className="inline w-3.5 h-3.5 mr-1 -mt-0.5" />Processed on your device. Nothing is uploaded.
+              <Lock className="inline w-3.5 h-3.5 mr-1 -mt-0.5" />{S.private}
             </span>
           </label>
+          {currentPath && <LanguageLinks path={currentPath} label={S.alsoIn} />}
           {currentPath && GUIDE_FOR_TOOL[currentPath] && (
             <p className="max-w-3xl mx-auto mt-4 text-center text-sm text-medium-gray">
-              New to this? Read the guide:{' '}
+              {S.guideLead}{' '}
               <Link href={`/blog/${GUIDE_FOR_TOOL[currentPath].slug}`} className="font-semibold text-[#FF5A00] hover:underline">
                 {GUIDE_FOR_TOOL[currentPath].title} →
               </Link>
@@ -474,7 +489,7 @@ export default function AudioStudioWorkspace({
       <section className="px-4 md:px-6 pt-6 pb-12 max-w-7xl mx-auto">
         {/* Top bar */}
         <div className="flex flex-wrap items-center gap-3 mb-4">
-          <button onClick={handleStartOver} className="flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-sm text-medium-gray hover:text-charcoal dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-900" aria-label="Choose a different file">
+          <button onClick={handleStartOver} className="flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-sm text-medium-gray hover:text-charcoal dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-900" aria-label={S.chooseOther}>
             <ArrowLeft className="w-4 h-4" />
           </button>
           <div className="w-9 h-9 rounded-lg bg-neutral-100 dark:bg-neutral-900 flex items-center justify-center shrink-0">
@@ -485,8 +500,8 @@ export default function AudioStudioWorkspace({
             <div className="text-[12px] text-medium-gray font-mono tabular-nums flex flex-wrap gap-x-2">
               <span>{formatBytes(file.size)}</span>
               {duration > 0 && <span>· {fmtTime(duration)}</span>}
-              {decoded && <span>· {decoded.numberOfChannels > 1 ? 'Stereo' : 'Mono'} · {(decoded.sampleRate / 1000).toFixed(1)} kHz</span>}
-              {!decoded && !errorMsg && <span className="text-[#FF5A00]">· reading…</span>}
+              {decoded && <span>· {decoded.numberOfChannels > 1 ? S.stereo : S.mono} · {(decoded.sampleRate / 1000).toFixed(1)} kHz</span>}
+              {!decoded && !errorMsg && <span className="text-[#FF5A00]">· {S.reading}</span>}
             </div>
           </div>
           <span className="hidden md:inline text-sm font-semibold text-medium-gray">{toolTitle}</span>
@@ -502,8 +517,8 @@ export default function AudioStudioWorkspace({
               {!decoded && !errorMsg && (
                 <div className="absolute inset-0 z-20 rounded-2xl bg-white/85 dark:bg-neutral-950/85 flex flex-col items-center justify-center gap-3">
                   <Loader2 className="w-8 h-8 animate-spin text-[#FF5A00]" />
-                  <span className="text-sm font-semibold">Reading your file…</span>
-                  <span className="text-xs text-medium-gray">Large files can take a few seconds</span>
+                  <span className="text-sm font-semibold">{S.readingFile}</span>
+                  <span className="text-xs text-medium-gray">{S.largeFiles}</span>
                 </div>
               )}
               {audioUrl && (
@@ -516,6 +531,7 @@ export default function AudioStudioWorkspace({
                   audioSpeed={audioSpeed}
                   onRegionChange={handleRegionChange}
                   onCurrentTimeChange={(t) => setCurrentTime(t)}
+                  labels={{ toStart: S.toStart, playCut: S.playCut, loop: S.loop, cut: S.cutLabel, fit: S.fit, keysHint: S.keysHint }}
                 />
               )}
             </div>
@@ -523,14 +539,14 @@ export default function AudioStudioWorkspace({
             <div className={`min-w-0 lg:col-start-1 lg:row-start-2 rounded-2xl border border-border dark:border-neutral-800 bg-white dark:bg-neutral-950 ${initialTab === 'trim' ? 'ring-1 ring-[#FF5A00]/30' : ''}`}>
               <div className="flex items-center justify-between px-4 py-3 border-b border-border dark:border-neutral-800">
                 <span className="flex items-center gap-2 text-[13px] font-semibold">
-                  <Scissors className={`w-4 h-4 ${isTrimmed || initialTab === 'trim' ? 'text-[#FF5A00]' : 'text-medium-gray'}`} /> Selection
+                  <Scissors className={`w-4 h-4 ${isTrimmed || initialTab === 'trim' ? 'text-[#FF5A00]' : 'text-medium-gray'}`} /> {S.selection}
                 </span>
-                <span className="font-mono text-[12px] text-medium-gray tabular-nums">{fmtTime(selLen)} selected</span>
+                <span className="font-mono text-[12px] text-medium-gray tabular-nums">{fmtTime(selLen)} {S.selected}</span>
               </div>
               <div className="p-4 grid sm:grid-cols-2 gap-3">
                 {([
-                  { label: 'Start', value: startSec, set: (v: number) => setStartSec(Math.max(0, Math.min(v, effectiveEnd - 0.1))) },
-                  { label: 'End', value: effectiveEnd, set: (v: number) => setEndSec(Math.min(duration || v, Math.max(startSec + 0.1, v))) },
+                  { label: S.start, value: startSec, set: (v: number) => setStartSec(Math.max(0, Math.min(v, effectiveEnd - 0.1))) },
+                  { label: S.end, value: effectiveEnd, set: (v: number) => setEndSec(Math.min(duration || v, Math.max(startSec + 0.1, v))) },
                 ] as const).map((p) => (
                   <div key={p.label} className="flex items-center gap-2">
                     <label className="text-[12px] font-semibold text-medium-gray w-9">{p.label}</label>
@@ -544,28 +560,28 @@ export default function AudioStudioWorkspace({
                         aria-label={`${p.label} time in seconds`}
                         className="w-full pl-3 pr-9 py-2 rounded-lg border border-border dark:border-neutral-800 bg-transparent font-mono text-sm tabular-nums focus:outline-none focus:border-[#FF5A00]"
                       />
-                      <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] text-medium-gray">sec</span>
+                      <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] text-medium-gray">{S.sec}</span>
                     </div>
                     <button type="button" onClick={() => p.set(Number(currentTime.toFixed(2)))} title={`Set ${p.label.toLowerCase()} to playhead (${fmtTime(currentTime)})`} className="px-2.5 py-2 rounded-lg border border-border dark:border-neutral-800 text-[12px] font-semibold text-medium-gray hover:text-charcoal dark:hover:text-white whitespace-nowrap">
-                      ⇤ Playhead
+                      ⇤ {S.playhead}
                     </button>
                   </div>
                 ))}
               </div>
               <div className="px-4 pb-4 flex flex-wrap gap-1.5">
-                <button type="button" onClick={() => { setStartSec(0); setEndSec(duration) }} className="px-2.5 py-1 rounded-md border border-border dark:border-neutral-800 text-[12px] font-semibold text-medium-gray hover:text-charcoal dark:hover:text-white">Whole track</button>
-                <button type="button" onClick={() => { setStartSec(0); setEndSec(Math.min(duration, 30)) }} className="px-2.5 py-1 rounded-md border border-border dark:border-neutral-800 text-[12px] font-semibold text-medium-gray hover:text-charcoal dark:hover:text-white">First 30 s</button>
-                <button type="button" onClick={() => { const s = Number(currentTime.toFixed(2)); setStartSec(s); setEndSec(Math.min(duration, s + 30)) }} className="px-2.5 py-1 rounded-md border border-border dark:border-neutral-800 text-[12px] font-semibold text-medium-gray hover:text-charcoal dark:hover:text-white">30 s from playhead</button>
+                <button type="button" onClick={() => { setStartSec(0); setEndSec(duration) }} className="px-2.5 py-1 rounded-md border border-border dark:border-neutral-800 text-[12px] font-semibold text-medium-gray hover:text-charcoal dark:hover:text-white">{S.wholeTrack}</button>
+                <button type="button" onClick={() => { setStartSec(0); setEndSec(Math.min(duration, 30)) }} className="px-2.5 py-1 rounded-md border border-border dark:border-neutral-800 text-[12px] font-semibold text-medium-gray hover:text-charcoal dark:hover:text-white">{S.first30}</button>
+                <button type="button" onClick={() => { const s = Number(currentTime.toFixed(2)); setStartSec(s); setEndSec(Math.min(duration, s + 30)) }} className="px-2.5 py-1 rounded-md border border-border dark:border-neutral-800 text-[12px] font-semibold text-medium-gray hover:text-charcoal dark:hover:text-white">{S.from30}</button>
               </div>
             </div>
 
           {/* adjustments */}
             <div className="lg:col-start-2 lg:row-start-1 lg:row-span-3 rounded-2xl border border-border dark:border-neutral-800 bg-white dark:bg-neutral-950 overflow-hidden">
               <div className="flex items-center justify-between px-4 py-3 border-b border-border dark:border-neutral-800">
-                <span className="text-[13px] font-bold">Adjust</span>
+                <span className="text-[13px] font-bold">{S.adjust}</span>
                 {edits.length > 0 && (
                   <button type="button" onClick={resetEdits} className="text-[12px] font-semibold text-medium-gray hover:text-charcoal dark:hover:text-white flex items-center gap-1">
-                    <RotateCcw className="w-3 h-3" /> Reset all
+                    <RotateCcw className="w-3 h-3" /> {S.resetAll}
                   </button>
                 )}
               </div>
@@ -575,23 +591,23 @@ export default function AudioStudioWorkspace({
             {/* export */}
             <div className="min-w-0 lg:col-start-1 lg:row-start-3 rounded-2xl border border-border dark:border-neutral-800 bg-white dark:bg-neutral-950 p-4 space-y-3.5">
               <div className="flex items-center justify-between">
-                <span className="text-[13px] font-bold">Export</span>
+                <span className="text-[13px] font-bold">{S.export}</span>
                 <span className="text-[12px] text-medium-gray font-mono tabular-nums">≈ {formatBytes(estBytes)} · {fmtTime(outLen)}</span>
               </div>
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5 text-[12px]">
                 <div className="flex items-center gap-2">
-                  <span className="text-medium-gray font-semibold w-16 sm:w-auto">Format</span>
+                  <span className="text-medium-gray font-semibold w-16 sm:w-auto">{S.format}</span>
                   <Segmented label="Format" value={exportFormat} onChange={setExportFormat} options={[{ value: 'mp3', label: 'MP3' }, { value: 'wav', label: 'WAV' }]} />
                 </div>
                 {exportFormat === 'mp3' && (
                   <div className="flex items-center gap-2">
-                    <span className="text-medium-gray font-semibold w-16 sm:w-auto">Quality</span>
+                    <span className="text-medium-gray font-semibold w-16 sm:w-auto">{S.quality}</span>
                     <Segmented label="MP3 quality" value={bitrate} onChange={setBitrate} options={[{ value: 128, label: '128k' }, { value: 192, label: '192k' }, { value: 320, label: '320k' }]} />
                   </div>
                 )}
                 <div className="flex items-center gap-2">
-                  <span className="text-medium-gray font-semibold w-16 sm:w-auto">Channels</span>
-                  <Segmented label="Channels" value={mono ? 'mono' : 'stereo'} onChange={(v) => setMono(v === 'mono')} options={[{ value: 'stereo', label: 'Stereo' }, { value: 'mono', label: 'Mono' }]} />
+                  <span className="text-medium-gray font-semibold w-16 sm:w-auto">{S.channels}</span>
+                  <Segmented label="Channels" value={mono ? 'mono' : 'stereo'} onChange={(v) => setMono(v === 'mono')} options={[{ value: 'stereo', label: S.stereo }, { value: 'mono', label: S.mono }]} />
                 </div>
               </div>
               <div className="flex flex-col sm:flex-row gap-2">
@@ -605,11 +621,11 @@ export default function AudioStudioWorkspace({
                     type="button"
                     onClick={playPreview}
                     disabled={!decoded}
-                    title="Hear 10 seconds from the playhead with every effect applied"
+                    title={S.hearTitle}
                     className="flex items-center gap-1.5 px-3 py-2 rounded-lg border border-border dark:border-neutral-800 text-[13px] font-semibold hover:bg-neutral-50 dark:hover:bg-neutral-900 disabled:opacity-50 whitespace-nowrap"
                   >
                     {previewState === 'rendering' ? <Loader2 className="w-4 h-4 animate-spin" /> : previewState === 'playing' ? <Square className="w-3.5 h-3.5 fill-current" /> : <Headphones className="w-4 h-4" />}
-                    {previewState === 'playing' ? 'Stop' : 'Hear 10 s'}
+                    {previewState === 'playing' ? S.stop : S.hear}
                   </button>
                   <button
                     type="button"
@@ -617,14 +633,14 @@ export default function AudioStudioWorkspace({
                     disabled={!decoded || isProcessing}
                     className="flex items-center justify-center gap-2 px-5 py-2 rounded-lg bg-[#FF5A00] hover:bg-[#E65100] text-white text-[14px] font-bold transition-colors disabled:opacity-50 whitespace-nowrap"
                   >
-                    <Download className="w-4 h-4" /> Export {exportFormat.toUpperCase()}
+                    <Download className="w-4 h-4" /> {S.export} {exportFormat.toUpperCase()}
                   </button>
                 </div>
               )}
               </div>
               {edits.length > 0 && (
                 <p className="text-[12px] text-medium-gray leading-relaxed">
-                  <span className="font-semibold text-charcoal dark:text-white">Changes: </span>
+                  <span className="font-semibold text-charcoal dark:text-white">{S.changes} </span>
                   {edits.join(' · ')}
                 </p>
               )}
@@ -655,8 +671,8 @@ export default function AudioStudioWorkspace({
               </svg>
               <span className="absolute inset-0 flex items-center justify-center font-mono text-xl font-bold tabular-nums">{Math.round(progress.pct * 100)}%</span>
             </div>
-            <p className="font-bold mb-1">{progress.stage || 'Working'}…</p>
-            <p className="text-[13px] text-medium-gray">Processing {fmtTime(outLen)} of audio on your device. Keep this tab open.</p>
+            <p className="font-bold mb-1">{(S as Record<string, string>)[progress.stage] ?? progress.stage ?? S.working}…</p>
+            <p className="text-[13px] text-medium-gray">{S.processingPre} {fmtTime(outLen)} {S.processingPost}</p>
           </div>
         </div>
       )}
@@ -669,28 +685,28 @@ export default function AudioStudioWorkspace({
               <div className="flex items-start gap-3 min-w-0">
                 <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
                 <div className="min-w-0">
-                  <h3 id="result-title" className="font-bold">Done</h3>
+                  <h3 id="result-title" className="font-bold">{S.done}</h3>
                   <p className="text-[12px] text-medium-gray font-mono truncate">{result.name} · {result.size}</p>
                 </div>
               </div>
-              <button onClick={() => setResult(null)} className="p-1.5 rounded-lg text-medium-gray hover:text-charcoal dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-900" aria-label="Close">
+              <button onClick={() => setResult(null)} className="p-1.5 rounded-lg text-medium-gray hover:text-charcoal dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-900" aria-label={S.close}>
                 <X className="w-4 h-4" />
               </button>
             </div>
             <div className="p-5 space-y-3">
               <audio controls src={result.url} className="w-full" preload="auto" />
               <a href={result.url} download={result.name} className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-[#FF5A00] hover:bg-[#E65100] text-white text-sm font-bold">
-                <Download className="w-4 h-4" /> Download {result.name.split('.').pop()?.toUpperCase()}
+                <Download className="w-4 h-4" /> {S.download} {result.name.split('.').pop()?.toUpperCase()}
               </a>
-              <button onClick={() => setResult(null)} className="w-full py-2 text-[13px] font-semibold text-medium-gray hover:text-charcoal dark:hover:text-white">Back to editing</button>
+              <button onClick={() => setResult(null)} className="w-full py-2 text-[13px] font-semibold text-medium-gray hover:text-charcoal dark:hover:text-white">{S.back}</button>
             </div>
             {nextTools.length > 0 && (
               <div className="px-5 pb-5">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-medium-gray mb-2">Next</p>
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-medium-gray mb-2">{S.next}</p>
                 <div className="grid grid-cols-2 gap-1.5">
                   {nextTools.map((t) => (
                     <Link key={t.href} href={t.href} className="flex items-center gap-2 px-3 py-2 rounded-lg border border-border dark:border-neutral-800 text-[12px] font-semibold hover:border-[#FF5A00]/50 hover:text-[#FF5A00]">
-                      <t.icon className="w-3.5 h-3.5 shrink-0" /> <span className="truncate">{t.name}</span>
+                      {t.icon && <t.icon className="w-3.5 h-3.5 shrink-0" />} <span className="truncate">{t.name}</span>
                     </Link>
                   ))}
                 </div>

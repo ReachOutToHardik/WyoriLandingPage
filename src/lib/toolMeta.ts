@@ -1,3 +1,4 @@
+import { hreflang } from '@/lib/i18n/routes'
 import type { Metadata } from 'next'
 
 const SITE = 'https://www.wyori.app'
@@ -8,7 +9,7 @@ export function toolMeta({ title, description, path, ogTitle }: { title: string;
   return {
     title,
     description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, languages: hreflang(path) },
     openGraph: {
       title: ogTitle ?? title,
       description,

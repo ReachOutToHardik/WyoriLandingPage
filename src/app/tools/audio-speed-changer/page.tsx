@@ -1,3 +1,4 @@
+import { hreflang } from '@/lib/i18n/routes'
 import type { Metadata } from "next"
 import AudioSpeedClient from "./client"
 
@@ -70,7 +71,7 @@ export const metadata: Metadata = {
     images: ['/og?p=/tools/audio-speed-changer'],
     creator: '@wyoriapp',
   },
-  alternates: { canonical: 'https://www.wyori.app/tools/audio-speed-changer' },
+  alternates: { canonical: 'https://www.wyori.app/tools/audio-speed-changer', languages: hreflang('/tools/audio-speed-changer') },
 }
 
 export default function AudioSpeedChangerPage() {

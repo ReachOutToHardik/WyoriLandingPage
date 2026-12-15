@@ -1,3 +1,4 @@
+import { hreflang } from '@/lib/i18n/routes'
 import type { Metadata } from 'next'
 import AudioExtractorClient from './client'
 
@@ -66,7 +67,7 @@ export const metadata: Metadata = {
     images: ['/og?p=/tools/audio-extractor'],
     creator: '@wyoriapp',
   },
-  alternates: { canonical: 'https://www.wyori.app/tools/audio-extractor' },
+  alternates: { canonical: 'https://www.wyori.app/tools/audio-extractor', languages: hreflang('/tools/audio-extractor') },
 }
 
 export default function AudioExtractorPage() {

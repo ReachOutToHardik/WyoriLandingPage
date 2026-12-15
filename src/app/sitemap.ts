@@ -1,20 +1,27 @@
 import type { MetadataRoute } from 'next'
 import { ALL_TOOLS, AUDIO_TOOLS, IMAGE_TOOLS, IMAGE_SIZE_PAGES, FORMAT_PAGES } from '@/lib/toolsCatalog'
 import { BLOG_SLUGS } from '@/lib/blogPosts'
+import { LANGS, LOCAL_TOOLS, HOME_HREFLANG, hreflang } from '@/lib/i18n/routes'
 
 const BASE = 'https://www.wyori.app'
 
 /**
  * Only pages that exist and are meant to be indexed. Thin variants (e.g. home-loan amount pages)
- * are noindexed and deliberately left out.
+ * are noindexed and deliberately left out. Pages with translations carry hreflang alternates.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date()
-  const entry = (path: string, priority: number, changeFrequency: 'weekly' | 'monthly' | 'yearly' = 'monthly') => ({
+  const entry = (
+    path: string,
+    priority: number,
+    changeFrequency: 'weekly' | 'monthly' | 'yearly' = 'monthly',
+    languages?: Record<string, string>
+  ): MetadataRoute.Sitemap[number] => ({
     url: `${BASE}${path}`,
     lastModified: now,
     changeFrequency,
     priority,
+    ...(languages ? { alternates: { languages } } : {}),
   })
 
   const toolPaths = new Set(ALL_TOOLS.map((t) => t.href))
@@ -24,9 +31,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const image = new Set([...IMAGE_TOOLS.map((t) => t.href)])
 
   return [
-    entry('', 1, 'weekly'),
+    entry('', 1, 'weekly', HOME_HREFLANG),
     entry('/tools', 0.95, 'weekly'),
-    ...[...toolPaths].map((p) => entry(p, audio.has(p) ? 0.9 : image.has(p) ? 0.7 : 0.6)),
+    ...[...toolPaths].map((p) => entry(p, audio.has(p) ? 0.9 : image.has(p) ? 0.7 : 0.6, 'monthly', hreflang(p))),
+    // translated audio tools and their language home pages
+    ...LANGS.map((l) => entry(`/${l}`, 0.8, 'weekly', HOME_HREFLANG)),
+    ...LANGS.flatMap((l) => LOCAL_TOOLS.map((t) => entry(`/${l}/${t.slugs[l]}`, 0.8, 'monthly', hreflang(`/${l}/${t.slugs[l]}`)))),
     entry('/url-shortener', 0.5),
     entry('/qr-code-generator', 0.5),
     entry('/blog', 0.5, 'weekly'),
