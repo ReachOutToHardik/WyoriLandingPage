@@ -1,9 +1,11 @@
+import { ogFor } from '@/lib/toolMeta'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'Terms of Service',
   description: 'Wyori Terms of Service. Read our terms governing the use of the Wyori link management platform.',
   alternates: { canonical: 'https://www.wyori.app/terms' },
+  ...ogFor("/terms", "Terms of Service", "Wyori Terms of Service. Read our terms governing the use of the Wyori link management platform."),
 }
 
 export default function TermsPage() {

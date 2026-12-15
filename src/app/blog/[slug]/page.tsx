@@ -19,7 +19,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!post) return {}
   const url = `${SITE}/blog/${slug}`
   return {
-    title: post.title,
+    // long guide titles skip the " | Wyori" suffix so search results do not cut them off
+    title: post.title.length > 52 ? { absolute: post.title } : post.title,
     description: post.description,
     alternates: { canonical: url },
     openGraph: {

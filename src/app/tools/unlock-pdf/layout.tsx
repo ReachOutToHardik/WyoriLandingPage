@@ -1,12 +1,17 @@
+import ToolContent from '@/components/ToolContent'
 import { toolMeta } from '@/lib/toolMeta'
+import { TOOL_CONTENT } from '@/lib/toolContent'
+import { PDF_TOOLS } from '@/lib/toolsCatalog'
 
-export const metadata = toolMeta({
-  title: 'Unlock PDF: Remove a PDF Password You Know, Free',
-  description:
-    'Remove the password from a PDF when you know it, so it opens without asking. Runs in your browser, the file is never uploaded. Free, no signup.',
-  path: '/tools/unlock-pdf',
-})
+const c = TOOL_CONTENT['unlock-pdf']
+
+export const metadata = toolMeta({ title: c.title, description: c.description, path: c.path })
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return children
+  return (
+    <>
+      {children}
+      <ToolContent c={c} related={PDF_TOOLS} />
+    </>
+  )
 }

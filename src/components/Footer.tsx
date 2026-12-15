@@ -15,7 +15,6 @@ const footerLinks: Record<string, { href: string; label: string }[]> = {
     { href: '/tools', label: 'All free tools' },
     { href: '/blog', label: 'Guides' },
     { href: '/url-shortener', label: 'URL shortener' },
-    { href: '/qr-code-generator', label: 'QR code generator' },
     { href: '/about', label: 'About' },
     { href: '/contact', label: 'Contact' },
   ],

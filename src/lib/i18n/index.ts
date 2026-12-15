@@ -33,6 +33,6 @@ export function hubMetadata(lang: Lang): Metadata {
     title: { absolute: `${h.metaTitle} | Wyori` },
     description: h.metaDescription,
     alternates: { canonical: url, languages: HOME_HREFLANG },
-    openGraph: { title: h.metaTitle, description: h.metaDescription, url, siteName: 'Wyori', type: 'website', locale: LOCALES[lang].htmlLang, images: [{ url: '/og-image.png', width: 1200, height: 630 }] },
+    openGraph: { title: h.metaTitle, description: h.metaDescription, url, siteName: 'Wyori', type: 'website', locale: LOCALES[lang].htmlLang, images: [{ url: `/og?p=/${lang}`, width: 1200, height: 630 }] },
   }
 }

@@ -15,8 +15,10 @@ export const metadata: Metadata = {
     description: config.metaDescription,
     url: `https://www.wyori.app/tools/${config.slug}`,
     siteName: 'Wyori',
-    type: 'website',
+    type: 'website',
+    images: [{ url: `/og?p=/tools/${config.slug}`, width: 1200, height: 630 }],
   },
+  twitter: { card: 'summary_large_image', images: [`/og?p=/tools/${config.slug}`] },
 }
 
 export default function BmiCalculatorPage() {

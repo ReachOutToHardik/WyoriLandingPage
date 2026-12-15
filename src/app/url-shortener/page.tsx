@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     title: 'Free URL Shortener  - Shorten, Brand & Track Links',
     description: 'Better than Bitly. Free URL shortener with custom domains, click analytics, QR codes, and team workspaces.',
     url: 'https://www.wyori.app/url-shortener',
-    images: [{ url: '/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: '/og?p=/url-shortener', width: 1200, height: 630 }],
   },
 }
 

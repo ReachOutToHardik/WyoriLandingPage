@@ -2,8 +2,10 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'Free QR Code Generator with Analytics — Dynamic QR Codes & Scan Tracking',
-  description: 'Generate dynamic QR codes with real-time scan analytics for free. Track scans by location, device, and time. Custom colors, logos, SVG/PNG download. No signup to start →',
+  // Marketing page for the paused link-shortener product (dynamic QR codes need its backend): kept reachable, not indexed
+  robots: { index: false, follow: true },
+  title: 'Dynamic QR Codes for Wyori Short Links',
+  description: 'Dynamic QR codes linked to Wyori short links, part of the Wyori link management product.',
   alternates: { canonical: 'https://www.wyori.app/qr-code-generator' },
   openGraph: {
     title: 'Free QR Code Generator with Analytics — Dynamic QR Codes',

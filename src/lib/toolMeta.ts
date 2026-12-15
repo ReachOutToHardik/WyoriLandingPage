@@ -21,3 +21,13 @@ export function toolMeta({ title, description, path, ogTitle }: { title: string;
     twitter: { card: 'summary_large_image', title: ogTitle ?? title, description, images: [`/og?p=${path}`] },
   }
 }
+
+/** Social preview metadata (Open Graph + Twitter) for a non-tool page, with its own /og image. */
+export function ogFor(path: string, title: string, description: string): Pick<Metadata, 'openGraph' | 'twitter'> {
+  const url = `${SITE}${path === '/' ? '' : path}`
+  const image = `/og?p=${path}`
+  return {
+    openGraph: { title, description, url, siteName: 'Wyori', type: 'website', images: [{ url: image, width: 1200, height: 630, alt: title }] },
+    twitter: { card: 'summary_large_image', title, description, images: [image] },
+  }
+}

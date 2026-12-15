@@ -41,7 +41,7 @@ export default function AddPageNumbersPage() {
     setStep('loading')
     try {
       const buffer = await file.arrayBuffer()
-      const bytes = await addPageNumbersToPDF(buffer, formatStr)
+      const bytes = await addPageNumbersToPDF(buffer, formatStr, position)
       setNumberedBytes(bytes)
       setTimeout(() => {
         setStep('download')

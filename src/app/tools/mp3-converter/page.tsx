@@ -4,7 +4,7 @@ import { toolMeta } from '@/lib/toolMeta'
 const path = '/tools/mp3-converter'
 
 export const metadata = toolMeta({
-  title: 'MP3 Converter Online Free: WAV, M4A, OGG, FLAC & MP4 to MP3',
+  title: 'MP3 Converter: WAV, M4A, OGG, FLAC to MP3 Free',
   description:
     'Convert WAV, M4A, AAC, OGG, FLAC, MP4 and WebM files to MP3 (or WAV) in your browser. Choose 128, 192 or 320 kbps. No upload, no signup, no watermark.',
   path,

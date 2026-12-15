@@ -5,7 +5,7 @@ const id: Locale = {
   hub: {
     metaTitle: 'Alat audio gratis langsung di browser (tanpa upload)',
     metaDescription:
-      'Potong MP3, ubah kecepatan tanpa mengubah nada, perkeras volume, dan konversi ke MP3 secara gratis. Semua berjalan di browser, file tidak pernah keluar dari perangkatmu.',
+      'Potong MP3, ubah kecepatan tanpa mengubah nada, perkeras volume, dan konversi ke MP3 gratis, langsung di browser tanpa upload.',
     title: 'Alat audio gratis, langsung di browser',
     intro:
       'Potong lagu, percepat audio tanpa suara cempreng, perkeras volume, dan konversi ke MP3. Tanpa daftar, tanpa watermark, dan tanpa upload: semuanya diproses di perangkatmu sendiri.',

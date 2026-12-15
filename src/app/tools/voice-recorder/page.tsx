@@ -1,19 +1,18 @@
-import type { Metadata } from "next"
-import VoiceRecorderClient from "./client"
+import VoiceRecorderClient from './client'
+import ToolContent from '@/components/ToolContent'
+import { toolMeta } from '@/lib/toolMeta'
+import { TOOL_CONTENT } from '@/lib/toolContent'
+import { AUDIO_TOOLS } from '@/lib/toolsCatalog'
 
-export const metadata: Metadata = {
-  title: "Free Online Voice Recorder — Record Audio in Browser",
-  description: "Record your voice or microphone audio directly in your browser and download as MP3. Free online voice recorder — no downloads, no signup, 100% private.",
-  keywords: ["voice recorder online","online voice recorder","record audio online free","microphone recorder browser","voice recorder free","audio recorder online","record voice online","online mic recorder","browser voice recorder","record audio free"],
-  openGraph: {
-    title: "Free Online Voice Recorder",
-    description: "Record microphone audio directly in your browser and download as MP3. 100% free and private.",
-    url: "https://www.wyori.app/tools/voice-recorder",
-    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
-  },
-  alternates: { canonical: "https://www.wyori.app/tools/voice-recorder" },
-}
+const c = TOOL_CONTENT['voice-recorder']
+
+export const metadata = toolMeta({ title: c.title, description: c.description, path: c.path })
 
 export default function VoiceRecorderPage() {
-  return <VoiceRecorderClient />
+  return (
+    <>
+      <VoiceRecorderClient />
+      <ToolContent c={c} related={AUDIO_TOOLS} />
+    </>
+  )
 }

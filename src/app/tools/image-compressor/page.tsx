@@ -25,7 +25,9 @@ export const metadata: Metadata = {
     url: 'https://www.wyori.app/tools/image-compressor',
     siteName: 'Wyori',
     type: 'website',
+    images: [{ url: '/og?p=/tools/image-compressor', width: 1200, height: 630 }],
   },
+  twitter: { card: 'summary_large_image', images: ['/og?p=/tools/image-compressor'] },
 }
 
 const masterFaq = [

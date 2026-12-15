@@ -4,12 +4,16 @@ import { useState, useRef, useEffect } from 'react'
 import Link from 'next/link'
 import WyoriFunnelBanner from '@/components/WyoriFunnelBanner'
 import { AudioWaveformVisualizer } from '@/components/AudioWaveformVisualizer'
-import { Mic, Square, Play, Pause, Download, RefreshCw, Zap, Shield, HelpCircle, Lock } from 'lucide-react'
+import { Mic, Square, Play, Pause, Download, RefreshCw, Zap, Shield, HelpCircle, Lock, Loader2 } from 'lucide-react'
+import { decodeFile, renderAudio, formatBytes } from '@/lib/audioEngine'
 
 export default function VoiceRecorderClient() {
   const [recording, setRecording] = useState(false)
   const [audioUrl, setAudioUrl] = useState<string | null>(null)
   const [recordTime, setRecordTime] = useState(0)
+  const [mp3, setMp3] = useState<{ url: string; size: string } | null>(null)
+  const [converting, setConverting] = useState(false)
+  const [micError, setMicError] = useState('')
 
   const mediaRecorderRef = useRef<MediaRecorder | null>(null)
   const audioChunksRef = useRef<Blob[]>([])
@@ -26,11 +30,20 @@ export default function VoiceRecorderClient() {
       }
 
       mediaRecorderRef.current.onstop = () => {
-        const blob = new Blob(audioChunksRef.current, { type: 'audio/mp3' })
-        const url = URL.createObjectURL(blob)
-        setAudioUrl(url)
+        // The browser records WebM/Opus (or MP4 on Safari): keep it for the preview,
+        // then convert it to a real MP3 for the download.
+        const raw = new Blob(audioChunksRef.current, { type: mediaRecorderRef.current?.mimeType || 'audio/webm' })
+        setAudioUrl(URL.createObjectURL(raw))
+        setConverting(true)
+        decodeFile(new File([raw], 'recording', { type: raw.type }))
+          .then((buf) => renderAudio(buf, { start: 0, end: buf.duration, speed: 1, semitones: 0, gainPercent: 100, bassDb: 0, reverse: false, fadeIn: 0, fadeOut: 0, format: 'mp3', bitrate: 128 }))
+          .then((blob) => setMp3({ url: URL.createObjectURL(blob), size: formatBytes(blob.size) }))
+          .catch(() => setMp3(null))
+          .finally(() => setConverting(false))
       }
 
+      setMp3(null)
+      setMicError('')
       mediaRecorderRef.current.start()
       setRecording(true)
       setRecordTime(0)
@@ -39,7 +52,7 @@ export default function VoiceRecorderClient() {
         setRecordTime((t) => t + 1)
       }, 1000)
     } catch (err) {
-      alert('Microphone permission required to record audio.')
+      setMicError('Microphone access was blocked. Allow the microphone for this site in your browser settings, then try again.')
     }
   }
 
@@ -74,7 +87,7 @@ export default function VoiceRecorderClient() {
             Free Online Voice Recorder
           </h1>
           <p className="text-base md:text-lg text-medium-gray dark:text-neutral-400 max-w-2xl mx-auto leading-relaxed">
-            Record microphone audio directly in your web browser and download as MP3. 100% private & client-side.
+            Record your microphone in the browser and download a real MP3. Nothing is uploaded.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-medium-gray dark:text-neutral-400 pt-2">
@@ -119,19 +132,36 @@ export default function VoiceRecorderClient() {
             )}
           </div>
 
+          {micError && <p role="alert" className="text-sm text-red-600 dark:text-red-400">{micError}</p>}
+
           {/* Download & Preview */}
           {audioUrl && !recording && (
             <div className="p-6 bg-light-gray/60 dark:bg-neutral-900/80 border border-border dark:border-neutral-800 rounded-2xl space-y-4">
               <audio src={audioUrl} controls className="w-full" />
               <div className="flex justify-center gap-3">
-                <a
-                  href={audioUrl}
-                  download="voice_recording.mp3"
-                  className="px-6 py-3 bg-[#FF5A00] text-white font-bold rounded-xl text-xs flex items-center gap-2 hover:bg-[#E65100] transition-colors"
-                >
-                  <Download className="w-4 h-4" />
-                  Download Audio MP3
-                </a>
+                {converting ? (
+                  <span className="px-6 py-3 rounded-xl text-xs font-bold flex items-center gap-2 text-[#FF5A00] bg-[#FF5A00]/10">
+                    <Loader2 className="w-4 h-4 animate-spin" /> Making MP3…
+                  </span>
+                ) : mp3 ? (
+                  <a
+                    href={mp3.url}
+                    download="voice_recording.mp3"
+                    className="px-6 py-3 bg-[#FF5A00] text-white font-bold rounded-xl text-xs flex items-center gap-2 hover:bg-[#E65100] transition-colors"
+                  >
+                    <Download className="w-4 h-4" />
+                    Download MP3 ({mp3.size})
+                  </a>
+                ) : (
+                  <a
+                    href={audioUrl}
+                    download={`voice_recording.${(mediaRecorderRef.current?.mimeType || '').includes('mp4') ? 'm4a' : 'webm'}`}
+                    className="px-6 py-3 bg-[#FF5A00] text-white font-bold rounded-xl text-xs flex items-center gap-2 hover:bg-[#E65100] transition-colors"
+                  >
+                    <Download className="w-4 h-4" />
+                    Download recording
+                  </a>
+                )}
               </div>
             </div>
           )}

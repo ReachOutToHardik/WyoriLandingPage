@@ -1,17 +1,40 @@
 import { ImageResponse } from 'next/og'
 import { ALL_TOOLS, FORMAT_PAGES } from '@/lib/toolsCatalog'
 import { POSTS } from '@/lib/blogPosts'
+import { IMAGE_TARGETS } from '@/lib/imageCompressionTargets'
+import { CALCULATOR_TOOLS } from '@/lib/calculatorToolsData'
 
 /**
  * Per-page social preview image: /og?p=/tools/pitch-changer
  * Only paths that exist on the site are rendered (title looked up from the catalog),
  * so nobody can make wyori.app-branded images with arbitrary text.
  */
+// Fixed pages. Hindi uses English text: the image renderer has no Devanagari font.
+const STATIC: Record<string, { title: string; sub: string; label: string }> = {
+  '/': { title: 'Free tools that run in your browser', sub: 'Audio · PDF · Image · Calculators — no upload, no signup', label: 'wyori.app' },
+  '/tools': { title: 'All free tools', sub: 'Audio, PDF, image and everyday calculators', label: 'wyori.app' },
+  '/blog': { title: 'Guides', sub: 'Quick how-tos for audio, PDF and image jobs', label: 'Guides' },
+  '/about': { title: 'About Wyori', sub: 'Free browser tools that keep your files on your device', label: 'wyori.app' },
+  '/contact': { title: 'Contact Wyori', sub: 'Questions, ideas or problems with a tool', label: 'wyori.app' },
+  '/privacy': { title: 'Privacy Policy', sub: 'Your files are processed on your device', label: 'wyori.app' },
+  '/terms': { title: 'Terms of Service', sub: 'Wyori free online tools', label: 'wyori.app' },
+  '/url-shortener': { title: 'URL Shortener', sub: 'Branded short links by Wyori', label: 'wyori.app' },
+  '/es': { title: 'Herramientas de audio gratis', sub: 'Cortar, acelerar, subir volumen y convertir a MP3', label: 'Español' },
+  '/id': { title: 'Alat audio gratis', sub: 'Potong, ubah kecepatan, perkeras volume, konversi ke MP3', label: 'Bahasa Indonesia' },
+  '/hi': { title: 'Free audio tools in Hindi', sub: 'Audio cutter, speed changer, volume booster, MP3 converter', label: 'Hindi' },
+}
+
 function lookup(path: string): { title: string; sub: string; label: string } | null {
+  if (STATIC[path]) return STATIC[path]
   const tool = ALL_TOOLS.find((t) => t.href === path)
   if (tool) return { title: tool.name, sub: tool.desc, label: 'Free tool · runs in your browser' }
   const fmt = FORMAT_PAGES.find((f) => f.href === path)
   if (fmt) return { title: fmt.name, sub: 'Free converter. Nothing is uploaded.', label: 'Free tool · runs in your browser' }
+  const slug = path.match(/^\/tools\/([a-z0-9-]+)$/)?.[1]
+  const img = slug && Object.values(IMAGE_TARGETS).find((t) => t.slug === slug)
+  if (img) return { title: img.pageHeading, sub: 'Free image compressor. Nothing is uploaded.', label: 'Free tool · runs in your browser' }
+  const calc = slug && Object.values(CALCULATOR_TOOLS).find((t) => t.slug === slug)
+  if (calc) return { title: calc.name, sub: calc.pageSubtitle, label: 'Free calculator' }
   const m = path.match(/^\/blog\/([a-z0-9-]+)$/)
   if (m && POSTS[m[1]]) return { title: POSTS[m[1]].title, sub: POSTS[m[1]].tool ? `Do it with the free ${POSTS[m[1]].tool!.name}` : 'Wyori guide', label: 'Guide' }
   return null

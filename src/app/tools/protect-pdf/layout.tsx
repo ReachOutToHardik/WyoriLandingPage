@@ -1,12 +1,17 @@
+import ToolContent from '@/components/ToolContent'
 import { toolMeta } from '@/lib/toolMeta'
+import { TOOL_CONTENT } from '@/lib/toolContent'
+import { PDF_TOOLS } from '@/lib/toolsCatalog'
 
-export const metadata = toolMeta({
-  title: 'Protect PDF with a Password (AES-256), Free and Private',
-  description:
-    'Add a password to any PDF with real AES-256 encryption. The file is encrypted in your browser and never uploaded. Free, no signup, no watermark.',
-  path: '/tools/protect-pdf',
-})
+const c = TOOL_CONTENT['protect-pdf']
+
+export const metadata = toolMeta({ title: c.title, description: c.description, path: c.path })
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return children
+  return (
+    <>
+      {children}
+      <ToolContent c={c} related={PDF_TOOLS} />
+    </>
+  )
 }

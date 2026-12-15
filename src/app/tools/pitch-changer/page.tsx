@@ -4,7 +4,7 @@ import { toolMeta } from '@/lib/toolMeta'
 const path = '/tools/pitch-changer'
 
 export const metadata = toolMeta({
-  title: 'Pitch Changer Online: Change the Key of a Song, Same Speed',
+  title: 'Pitch Changer: Change a Song’s Key Online Free',
   description:
     'Shift the pitch of any song or voice up or down by up to 12 semitones without changing its speed. Free, works in your browser, exports MP3 or WAV.',
   path,

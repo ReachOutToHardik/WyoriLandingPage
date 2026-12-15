@@ -27,8 +27,8 @@ export const CALCULATOR_TOOLS: Record<string, CalculatorToolData> = {
     shortName: 'Percentage',
     badge: 'Popular',
     iconName: 'Percent',
-    metaTitle: 'Percentage Calculator Online — Find % of Any Number Instantly (Free)',
-    metaDescription: 'Free online percentage calculator: find X% of Y, what percent one number is of another, percentage of a percentage, and % increase or decrease — with the formula shown step by step. Try it →',
+    metaTitle: 'Percentage Calculator: Find % of Any Number',
+    metaDescription: 'Work out a percentage of a number, percentage change, increase or decrease, and what percent one number is of another. Free and instant.',
     keywords: [
       'percentage calculator',
       'percentage calculator online',
@@ -99,8 +99,8 @@ export const CALCULATOR_TOOLS: Record<string, CalculatorToolData> = {
     shortName: 'Age',
     badge: 'Official Use',
     iconName: 'Calendar',
-    metaTitle: 'Age Calculator — Exact Chronological Age in Years, Months & Days',
-    metaDescription: 'Calculate exact chronological age in years, months, days, hours, and seconds from date of birth. Includes leap year accuracy, countdown to next birthday, and exam age verification.',
+    metaTitle: 'Age Calculator: Exact Age in Years, Months, Days',
+    metaDescription: 'Find your exact age in years, months and days, plus the countdown to your next birthday. Free age calculator for any device.',
     keywords: [
       'age calculator',
       'calculate age from date of birth',
@@ -153,8 +153,8 @@ export const CALCULATOR_TOOLS: Record<string, CalculatorToolData> = {
     shortName: 'BMI',
     badge: 'Health Standard',
     iconName: 'Activity',
-    metaTitle: 'BMI Calculator — Free Body Mass Index & Healthy Weight Tool',
-    metaDescription: 'Calculate your Body Mass Index (BMI) using metric (cm/kg) or imperial (ft/lbs) units. View WHO weight classification, prime BMI, and your target healthy weight range.',
+    metaTitle: 'BMI Calculator: Body Mass Index & Healthy Weight',
+    metaDescription: 'Calculate your Body Mass Index in metric or imperial units and see the healthy weight range for your height. Free BMI calculator.',
     keywords: [
       'bmi calculator',
       'body mass index calculator',
@@ -208,7 +208,7 @@ export const CALCULATOR_TOOLS: Record<string, CalculatorToolData> = {
     shortName: 'EMI',
     badge: 'Financial Tool',
     iconName: 'Landmark',
-    metaTitle: 'EMI Calculator — Loan Equated Monthly Installment & Amortization',
+    metaTitle: 'EMI Calculator: Monthly Loan Payment & Interest',
     metaDescription: 'Free online EMI calculator for home, car, and personal loans. Get your monthly EMI, total interest, and full amortization table instantly — no signup. Try it →',
     keywords: [
       'emi calculator',
@@ -269,7 +269,7 @@ export const CALCULATOR_TOOLS: Record<string, CalculatorToolData> = {
     shortName: 'GST',
     badge: 'Tax Compliance',
     iconName: 'Receipt',
-    metaTitle: 'GST Calculator — Add or Remove Goods and Services Tax Online',
+    metaTitle: 'GST Calculator: Add or Remove GST Online',
     metaDescription: 'Free GST calculator: add GST or find the amount before GST from a total. Take GST out of any price at 5%, 12%, 18%, or 28% with CGST, SGST & IGST split. Instant →',
     keywords: [
       'gst calculator',
@@ -334,8 +334,8 @@ export const CALCULATOR_TOOLS: Record<string, CalculatorToolData> = {
     shortName: 'Salary',
     badge: 'Career & Pay',
     iconName: 'Wallet',
-    metaTitle: 'Salary & Wage Calculator — Convert Hourly, Monthly & Annual Pay',
-    metaDescription: 'Convert salary between hourly wage, daily, weekly, bi-weekly, monthly, and annual earnings. Includes overtime calculation, working hours customization, and tax deduction estimates.',
+    metaTitle: 'Salary Calculator: Hourly, Monthly & Annual Pay',
+    metaDescription: 'Convert pay between hourly, daily, weekly, monthly and yearly amounts. Free salary calculator for comparing job offers.',
     keywords: [
       'salary calculator',
       'hourly to salary converter',
@@ -388,8 +388,8 @@ export const CALCULATOR_TOOLS: Record<string, CalculatorToolData> = {
     shortName: 'Tip',
     badge: 'Dining & Travel',
     iconName: 'Coins',
-    metaTitle: 'Tip Calculator — Restaurant Bill Split & Gratuity Calculation',
-    metaDescription: 'Calculate tips and split restaurant bills evenly among friends. Features standard gratuity presets (10%, 15%, 18%, 20%, 25%), round-up totals, and service quality guidance.',
+    metaTitle: 'Tip Calculator: Split the Bill & Tip',
+    metaDescription: 'Calculate the tip and split the bill between friends, with rounding. Free tip calculator for restaurants and deliveries.',
     keywords: [
       'tip calculator',
       'bill split calculator',
@@ -443,7 +443,7 @@ export const CALCULATOR_TOOLS: Record<string, CalculatorToolData> = {
     badge: 'Shopping Smart',
     iconName: 'Tag',
     metaTitle: 'Discount Calculator — Price After Discount & % Off (Free)',
-    metaDescription: 'Free discount calculator: find the price after discount, how much you save, and the original price before discount. Works for % off, stacked coupons, and sales. Instant →',
+    metaDescription: 'Find the sale price and how much you save, including stacked discounts and tax. Free, instant discount calculator.',
     keywords: [
       'discount calculator',
       'online discount calculator',
@@ -508,7 +508,7 @@ export const CALCULATOR_TOOLS: Record<string, CalculatorToolData> = {
     shortName: 'Currency',
     badge: 'Live Exchange',
     iconName: 'CircleDollarSign',
-    metaTitle: 'Currency Converter — Live Foreign Exchange Rates for 35+ Currencies',
+    metaTitle: 'Currency Converter: 35+ World Currencies',
     metaDescription: 'Free currency converter & forex calculator with live exchange rates for 35+ currencies — USD, EUR, GBP, INR, JPY, AED and more. Instant money conversion, no signup →',
     keywords: [
       'currency converter',
@@ -575,8 +575,8 @@ export const CALCULATOR_TOOLS: Record<string, CalculatorToolData> = {
     shortName: 'Temperature',
     badge: 'Scientific Precision',
     iconName: 'Thermometer',
-    metaTitle: 'Temperature Converter — Convert Celsius, Fahrenheit, Kelvin & Rankine',
-    metaDescription: 'Instant temperature converter for Celsius (°C), Fahrenheit (°F), Kelvin (K), and Rankine (°R). Accurate thermal formulas, key thermodynamic benchmarks, and live calculations.',
+    metaTitle: 'Temperature Converter: °C, °F, Kelvin',
+    metaDescription: 'Convert between Celsius, Fahrenheit, Kelvin and Rankine instantly. Free temperature converter that works on any device.',
     keywords: [
       'temperature converter',
       'celsius to fahrenheit calculator',
@@ -630,8 +630,8 @@ export const CALCULATOR_TOOLS: Record<string, CalculatorToolData> = {
     shortName: 'Home Loan EMI',
     badge: 'SBI & HDFC Rates',
     iconName: 'Landmark',
-    metaTitle: 'Home Loan EMI Calculator 2026 — SBI, HDFC & EMI per Lakh Table',
-    metaDescription: 'Calculate your home loan EMI instantly. EMI per lakh is ₹868 at 8.5% for 20 years. Compare SBI, HDFC, ICICI EMIs, see total interest, and EMI tables for ₹5 Lakh to ₹2 Crore. Free →',
+    metaTitle: 'Home Loan EMI Calculator 2026 (SBI, HDFC)',
+    metaDescription: 'Calculate your home loan EMI and total interest for any amount, rate and tenure, with SBI, HDFC and ICICI rates to compare. Free.',
     keywords: [
       'home loan emi calculator',
       'home loan emi',
@@ -699,8 +699,8 @@ export const CALCULATOR_TOOLS: Record<string, CalculatorToolData> = {
     shortName: 'Car Loan EMI',
     badge: 'Auto Finance',
     iconName: 'Landmark',
-    metaTitle: 'Car Loan EMI Calculator — Auto Loan Monthly Payment & Interest',
-    metaDescription: 'Calculate car loan EMI, down payment requirements, and total interest for new and used vehicles. Compare auto loan rates from 1 to 7 years with instant payment schedules.',
+    metaTitle: 'Car Loan EMI Calculator with Down Payment',
+    metaDescription: 'Calculate your car loan EMI, total interest and the effect of a down payment, for any rate and tenure. Free auto loan calculator.',
     keywords: [
       'car loan emi calculator',
       'auto loan calculator',
@@ -751,8 +751,8 @@ export const CALCULATOR_TOOLS: Record<string, CalculatorToolData> = {
     shortName: 'Personal Loan EMI',
     badge: 'Quick Funds',
     iconName: 'Landmark',
-    metaTitle: 'Personal Loan EMI Calculator — How EMI Is Calculated (Formula + Example)',
-    metaDescription: 'Calculate personal loan EMI instantly and learn exactly how it is calculated. ₹5 Lakh at 12% for 3 years = ₹16,607/month. See the formula, total interest, and processing fee impact. Free →',
+    metaTitle: 'Personal Loan EMI Calculator (With Formula)',
+    metaDescription: 'Calculate your personal loan EMI and total interest, and see how EMI is worked out with the formula and an example. Free.',
     keywords: [
       'personal loan emi calculator',
       'emi calculator personal loan',
@@ -819,7 +819,7 @@ export const CALCULATOR_TOOLS: Record<string, CalculatorToolData> = {
     shortName: 'SIP',
     badge: 'Wealth Builder',
     iconName: 'Coins',
-    metaTitle: 'SIP Calculator — Systematic Investment Plan Mutual Fund Returns',
+    metaTitle: 'SIP Calculator: Mutual Fund SIP Returns',
     metaDescription: 'Calculate SIP returns for mutual funds. Estimate wealth gain, total invested amount, and maturity value across 5, 10, 15, and 20 years with compound interest.',
     keywords: [
       'sip calculator',
@@ -873,7 +873,7 @@ export const CALCULATOR_TOOLS: Record<string, CalculatorToolData> = {
     shortName: 'FD Calculator',
     badge: 'Guaranteed Returns',
     iconName: 'Landmark',
-    metaTitle: 'FD Calculator — Fixed Deposit Interest & Maturity Calculator (SBI, Post Office)',
+    metaTitle: 'FD Calculator: Fixed Deposit Maturity & Interest',
     metaDescription: 'Calculate Fixed Deposit (FD) interest and maturity amount. Supports quarterly compounding as per RBI standards for SBI, HDFC, ICICI, and Post Office FD schemes.',
     keywords: [
       'fd calculator',
@@ -927,7 +927,7 @@ export const CALCULATOR_TOOLS: Record<string, CalculatorToolData> = {
     shortName: 'RD Calculator',
     badge: 'Monthly Savings',
     iconName: 'Receipt',
-    metaTitle: 'RD Calculator — Recurring Deposit Interest & Maturity Amount',
+    metaTitle: 'RD Calculator: Recurring Deposit Maturity',
     metaDescription: 'Calculate Recurring Deposit (RD) maturity amount and interest earned. Uses standard quarterly compounding formula for SBI, Post Office, and commercial bank RDs.',
     keywords: [
       'rd calculator',
@@ -979,7 +979,7 @@ export const CALCULATOR_TOOLS: Record<string, CalculatorToolData> = {
     shortName: 'PPF Calculator',
     badge: 'Tax Free (EEE)',
     iconName: 'ShieldCheck',
-    metaTitle: 'PPF Calculator — Public Provident Fund Maturity & Interest Calculator',
+    metaTitle: 'PPF Calculator: 15-Year Maturity & Interest',
     metaDescription: 'Calculate Public Provident Fund (PPF) maturity value and interest. Compute annual contributions under Section 80C with 15-year EEE tax-exempt compounding.',
     keywords: [
       'ppf calculator',
@@ -1033,7 +1033,7 @@ export const CALCULATOR_TOOLS: Record<string, CalculatorToolData> = {
     shortName: 'Gratuity',
     badge: 'Retirement Benefit',
     iconName: 'Wallet',
-    metaTitle: 'Gratuity Calculator — Calculate Gratuity Amount & Tax Exemption in India',
+    metaTitle: 'Gratuity Calculator India: Amount & Tax Limit',
     metaDescription: 'Calculate employee gratuity amount under Payment of Gratuity Act 1972. Formula: (15 × Last Drawn Salary × Tenure) / 26 with ₹20 Lakh tax-free limit check.',
     keywords: [
       'gratuity calculator',
@@ -1085,7 +1085,7 @@ export const CALCULATOR_TOOLS: Record<string, CalculatorToolData> = {
     shortName: 'Marks Percentage',
     badge: '10th & 12th Board',
     iconName: 'Percent',
-    metaTitle: 'Marks to Percentage Calculator — CBSE, ICSE & State Board Percentage',
+    metaTitle: 'Marks Percentage Calculator (CBSE, ICSE, State)',
     metaDescription: 'Calculate exam marks percentage for 10th, 12th, college, and university exams. Enter marks obtained and total marks to get percentage, division, and grade.',
     keywords: [
       'marks percentage calculator',
@@ -1139,8 +1139,8 @@ export const CALCULATOR_TOOLS: Record<string, CalculatorToolData> = {
     shortName: 'CGPA to %',
     badge: 'CBSE Official (× 9.5)',
     iconName: 'Percent',
-    metaTitle: 'CGPA to Percentage Calculator — CBSE 10-Point Scale & Engineering Converter',
-    metaDescription: 'Convert 10-point CGPA to percentage using the official CBSE formula (CGPA × 9.5). Also supports university engineering conversion formulas with grade classifications.',
+    metaTitle: 'CGPA to Percentage Calculator (CBSE × 9.5)',
+    metaDescription: 'Convert CGPA to percentage with the CBSE formula (CGPA × 9.5) and common university formulas. Free and instant.',
     keywords: [
       'cgpa to percentage calculator',
       'cbse cgpa to percentage',
@@ -1194,7 +1194,7 @@ export const CALCULATOR_TOOLS: Record<string, CalculatorToolData> = {
     shortName: 'Simple Interest',
     badge: 'Basic Math',
     iconName: 'Percent',
-    metaTitle: 'Simple Interest Calculator — Calculate Interest & Maturity Amount',
+    metaTitle: 'Simple Interest Calculator with Formula',
     metaDescription: 'Free simple interest calculator. Calculate SI, principal, rate, time, and total maturity amount with formula breakdown: SI = (P × R × T) / 100.',
     keywords: [
       'simple interest calculator',
@@ -1247,8 +1247,8 @@ export const CALCULATOR_TOOLS: Record<string, CalculatorToolData> = {
     shortName: 'Compound Interest',
     badge: 'Exponential Growth',
     iconName: 'Sparkles',
-    metaTitle: 'Compound Interest Calculator — Daily, Monthly & Annual Compounding',
-    metaDescription: 'Calculate compound interest growth. Compare compounding frequencies (daily, monthly, quarterly, semi-annually, annually) with future value and interest gain breakdown.',
+    metaTitle: 'Compound Interest Calculator (Daily to Yearly)',
+    metaDescription: 'See how savings grow with daily, monthly, quarterly or yearly compounding, and how much of the total is interest. Free and instant.',
     keywords: [
       'compound interest calculator',
       'compound interest formula',

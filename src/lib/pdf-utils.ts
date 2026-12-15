@@ -31,6 +31,18 @@ export async function extractPDFPages(pdfBuffer: ArrayBuffer, pageNumbers: numbe
 /**
  * Convert Image ArrayBuffers (JPG/PNG) into a single PDF Uint8Array.
  */
+/** Decode any browser-supported image and re-encode it as PNG bytes. */
+async function toPngBytes(buffer: ArrayBuffer, type: string): Promise<ArrayBuffer> {
+  const bitmap = await createImageBitmap(new Blob([buffer], { type }))
+  const canvas = document.createElement('canvas')
+  canvas.width = bitmap.width
+  canvas.height = bitmap.height
+  canvas.getContext('2d')!.drawImage(bitmap, 0, 0)
+  bitmap.close()
+  const png = await new Promise<Blob>((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Image conversion failed'))), 'image/png'))
+  return png.arrayBuffer()
+}
+
 export async function imagesToPDF(imageItems: { buffer: ArrayBuffer; type: string }[]): Promise<Uint8Array> {
   const { PDFDocument, rgb, degrees } = await loadPdfLib()
   const pdfDoc = await PDFDocument.create()
@@ -38,8 +50,11 @@ export async function imagesToPDF(imageItems: { buffer: ArrayBuffer; type: strin
     let embeddedImg
     if (item.type.includes('png')) {
       embeddedImg = await pdfDoc.embedPng(item.buffer)
-    } else {
+    } else if (item.type.includes('jpeg') || item.type.includes('jpg')) {
       embeddedImg = await pdfDoc.embedJpg(item.buffer)
+    } else {
+      // PDF can only embed PNG and JPEG: redraw anything else (WebP, GIF, BMP, AVIF…) as PNG first
+      embeddedImg = await pdfDoc.embedPng(await toPngBytes(item.buffer, item.type))
     }
     const page = pdfDoc.addPage([embeddedImg.width, embeddedImg.height])
     page.drawImage(embeddedImg, {
@@ -91,19 +106,28 @@ export async function deletePDFPages(pdfBuffer: ArrayBuffer, pagesToDelete: numb
 /**
  * Add page numbers to footer of PDF pages.
  */
-export async function addPageNumbersToPDF(pdfBuffer: ArrayBuffer, formatStr: string = 'Page {n} of {total}'): Promise<Uint8Array> {
-  const { PDFDocument, rgb, degrees } = await loadPdfLib()
+export async function addPageNumbersToPDF(
+  pdfBuffer: ArrayBuffer,
+  formatStr: string = 'Page {n} of {total}',
+  position: 'center' | 'right' = 'center'
+): Promise<Uint8Array> {
+  const { PDFDocument, rgb, StandardFonts } = await loadPdfLib()
   const pdfDoc = await PDFDocument.load(pdfBuffer)
+  const font = await pdfDoc.embedFont(StandardFonts.Helvetica)
   const pages = pdfDoc.getPages()
   const total = pages.length
+  const size = 10
+  const margin = 24
 
   pages.forEach((page, idx) => {
     const { width } = page.getSize()
-    const pageNumText = formatStr.replace('{n}', String(idx + 1)).replace('{total}', String(total))
-    page.drawText(pageNumText, {
-      x: width / 2 - 40,
+    const text = formatStr.split('{n}').join(String(idx + 1)).split('{total}').join(String(total))
+    const textWidth = font.widthOfTextAtSize(text, size)
+    page.drawText(text, {
+      x: position === 'right' ? width - margin - textWidth : (width - textWidth) / 2,
       y: 20,
-      size: 10,
+      size,
+      font,
       color: rgb(0.3, 0.3, 0.3),
     })
   })
@@ -111,22 +135,27 @@ export async function addPageNumbersToPDF(pdfBuffer: ArrayBuffer, formatStr: str
 }
 
 /**
- * Add text watermark to PDF pages.
+ * Add a diagonal text watermark, centred on every page.
  */
-export async function addTextWatermarkToPDF(pdfBuffer: ArrayBuffer, watermarkText: string): Promise<Uint8Array> {
-  const { PDFDocument, rgb, degrees } = await loadPdfLib()
+export async function addTextWatermarkToPDF(
+  pdfBuffer: ArrayBuffer,
+  watermarkText: string,
+  opts: { fontSize?: number; opacity?: number } = {}
+): Promise<Uint8Array> {
+  const { PDFDocument, rgb, degrees, StandardFonts } = await loadPdfLib()
   const pdfDoc = await PDFDocument.load(pdfBuffer)
-  const pages = pdfDoc.getPages()
-  pages.forEach((page) => {
+  const font = await pdfDoc.embedFont(StandardFonts.HelveticaBold)
+  const size = opts.fontSize ?? 42
+  const opacity = opts.opacity ?? 0.25
+  const angle = Math.PI / 4
+  pdfDoc.getPages().forEach((page) => {
     const { width, height } = page.getSize()
-    page.drawText(watermarkText, {
-      x: width / 4,
-      y: height / 2,
-      size: 42,
-      color: rgb(1, 0.35, 0), // Wyori orange (#FF5A00)
-      opacity: 0.25,
-      rotate: degrees(45),
-    })
+    const textWidth = font.widthOfTextAtSize(watermarkText, size)
+    const textHeight = font.heightAtSize(size)
+    // start point so the rotated text's centre lands on the page centre
+    const x = width / 2 - (Math.cos(angle) * textWidth - Math.sin(angle) * textHeight) / 2
+    const y = height / 2 - (Math.sin(angle) * textWidth + Math.cos(angle) * textHeight) / 2
+    page.drawText(watermarkText, { x, y, size, font, color: rgb(1, 0.35, 0), opacity, rotate: degrees(45) })
   })
   return await pdfDoc.save()
 }

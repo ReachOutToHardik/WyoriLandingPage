@@ -1,3 +1,4 @@
+import { ogFor } from '@/lib/toolMeta'
 import type { Metadata } from 'next'
 import IntentLink from '@/components/IntentLink'
 import { ShieldCheck } from 'lucide-react'
@@ -7,8 +8,9 @@ import { TOOL_CATEGORIES, ALL_TOOLS, IMAGE_SIZE_PAGES, FORMAT_PAGES } from '@/li
 export const metadata: Metadata = {
   title: 'All Free Online Tools: Audio, PDF, Image & Calculators',
   description:
-    'Every Wyori tool in one place: audio cutter, speed changer, volume booster, MP3 converter, PDF merge and split, image compressor and everyday calculators. Free, no upload.',
+    'Every Wyori tool in one place: audio cutter, speed changer, volume booster, MP3 converter, PDF tools, image compressor and calculators. Free, no upload.',
   alternates: { canonical: 'https://www.wyori.app/tools' },
+  ...ogFor("/tools", "All Free Online Tools: Audio, PDF, Image & Calculators", "Every Wyori tool in one place: audio cutter, speed changer, volume booster, MP3 converter, PDF tools, image compressor and calculators. Free, no upload."),
 }
 
 export default function ToolsHubPage() {

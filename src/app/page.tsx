@@ -1,3 +1,4 @@
+import { ogFor } from '@/lib/toolMeta'
 import { HOME_HREFLANG } from '@/lib/i18n/routes'
 import IntentLink from '@/components/IntentLink'
 import type { Metadata } from 'next'
@@ -9,8 +10,9 @@ import { POSTS } from '@/lib/blogPosts'
 export const metadata: Metadata = {
   title: { absolute: 'Wyori: Free Online Audio, PDF & Image Tools (No Upload)' },
   description:
-    'Cut MP3s, change audio speed without the chipmunk effect, boost volume, convert to MP3, merge PDFs and compress photos, all free in your browser. No signup, no upload.',
+    'Cut MP3s, change audio speed without the chipmunk voice, boost volume, merge PDFs and compress photos. Free, in your browser, nothing uploaded.',
   alternates: { canonical: 'https://www.wyori.app', languages: HOME_HREFLANG },
+  ...ogFor("/", "Wyori: Free Online Audio, PDF & Image Tools (No Upload)", "Cut MP3s, change audio speed without the chipmunk voice, boost volume, merge PDFs and compress photos. Free, in your browser, nothing uploaded."),
 }
 
 const FAQS = [

@@ -3,9 +3,9 @@ import type { Locale } from './types'
 const es: Locale = {
   htmlLang: 'es',
   hub: {
-    metaTitle: 'Herramientas de audio gratis en tu navegador (sin subir archivos)',
+    metaTitle: 'Herramientas de audio gratis en tu navegador',
     metaDescription:
-      'Corta MP3, cambia la velocidad sin cambiar el tono, sube el volumen y convierte a MP3 gratis. Todo funciona en tu navegador: tus archivos nunca salen de tu dispositivo.',
+      'Corta MP3, cambia la velocidad sin cambiar el tono, sube el volumen y convierte a MP3 gratis, en tu navegador y sin subir archivos.',
     title: 'Herramientas de audio gratis, directamente en tu navegador',
     intro:
       'Corta canciones, acelera audios sin voz de ardilla, sube el volumen y convierte a MP3. Sin registro, sin marcas de agua y sin subir nada: todo se procesa en tu propio dispositivo.',
@@ -140,7 +140,7 @@ const es: Locale = {
       ],
     },
     speed: {
-      metaTitle: 'Cambiar la velocidad de un audio sin cambiar el tono, gratis',
+      metaTitle: 'Cambiar velocidad de audio sin cambiar el tono',
       metaDescription:
         'Acelera o ralentiza audios y canciones de 0,25x a 4x sin voz de ardilla. Gratis, en tu navegador y sin subir archivos. Descarga MP3 o WAV.',
       name: 'Cambiar velocidad',

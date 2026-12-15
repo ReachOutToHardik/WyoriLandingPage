@@ -1,3 +1,4 @@
+import { ogFor } from '@/lib/toolMeta'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { POSTS } from '@/lib/blogPosts'
@@ -6,6 +7,7 @@ export const metadata: Metadata = {
   title: 'Guides: Audio, PDF & Image How-Tos',
   description: 'Short, practical guides for everyday file jobs: extracting audio from video, making quiet audio louder, changing speed without the chipmunk effect, and more.',
   alternates: { canonical: 'https://www.wyori.app/blog' },
+  ...ogFor("/blog", "Guides: Audio, PDF & Image How-Tos", "Short, practical guides for everyday file jobs: extracting audio from video, making quiet audio louder, changing speed without the chipmunk effect, and more."),
 }
 
 const posts = Object.entries(POSTS)

@@ -184,7 +184,7 @@ export default function MergePdfPage() {
                         <Sliders className="w-4 h-4 text-[#FF5A00]" />
                         PDF Document Queue ({files.length})
                       </h3>
-                      <p className="text-[11px] text-medium-gray dark:text-neutral-500">Drag items to re-order sequence</p>
+                      <p className="text-[11px] text-medium-gray dark:text-neutral-500">Use ▲ ▼ to change the order</p>
                     </div>
 
                     <label className="cursor-pointer px-3 py-1.5 bg-[#FF5A00]/10 text-[#FF5A00] border border-[#FF5A00]/20 hover:bg-[#FF5A00]/20 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors">

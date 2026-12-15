@@ -29,6 +29,7 @@ Everything heavy happens client-side, and each engine is loaded only when it is 
 npm install
 npm run dev        # http://localhost:3000
 npm run build      # production build (also type-checks)
+npm run lastmod    # refresh sitemap dates from git (run before committing page changes)
 npx next start     # serve the production build
 ```
 
@@ -54,8 +55,10 @@ src/
     audioEngine.ts           Audio processing + MP3/WAV encoding
     blogPosts.ts             Guides, quick answers, measured results, SVG diagram per guide
     i18n/                    Languages: routes.ts (URLs + hreflang), es.ts, id.ts, hi.ts
+public/vendor/pdfjs-6.5.438/  pdf.js build used to render PDF pages (Apache-2.0, see LICENSE there)
 public/vendor/qpdf-12.2.0/   qpdf WebAssembly build (wrapper ISC-licensed, see LICENSE there; qpdf itself is Apache-2.0)
 scripts/indexnow.mjs         Notify Bing & other IndexNow engines after a deploy
+scripts/gen-lastmod.mjs      Write src/lib/lastmod.json: when each page last really changed
 ```
 
 ## Adding things
@@ -69,6 +72,8 @@ scripts/indexnow.mjs         Notify Bing & other IndexNow engines after a deploy
 ## SEO setup
 
 - **One catalog, one sitemap:** `sitemap.ts` lists only real, indexable pages, including every language version with hreflang alternates.
+- **Honest dates:** sitemap `<lastmod>` comes from `src/lib/lastmod.json` (git history per page) and guides use their own updated date, so Google can trust it. Run `npm run lastmod` before committing page changes.
+- **Share images:** every page has its own 1200×630 image from `/og?p=<path>`; add new fixed pages to `STATIC` in `src/app/og/route.tsx`.
 - **Structured data:** WebApplication, FAQPage, BreadcrumbList, Article (with `dateModified`) and ItemList. No self-reported ratings.
 - **Redirects** (`next.config.ts`): Vercel's default domain → `www.wyori.app`, and old URLs → their closest live page.
 - **Noindexed on purpose:** thin home-loan amount pages and the former link-shortener product pages.

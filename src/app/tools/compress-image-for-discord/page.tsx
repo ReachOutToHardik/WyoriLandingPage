@@ -5,8 +5,8 @@ import { IMAGE_TARGETS } from '@/lib/imageCompressionTargets'
 const config = IMAGE_TARGETS['discord']
 
 export const metadata: Metadata = {
-  title: 'Compress Image for Discord — Reduce Below 8MB / 500KB Free',
-  description: 'Compress images for Discord instantly and for free. Reduce photos, screenshots, and memes below Discord\'s 8MB limit (or Nitro limits). No signup needed. Works in browser →',
+  title: 'Compress Images for Discord Upload Limits',
+  description: 'Shrink photos, screenshots and memes to fit Discord’s upload limit without visible quality loss. Free, in your browser, nothing uploaded.',
   keywords: [
     'compress image for discord',
     'discord image compressor',
@@ -30,13 +30,13 @@ export const metadata: Metadata = {
     url: `https://www.wyori.app/tools/${config.slug}`,
     siteName: 'Wyori',
     type: 'website',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Discord Image Compressor - Wyori' }],
+    images: [{ url: '/og?p=/tools/compress-image-for-discord', width: 1200, height: 630, alt: 'Discord Image Compressor - Wyori' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Compress Images for Discord Free',
     description: 'Reduce image size for Discord instantly. No signup, browser-based.',
-    images: ['/og-image.png'],
+    images: ['/og?p=/tools/compress-image-for-discord'],
     creator: '@wyoriapp',
   },
 }

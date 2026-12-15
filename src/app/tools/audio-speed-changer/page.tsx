@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import AudioSpeedClient from "./client"
 
 export const metadata: Metadata = {
-  title: 'Audio Speed Changer Online — Speed Up or Slow Down Audio Free (0.25x–4x)',
+  title: 'Audio Speed Changer: Speed Up or Slow Down Audio',
   description: 'Change audio playback speed from 0.25x to 4x without pitch change — free, no upload, no signup. Works on MP3, WAV, OGG in your browser instantly. Try free →',
   keywords: [
     'audio speed changer',

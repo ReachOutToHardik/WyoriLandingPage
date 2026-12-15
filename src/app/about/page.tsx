@@ -1,3 +1,4 @@
+import { ogFor } from '@/lib/toolMeta'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
@@ -5,6 +6,7 @@ export const metadata: Metadata = {
   title: 'About Wyori — Our Mission & Story',
   description: 'Wyori is the link intelligence platform for modern creators and teams. Learn about our mission to make link management simple, powerful, and accessible.',
   alternates: { canonical: 'https://www.wyori.app/about' },
+  ...ogFor("/about", "About Wyori — Our Mission & Story", "Wyori is the link intelligence platform for modern creators and teams. Learn about our mission to make link management simple, powerful, and accessible."),
 }
 
 export default function AboutPage() {

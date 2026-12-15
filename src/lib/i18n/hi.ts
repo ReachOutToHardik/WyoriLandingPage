@@ -208,7 +208,7 @@ const hi: Locale = {
       ],
     },
     extractor: {
-      metaTitle: 'वीडियो से ऑडियो निकालें (MP4 से MP3), मुफ़्त और बिना अपलोड',
+      metaTitle: 'वीडियो से ऑडियो निकालें (MP4 से MP3), मुफ़्त',
       metaDescription:
         'MP4, WebM या MOV वीडियो से ऑडियो निकालकर MP3 या WAV में सेव करें। मुफ़्त, ब्राउज़र में, वीडियो अपलोड नहीं होता, बिना साइन-अप।',
       name: 'वीडियो से ऑडियो',
@@ -242,7 +242,7 @@ const hi: Locale = {
       ],
     },
     converter: {
-      metaTitle: 'MP3 कन्वर्टर: WAV, M4A, OGG, FLAC और WhatsApp ऑडियो, मुफ़्त',
+      metaTitle: 'MP3 कन्वर्टर: WAV, M4A, OGG और WhatsApp ऑडियो',
       metaDescription:
         'WAV, M4A, OGG, FLAC, WhatsApp वॉइस नोट और वीडियो को MP3 (128, 192 या 320 kbps) में बदलें। मुफ़्त, ब्राउज़र में, बिना अपलोड।',
       name: 'MP3 कन्वर्टर',

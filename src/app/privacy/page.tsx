@@ -1,9 +1,11 @@
+import { ogFor } from '@/lib/toolMeta'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
   description: 'Wyori Privacy Policy. Learn how we collect, use, and protect your data. GDPR compliant. We track clicks, not people.',
   alternates: { canonical: 'https://www.wyori.app/privacy' },
+  ...ogFor("/privacy", "Privacy Policy", "Wyori Privacy Policy. Learn how we collect, use, and protect your data. GDPR compliant. We track clicks, not people."),
 }
 
 export default function PrivacyPage() {

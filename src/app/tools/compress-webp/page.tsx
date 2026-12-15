@@ -5,7 +5,7 @@ import { IMAGE_TARGETS } from '@/lib/imageCompressionTargets'
 const config = IMAGE_TARGETS['compress-webp']
 
 export const metadata: Metadata = {
-  title: 'Compress WebP Images Online Free — Reduce WebP File Size Instantly',
+  title: 'Compress WebP Images Online Free',
   description: 'Shrink WebP image file size by 50-80% online for free. Optimize WebP images for web, reduce load time. No upload, no signup, browser-based. Try free →',
   keywords: [
     'compress webp',
@@ -36,13 +36,13 @@ export const metadata: Metadata = {
     url: `https://www.wyori.app/tools/${config.slug}`,
     siteName: 'Wyori',
     type: 'website',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Compress WebP Online - Wyori' }],
+    images: [{ url: '/og?p=/tools/compress-webp', width: 1200, height: 630, alt: 'Compress WebP Online - Wyori' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Free WebP Compressor Online',
     description: 'Shrink WebP image size by 50-80% free. Browser-based, no signup.',
-    images: ['/og-image.png'],
+    images: ['/og?p=/tools/compress-webp'],
     creator: '@wyoriapp',
   },
 }

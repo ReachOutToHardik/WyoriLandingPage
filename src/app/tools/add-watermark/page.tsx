@@ -42,7 +42,7 @@ export default function WatermarkPdfPage() {
     setStep('loading')
     try {
       const buffer = await file.arrayBuffer()
-      const bytes = await addTextWatermarkToPDF(buffer, watermarkText)
+      const bytes = await addTextWatermarkToPDF(buffer, watermarkText, { fontSize, opacity: opacity / 100 })
       setWatermarkedBytes(bytes)
       setTimeout(() => {
         setStep('download')

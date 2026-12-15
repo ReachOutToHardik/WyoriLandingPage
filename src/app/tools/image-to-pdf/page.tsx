@@ -116,7 +116,7 @@ export default function ImageToPdfPage() {
               <input
                 type="file"
                 multiple
-                accept="image/png, image/jpeg, image/webp"
+                accept="image/png, image/jpeg, image/webp, image/gif, image/bmp, image/avif"
                 onChange={handleImageChange}
                 className="absolute inset-0 opacity-0 cursor-pointer w-full h-full z-20"
               />

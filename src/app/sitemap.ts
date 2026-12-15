@@ -1,16 +1,26 @@
 import type { MetadataRoute } from 'next'
 import { ALL_TOOLS, AUDIO_TOOLS, IMAGE_TOOLS, IMAGE_SIZE_PAGES, FORMAT_PAGES } from '@/lib/toolsCatalog'
-import { BLOG_SLUGS } from '@/lib/blogPosts'
+import { BLOG_SLUGS, POSTS } from '@/lib/blogPosts'
+import LASTMOD from '@/lib/lastmod.json'
 import { LANGS, LOCAL_TOOLS, HOME_HREFLANG, hreflang } from '@/lib/i18n/routes'
 
 const BASE = 'https://www.wyori.app'
+const DATES = LASTMOD as Record<string, string>
+
+/** When a page last really changed (see scripts/gen-lastmod.mjs), not the time of this request. */
+function lastChanged(path: string): string {
+  const blog = path.match(/^\/blog\/(.+)$/)
+  if (blog && POSTS[blog[1]]) return POSTS[blog[1]].updated ?? POSTS[blog[1]].date
+  const lang = path.match(/^\/(es|id|hi)\/./)
+  if (lang) return DATES[`/${lang[1]}/*`] ?? DATES['/']
+  return DATES[path === '' ? '/' : path] ?? DATES['/']
+}
 
 /**
  * Only pages that exist and are meant to be indexed. Thin variants (e.g. home-loan amount pages)
  * are noindexed and deliberately left out. Pages with translations carry hreflang alternates.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date()
   const entry = (
     path: string,
     priority: number,
@@ -18,7 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     languages?: Record<string, string>
   ): MetadataRoute.Sitemap[number] => ({
     url: `${BASE}${path}`,
-    lastModified: now,
+    lastModified: lastChanged(path),
     changeFrequency,
     priority,
     ...(languages ? { alternates: { languages } } : {}),
@@ -38,7 +48,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...LANGS.map((l) => entry(`/${l}`, 0.8, 'weekly', HOME_HREFLANG)),
     ...LANGS.flatMap((l) => LOCAL_TOOLS.map((t) => entry(`/${l}/${t.slugs[l]}`, 0.8, 'monthly', hreflang(`/${l}/${t.slugs[l]}`)))),
     entry('/url-shortener', 0.5),
-    entry('/qr-code-generator', 0.5),
     entry('/blog', 0.5, 'weekly'),
     ...BLOG_SLUGS.map((s) => entry(`/blog/${s}`, 0.5)),
     entry('/about', 0.3),

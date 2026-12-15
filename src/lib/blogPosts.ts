@@ -179,7 +179,7 @@ Your bio page isn't just a list of links — it's a mini landing page. Treat it 
 
 const AUDIO_GUIDES: Record<string, BlogPost> = {
   'how-to-extract-audio-from-video-online-free': {
-    title: 'How to Extract Audio from a Video (MP4 to MP3), Free and Without Uploading',
+    title: 'How to Extract Audio from Video (MP4 to MP3), Free',
     description: 'Save the soundtrack of any MP4, WebM or MOV video as an MP3 in under a minute, on a phone or computer, without installing anything.',
     category: 'Audio guide',
     date: '2026-12-09',
