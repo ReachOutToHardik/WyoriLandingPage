@@ -17,7 +17,7 @@ const STATIC: Record<string, { title: string; sub: string; label: string }> = {
   '/about': { title: 'About Wyori', sub: 'Free browser tools that keep your files on your device', label: 'wyori.app' },
   '/contact': { title: 'Contact Wyori', sub: 'Questions, ideas or problems with a tool', label: 'wyori.app' },
   '/privacy': { title: 'Privacy Policy', sub: 'Your files are processed on your device', label: 'wyori.app' },
-  '/terms': { title: 'Terms of Service', sub: 'Wyori free online tools', label: 'wyori.app' },
+  '/terms': { title: 'Terms of Use', sub: 'Simple terms for Wyori free browser tools', label: 'wyori.app' },
   '/url-shortener': { title: 'URL Shortener', sub: 'Branded short links by Wyori', label: 'wyori.app' },
   '/es': { title: 'Herramientas de audio gratis', sub: 'Cortar, acelerar, subir volumen y convertir a MP3', label: 'Español' },
   '/id': { title: 'Alat audio gratis', sub: 'Potong, ubah kecepatan, perkeras volume, konversi ke MP3', label: 'Bahasa Indonesia' },

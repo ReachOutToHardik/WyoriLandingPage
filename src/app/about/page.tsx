@@ -1,90 +1,132 @@
 import { ogFor } from '@/lib/toolMeta'
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { ALL_TOOLS, TOOL_CATEGORIES } from '@/lib/toolsCatalog'
+
+const TITLE = 'About Wyori: Free Tools That Run in Your Browser'
+const DESC = 'Wyori makes free audio, PDF, image and calculator tools that work inside your browser, so your files are never uploaded. No ads, no signup, no watermark.'
 
 export const metadata: Metadata = {
-  title: 'About Wyori — Our Mission & Story',
-  description: 'Wyori is the link intelligence platform for modern creators and teams. Learn about our mission to make link management simple, powerful, and accessible.',
+  title: { absolute: TITLE },
+  description: DESC,
   alternates: { canonical: 'https://www.wyori.app/about' },
-  ...ogFor("/about", "About Wyori — Our Mission & Story", "Wyori is the link intelligence platform for modern creators and teams. Learn about our mission to make link management simple, powerful, and accessible."),
+  ...ogFor('/about', TITLE, DESC),
 }
+
+const PRINCIPLES = [
+  {
+    title: 'Your files stay with you',
+    desc: 'Every tool runs on your own device. Nothing is uploaded, so there is nothing for us to store, read or lose.',
+  },
+  {
+    title: 'Free means free',
+    desc: 'No account, no ads, no daily limit, no watermark, and no “pay to download” at the last step.',
+  },
+  {
+    title: 'Results you can trust',
+    desc: 'An MP3 is a real MP3. A protected PDF uses real AES-256 encryption. A “20 KB” photo is under 20 KB.',
+  },
+  {
+    title: 'Fast, even on a phone',
+    desc: 'No upload and no queue. Heavy parts load only when a tool needs them, so pages open quickly on mobile data.',
+  },
+  {
+    title: 'Made to be understood',
+    desc: 'Clear buttons, a preview before you download, and short guides that explain what each setting does.',
+  },
+  {
+    title: 'Honest about limits',
+    desc: 'If a tool can’t do something, it says so. No fake reviews, no made-up numbers.',
+  },
+]
 
 export default function AboutPage() {
   return (
-    <>
-      <section className="py-24 md:py-32">
-        <div className="max-w-4xl mx-auto px-6">
-          <div className="text-center mb-16">
-            <p className="text-xs font-semibold text-orange uppercase tracking-widest mb-4">About</p>
-            <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight text-charcoal mb-5">
-              Making links<br />work harder
-            </h1>
-            <p className="text-lg text-medium-gray leading-relaxed max-w-2xl mx-auto">
-              We built Wyori because link management shouldn't be complicated, expensive, or ugly. Every creator and team deserves professional tools to track and grow their online presence.
+    <article className="py-20 md:py-28">
+      <div className="max-w-4xl mx-auto px-6">
+        <header className="text-center mb-16">
+          <p className="font-mono text-xs font-bold text-[#FF5A00] uppercase tracking-widest mb-4">About Wyori</p>
+          <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight text-charcoal dark:text-white mb-5">
+            Useful tools that keep your files private
+          </h1>
+          <p className="text-lg text-medium-gray leading-relaxed max-w-2xl mx-auto">
+            Wyori is a free collection of {ALL_TOOLS.length} everyday tools for audio, PDFs, images and quick calculations.
+            They all work inside your web browser, so your files never leave your phone or computer.
+          </p>
+        </header>
+
+        <section className="grid md:grid-cols-2 gap-6 mb-16">
+          <div className="rounded-2xl border border-border dark:border-neutral-800 p-8">
+            <h2 className="text-lg font-bold text-charcoal dark:text-white mb-3">Why we built it</h2>
+            <p className="text-sm text-medium-gray leading-relaxed">
+              Simple jobs like trimming a song, merging two PDFs or shrinking a photo for a form usually mean uploading your file to a stranger&apos;s
+              server, waiting in a queue, then hitting a signup wall or a watermark. Modern browsers are powerful enough to do this work themselves,
+              so we built tools that do exactly that.
             </p>
           </div>
-
-          <div className="prose prose-lg max-w-none">
-            <div className="grid md:grid-cols-2 gap-8 mb-16">
-              <div className="bg-light-gray rounded-2xl p-8">
-                <h3 className="text-lg font-bold text-charcoal mb-3">Our mission</h3>
-                <p className="text-sm text-medium-gray leading-relaxed">
-                  To give every creator, marketer, and team the power to understand and optimize their links. We believe data should be accessible, tools should be intuitive, and pricing should be fair.
-                </p>
-              </div>
-              <div className="bg-light-gray rounded-2xl p-8">
-                <h3 className="text-lg font-bold text-charcoal mb-3">Built in India</h3>
-                <p className="text-sm text-medium-gray leading-relaxed">
-                  Wyori is proudly built in India, serving teams worldwide. Our infrastructure spans the globe with edge nodes on every continent for sub-50ms redirects anywhere.
-                </p>
-              </div>
-            </div>
-
-            <div className="mb-16">
-              <h2 className="text-2xl font-extrabold tracking-tight text-charcoal text-center mb-10">What we believe</h2>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                {[
-                  { title: 'Links are brand assets', desc: 'Every link you share represents your brand. They should be clean, professional, and memorable.' },
-                  { title: 'Data belongs to you', desc: 'Your analytics data is yours. Export anytime, access via API, never locked in.' },
-                  { title: 'Fair pricing always', desc: 'Unlimited clicks on every plan. We charge for features, not for traffic.' },
-                  { title: 'Speed is non-negotiable', desc: 'Sub-50ms redirects globally. Your visitors should never wait for a link to resolve.' },
-                  { title: 'Privacy first', desc: 'We track clicks, not people. No cookies, no fingerprinting, GDPR compliant by design.' },
-                  { title: 'Teams deserve better', desc: 'Link management is a team sport. Collaboration features are built in, not bolted on.' },
-                ].map((v) => (
-                  <div key={v.title} className="border border-border rounded-xl p-6">
-                    <h4 className="text-base font-bold text-charcoal mb-2">{v.title}</h4>
-                    <p className="text-sm text-medium-gray leading-relaxed">{v.desc}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
-              {[
-                { value: '2.4M+', label: 'Links created' },
-                { value: '10K+', label: 'Active teams' },
-                { value: '99.99%', label: 'Uptime' },
-                { value: '42ms', label: 'Avg latency' },
-              ].map((s) => (
-                <div key={s.label} className="text-center p-6 bg-light-gray rounded-xl">
-                  <div className="text-2xl font-extrabold text-charcoal tracking-tight">{s.value}</div>
-                  <div className="text-xs text-medium-gray mt-1">{s.label}</div>
-                </div>
-              ))}
-            </div>
+          <div className="rounded-2xl border border-border dark:border-neutral-800 p-8">
+            <h2 className="text-lg font-bold text-charcoal dark:text-white mb-3">How it works</h2>
+            <p className="text-sm text-medium-gray leading-relaxed">
+              When you open a tool, your browser loads the small program that does the job. When you pick a file, that program works on it right
+              there on your device and hands the result to your downloads. Your file never travels over the internet.
+            </p>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="py-20 bg-light-gray text-center">
-        <div className="max-w-7xl mx-auto px-6">
-          <h2 className="text-2xl md:text-4xl font-extrabold tracking-tight text-charcoal mb-4">Join us</h2>
-          <p className="text-base text-medium-gray mb-8">Start using Wyori today and see the difference professional link management makes.</p>
-          <Link href="/signup" className="inline-block px-8 py-3.5 bg-orange hover:bg-orange-hover text-white font-semibold rounded-xl transition-all">
-            Get started free
-          </Link>
-        </div>
-      </section>
-    </>
+        <section className="mb-16">
+          <h2 className="text-2xl font-extrabold tracking-tight text-charcoal dark:text-white text-center mb-8">What we care about</h2>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {PRINCIPLES.map((p) => (
+              <div key={p.title} className="rounded-xl border border-border dark:border-neutral-800 p-6">
+                <h3 className="text-base font-bold text-charcoal dark:text-white mb-2">{p.title}</h3>
+                <p className="text-sm text-medium-gray leading-relaxed">{p.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="mb-16">
+          <h2 className="text-2xl font-extrabold tracking-tight text-charcoal dark:text-white text-center mb-8">What you&apos;ll find</h2>
+          <div className="grid sm:grid-cols-2 gap-4">
+            {TOOL_CATEGORIES.map((c) => (
+              <Link
+                key={c.id}
+                href={`/tools#${c.id}`}
+                className="group rounded-xl border border-border dark:border-neutral-800 p-6 hover:border-[#FF5A00]/50 transition-colors"
+              >
+                <div className="flex items-baseline justify-between mb-2">
+                  <h3 className="text-base font-bold text-charcoal dark:text-white group-hover:text-[#FF5A00]">{c.name}</h3>
+                  <span className="font-mono text-xs text-medium-gray">{c.tools.length} tools</span>
+                </div>
+                <p className="text-sm text-medium-gray leading-relaxed">{c.tagline}</p>
+              </Link>
+            ))}
+          </div>
+          <p className="text-sm text-medium-gray text-center mt-6">
+            The most-used audio tools are also available in{' '}
+            <Link href="/es" className="text-[#FF5A00] font-semibold hover:underline">Español</Link>,{' '}
+            <Link href="/id" className="text-[#FF5A00] font-semibold hover:underline">Bahasa Indonesia</Link> and{' '}
+            <Link href="/hi" className="text-[#FF5A00] font-semibold hover:underline">हिन्दी</Link>.
+          </p>
+        </section>
+
+        <section className="rounded-2xl bg-light-gray dark:bg-neutral-900 p-8 md:p-10 mb-16">
+          <h2 className="text-lg font-bold text-charcoal dark:text-white mb-3">Built in India, for everyone</h2>
+          <p className="text-sm text-medium-gray leading-relaxed">
+            Wyori is an independent project built in India. That&apos;s why you&apos;ll find tools for things like exam photo uploads, GST and EMI
+            alongside tools used everywhere, such as cutting a song or merging PDFs. We add new tools based on what people actually search for and ask for.
+          </p>
+        </section>
+
+        <section className="text-center">
+          <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight text-charcoal dark:text-white mb-3">Try a tool</h2>
+          <p className="text-medium-gray mb-8">Pick one and use it right away. Nothing to install, nothing to sign up for.</p>
+          <div className="flex flex-wrap justify-center gap-3">
+            <Link href="/tools" className="px-6 py-3 rounded-xl bg-[#FF5A00] hover:bg-[#E65100] text-white text-sm font-bold">See all tools</Link>
+            <Link href="/contact" className="px-6 py-3 rounded-xl border border-border dark:border-neutral-800 text-sm font-semibold text-charcoal dark:text-white">Suggest a tool</Link>
+          </div>
+        </section>
+      </div>
+    </article>
   )
 }

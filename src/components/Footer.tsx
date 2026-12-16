@@ -78,7 +78,7 @@ export default function Footer() {
           <div className="flex items-center gap-6">
             <span>&copy; {new Date().getFullYear()} Wyori. All rights reserved.</span>
             <IntentLink href="/privacy" className="hover:text-charcoal dark:hover:text-white transition-colors">Privacy Policy</IntentLink>
-            <IntentLink href="/terms" className="hover:text-charcoal dark:hover:text-white transition-colors">Terms of Service</IntentLink>
+            <IntentLink href="/terms" className="hover:text-charcoal dark:hover:text-white transition-colors">Terms of Use</IntentLink>
           </div>
           <nav aria-label="Languages" className="flex items-center gap-3">
             <IntentLink href="/" hrefLang="en" className="hover:text-charcoal dark:hover:text-white transition-colors">English</IntentLink>
