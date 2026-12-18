@@ -16,12 +16,28 @@ const id: Locale = {
       { title: 'Benar-benar gratis', body: 'Tanpa daftar, tanpa watermark, tanpa batas jumlah file.' },
       { title: 'Bisa di mana saja', body: 'Android, iPhone, Windows, dan Mac. Tidak perlu instal apa pun.' },
     ],
+    details: {
+      heading: 'Cara kerja alat audio Wyori',
+      paragraphs: [
+        'Semua alat di Wyori berjalan di dalam browser. Saat kamu memilih file, browser membacanya langsung di perangkatmu, lalu memotong, mengubah kecepatan, atau mengenkode ulang audionya di sana juga. File tidak pernah di-upload ke server, jadi rekaman pribadi, voice note keluarga, atau materi kerja tetap tersimpan di HP atau laptopmu. Karena itu tidak ada antrean, tidak perlu daftar akun, dan hasilnya tanpa watermark. Ukuran file hanya dibatasi oleh memori perangkatmu.',
+        'Format yang bisa dibuka antara lain MP3, WAV, M4A, AAC, OGG, FLAC, Opus (voice note WhatsApp), dan trek audio dari video MP4 atau WebM. File MOV, AVI, dan MKV bisa dibuka kalau browser mendukung codec-nya; Chrome dan Edge biasanya paling lengkap. Hasilnya bisa disimpan sebagai MP3 128, 192, atau 320 kbps, atau WAV 16-bit tanpa kehilangan kualitas. Sebagai patokan, 128 kbps sekitar 1 MB per menit, 320 kbps sekitar 2,4 MB per menit, dan WAV stereo sekitar 10 MB per menit.',
+        'Setiap alat memakai editor yang sama: gelombang suara dengan dua tepi oranye untuk memilih bagian, kolom Mulai dan Akhir untuk waktu yang tepat, tombol Ulang, dan tombol “Dengar 10 dtk” untuk mendengar hasil dengan semua efek sebelum ekspor. Pakai Potong audio untuk mengambil reff lagu atau membuat nada dering, Ubah kecepatan untuk podcast dan kuliah, Penguat volume untuk rekaman yang pelan, Ekstrak audio untuk mengambil suara dari video, dan Konverter MP3 untuk mengganti format.',
+      ],
+    },
+    faqs: [
+      { q: 'Apakah Wyori benar-benar gratis?', a: 'Ya. Semua alat audio bisa dipakai gratis, tanpa daftar akun, tanpa watermark di hasil, dan tanpa iklan. Kamu bisa memproses file sebanyak yang kamu mau.' },
+      { q: 'Apakah file saya di-upload ke server?', a: 'Tidak. File dibaca dan diproses oleh browser di perangkatmu sendiri. Audio, video, dan hasilnya tidak pernah dikirim ke server, jadi aman juga untuk rekaman pribadi.' },
+      { q: 'Bisa dipakai di HP?', a: 'Bisa. Wyori berjalan di Chrome, Edge, Firefox, dan Safari, baik di Android, iPhone, Windows, maupun Mac. Tidak perlu instal aplikasi: cukup buka halamannya dan pilih file.' },
+      { q: 'Format apa saja yang didukung?', a: 'MP3, WAV, M4A, AAC, OGG, FLAC, Opus (voice note WhatsApp), serta audio dari video MP4 dan WebM. MOV, AVI, dan MKV bisa dibuka jika codec-nya didukung browser. Hasilnya MP3 128, 192, atau 320 kbps, atau WAV.' },
+      { q: 'Berapa ukuran file maksimal?', a: 'Tidak ada batas tetap; yang membatasi hanya memori perangkatmu. File yang sangat panjang, misalnya lebih dari satu jam, bisa terasa lambat saat diproses di HP.' },
+    ],
   },
   page: {
     howTo: 'Cara menggunakan',
     useCases: 'Biasanya dipakai untuk',
     faq: 'Pertanyaan yang sering diajukan',
     moreTools: 'Alat audio lainnya',
+    tips: 'Tips dan pengaturan yang disarankan',
     otherLanguages: 'Juga tersedia dalam',
   },
   ui: {
@@ -119,6 +135,13 @@ const id: Locale = {
           'Tarik dua tepi oranye di gelombang suara, atau ketik waktu mulai dan akhir yang tepat. Hanya bagian yang dipilih yang disimpan. Tambahkan fade in dan fade out supaya potongannya terdengar halus.',
         ],
       },
+      details: {
+        heading: 'Cara kerja pemotong audio ini',
+        paragraphs: [
+          'Saat file dibuka, browser mengubah audionya menjadi data suara mentah dan menggambarnya sebagai gelombang. Bagian yang tinggi adalah suara keras, bagian yang datar biasanya hening, jadi titik potong mudah ditemukan. Kamu bisa menarik tepi oranye, mengetik waktu di kolom Mulai dan Akhir, atau memakai Posisi putar sebagai awal atau akhir potongan. Untuk memilih cepat, ada preset Seluruh lagu, 30 dtk pertama, dan 30 dtk dari posisi putar.',
+          'Saat ekspor, hanya bagian yang dipilih yang disimpan, lalu dienkode menjadi MP3 baru atau WAV 16-bit pada 44,1 kHz. Untuk nada dering dan voice note, MP3 128 kbps sudah cukup dan ukurannya kecil, sekitar 1 MB per menit. Untuk lagu, pilih 192 atau 320 kbps. Kalau potongan masih akan diedit di aplikasi lain, simpan sebagai WAV supaya tidak ada kualitas yang hilang. Panjang file hanya dibatasi memori perangkat, tetapi rekaman lebih dari satu jam bisa terasa lambat di HP.',
+        ],
+      },
       steps: [
         { title: 'Tambahkan audio', body: 'Letakkan file MP3, WAV, M4A, OGG, FLAC, atau video MP4 di kotak di atas.' },
         { title: 'Pilih bagiannya', body: 'Tarik tepi oranye atau ketik waktu mulai dan akhir. Tekan Spasi untuk mendengarkan.' },
@@ -132,11 +155,19 @@ const id: Locale = {
         'Menyiapkan potongan audio untuk video atau reels',
         'Memisahkan satu bagian dari podcast',
       ],
+      tips: [
+        { title: 'Potong di bagian yang hening', body: 'Cari bagian gelombang yang datar, bukan di tengah kata atau ketukan. Tekan tombol Pas supaya seluruh audio terlihat, lalu tarik tepi oranye mendekati bagian yang tenang.' },
+        { title: 'Nada dering 30 detik', body: 'Putar lagu sampai awal reff, jeda, lalu tekan preset “30 dtk dari posisi putar”. Tambahkan fade out supaya akhirnya tidak terputus mendadak saat HP berdering.' },
+        { title: 'Cek sambungan dengan Ulang', body: 'Nyalakan Ulang lalu tekan Spasi. Potongan diputar berulang-ulang, jadi langsung terdengar apakah awal dan akhirnya pas. Geser tepinya sedikit demi sedikit sampai terdengar rapi.' },
+        { title: 'Pilih format sesuai tujuan', body: 'MP3 128 kbps untuk voice note dan nada dering, 192 kbps untuk lagu, 320 kbps untuk kualitas MP3 tertinggi, dan WAV kalau potongannya masih akan diedit di aplikasi lain.' },
+      ],
       faqs: [
         { q: 'Bagaimana cara memotong MP3 secara online?', a: 'Tambahkan file, tarik dua tepi oranye di sekitar bagian yang ingin disimpan, lalu tekan Ekspor MP3. Hanya bagian yang dipilih yang disimpan.' },
         { q: 'Apakah kualitasnya turun setelah dipotong?', a: 'Saat diekspor lagi ke MP3, audio dienkode ulang satu kali. Pada 192 kbps atau lebih, perbedaannya tidak terdengar. Pilih WAV jika butuh salinan tanpa kehilangan kualitas.' },
         { q: 'Bisa dipakai di HP?', a: 'Bisa, di Chrome dan Safari untuk Android dan iPhone. Di HP, lebih mudah memakai tombol “Posisi putar” untuk menentukan awal dan akhir.' },
         { q: 'Apakah file saya di-upload?', a: 'Tidak. Pemotongan dilakukan di perangkatmu dan file tidak pernah keluar dari sana.' },
+        { q: 'Bisa memotong voice note WhatsApp?', a: 'Bisa. Simpan dulu voice note-nya ke perangkat (biasanya berformat .opus), lalu buka di sini. File .opus bisa dibaca di Chrome, Edge, dan Firefox. Potong bagian yang dibutuhkan, lalu ekspor sebagai MP3.' },
+        { q: 'Berapa ukuran file nada dering 30 detik?', a: 'Sekitar 0,5 MB pada MP3 128 kbps dan sekitar 1,2 MB pada 320 kbps. Ukuran ini kecil, jadi mudah dikirim lewat chat atau disalin ke HP lain.' },
       ],
     },
     speed: {
@@ -153,6 +184,13 @@ const id: Locale = {
           'Pakai untuk mendengarkan podcast dan kuliah di 1,5x atau 2x, belajar lagu di 0,75x, atau menyesuaikan audio dengan durasi tertentu: durasi baru terlihat sebelum ekspor.',
         ],
       },
+      details: {
+        heading: 'Bagaimana kecepatan diubah tanpa mengubah nada',
+        paragraphs: [
+          'Pemutar biasa mempercepat audio dengan memutar sampel lebih rapat, sehingga suara ikut naik dan terdengar seperti tupai. Di sini audio dipecah menjadi potongan yang sangat pendek, lalu disusun ulang lebih rapat atau lebih renggang. Teknik ini disebut time-stretching: durasinya berubah, tetapi nada suara tetap. Saat kamu memutar file di editor, kecepatan baru langsung terdengar, jadi kamu bisa mencoba 1,25x, 1,5x, atau 2x dan memilih yang paling nyaman sebelum ekspor.',
+          'Rentangnya dari 0,25x sampai 4x. Perubahan sedang seperti 0,75x atau 1,5x terdengar paling alami; pada nilai yang sangat ekstrem, musik yang ramai bisa mulai terdengar kurang mulus. Kalau justru ingin nadanya berubah, misalnya untuk versi nightcore, atur Nada dalam semitone secara terpisah. Hasil bisa disimpan sebagai MP3 atau WAV pada 44,1 kHz. Untuk podcast dan kuliah, MP3 128 kbps sudah jernih; untuk musik, pilih 192 atau 320 kbps.',
+        ],
+      },
       steps: [
         { title: 'Tambahkan audio', body: 'Letakkan file MP3, WAV, M4A, atau video di kotak di atas.' },
         { title: 'Pilih kecepatan', body: 'Pakai preset (0,75x, 1,5x, 2x…) atau geser antara 0,25x dan 4x.' },
@@ -166,11 +204,19 @@ const id: Locale = {
         'Menyesuaikan audio dengan durasi video',
         'Membuat versi “nightcore” atau “slowed”',
       ],
+      tips: [
+        { title: 'Podcast dan audiobook', body: 'Mulai dari 1,25x selama beberapa menit, lalu naik ke 1,5x kalau masih mudah diikuti. Tekan Spasi untuk memutar; kecepatan baru langsung terdengar tanpa perlu ekspor dulu.' },
+        { title: 'Belajar lagu atau bahasa', body: 'Pakai 0,75x untuk menirukan ucapan, atau 0,5x untuk melodi gitar yang cepat. Pilih bagian yang sulit dengan tepi oranye, lalu nyalakan Ulang supaya bagian itu diputar terus.' },
+        { title: 'Versi slowed atau nightcore', body: 'Untuk slowed, coba 0,8x lalu turunkan Nada beberapa semitone. Untuk nightcore, coba 1,25x dan naikkan Nada. Dengarkan dulu dengan “Dengar 10 dtk” sebelum ekspor.' },
+        { title: 'Pas dengan durasi video', body: 'Bagi durasi asli dengan durasi target. Audio 60 detik yang harus masuk ke video 48 detik butuh 1,25x. Durasi baru terlihat sebelum ekspor, jadi mudah dicek.' },
+      ],
       faqs: [
         { q: 'Apakah nadanya berubah saat dipercepat?', a: 'Tidak. Nada asli tetap dipertahankan, jadi 2x terdengar natural dan 0,5x tidak terdengar berat. Kalau ingin mengubah nada juga, pakai pengaturan Nada.' },
         { q: 'Kecepatan berapa yang pas untuk podcast?', a: 'Sekitar 1,25x sampai 1,5x biasanya masih mudah dipahami. Untuk kuliah yang sudah pernah didengar, 1,75x atau 2x.' },
         { q: 'Format apa saja yang didukung?', a: 'MP3, WAV, M4A, AAC, OGG, FLAC, dan audio dari video MP4 atau WebM. Hasilnya bisa MP3 atau WAV.' },
         { q: 'Apakah file saya di-upload?', a: 'Tidak. Semua diproses di browser, di perangkatmu.' },
+        { q: 'Bisa mengubah kecepatan dan nada sekaligus?', a: 'Bisa. Keduanya diatur terpisah: Kecepatan mengubah durasi tanpa mengubah nada, sedangkan Nada menggeser suara naik atau turun dalam semitone tanpa mengubah kecepatan. Gabungkan keduanya untuk versi slowed atau nightcore.' },
+        { q: 'Apakah durasi dan ukuran file ikut berubah?', a: 'Ya. Pada 2x, audio 10 menit menjadi sekitar 5 menit; pada 0,5x menjadi sekitar 20 menit. Ukuran MP3 ikut berubah karena bergantung pada durasi dan kualitas yang dipilih.' },
       ],
     },
     volume: {
@@ -187,6 +233,13 @@ const id: Locale = {
           'Mulai dari 150% atau 200%. Kalau masih pelan, naikkan sampai 300–400%. Ingat, suara latar juga ikut naik.',
         ],
       },
+      details: {
+        heading: 'Apa yang terjadi saat volume dinaikkan',
+        paragraphs: [
+          'Setiap file audio punya batas keras maksimal. Kalau volume dinaikkan melewati batas itu, puncak gelombang terpotong rata dan suaranya terdengar pecah atau kresek. Di alat ini, begitu volume di atas 100%, limiter aktif otomatis. Limiter menahan bagian yang paling keras tepat di bawah batas, sementara bagian yang pelan dan sedang tetap naik. Hasilnya, ucapan yang tadinya sayup jadi lebih jelas tanpa membuat bagian yang keras menjadi rusak.',
+          'Perlu diingat, penguat volume tidak bisa membedakan suara orang dan suara latar. Desis, kipas angin, atau suara jalan ikut naik. Jadi perkeras suara secukupnya, lalu dengarkan hasilnya dengan tombol “Dengar 10 dtk” sebelum ekspor. Kalau rekaman terdengar tipis di speaker kecil, Penguat bass level Ringan atau Mantap bisa membantu. Simpan sebagai MP3 192 kbps untuk musik, 128 kbps untuk ucapan, atau WAV kalau file masih akan diedit.',
+        ],
+      },
       steps: [
         { title: 'Tambahkan audio', body: 'Letakkan MP3, voice note, WAV, atau video di kotak di atas.' },
         { title: 'Pilih volume', body: 'Tekan 150% atau 200% untuk mulai. Limiter aktif otomatis di atas 100%.' },
@@ -200,11 +253,19 @@ const id: Locale = {
         'Menyiapkan audio untuk mobil atau speaker Bluetooth',
         'Memperkeras podcast atau wawancara',
       ],
+      tips: [
+        { title: 'Naikkan bertahap', body: 'Mulai dari 150%, dengarkan, lalu naik ke 200% kalau masih pelan. Simpan 300–400% untuk rekaman yang benar-benar sayup, karena suara latar ikut terdengar jelas.' },
+        { title: 'Cek bagian paling keras', body: 'Pindahkan posisi putar ke bagian yang paling ramai, misalnya tawa atau reff lagu, lalu tekan “Dengar 10 dtk”. Kalau di sana masih terdengar wajar, bagian lain juga aman.' },
+        { title: 'Suara hanya di satu sisi', body: 'Kalau rekaman hanya terdengar di satu sisi earphone, pilih Mono di bagian Kanal. Hasilnya memutar suara yang sama di kedua sisi.' },
+        { title: 'Buang bagian hening dulu', body: 'Potong awal dan akhir yang kosong dengan tepi oranye sebelum memperkeras. File jadi lebih kecil dan desis panjang yang ikut diperkeras tidak perlu didengar.' },
+      ],
       faqs: [
         { q: 'Volume bisa dinaikkan sampai berapa?', a: 'Sampai 400% dari aslinya. Untuk kebanyakan rekaman, 150–200% sudah cukup.' },
         { q: 'Apakah suaranya akan pecah?', a: 'Seharusnya tidak: di atas 100%, limiter cepat menahan puncak suara supaya tidak terpotong. Pada nilai sangat tinggi, suara latar juga lebih terdengar.' },
         { q: 'Bisa memperkeras suara video?', a: 'Bisa memperkeras audionya dan menyimpannya sebagai MP3. Videonya sendiri tidak diubah.' },
         { q: 'Apakah file saya di-upload?', a: 'Tidak. File diproses di perangkatmu.' },
+        { q: 'Kenapa suara latar ikut keras?', a: 'Penguat volume menaikkan seluruh isi rekaman, termasuk desis dan suara sekitar; alat ini tidak menghapus noise. Pilih nilai secukupnya, misalnya 150–200%, supaya ucapan jelas tanpa noise yang terlalu mengganggu.' },
+        { q: 'Format apa saja yang bisa diperkeras?', a: 'MP3, WAV, M4A, AAC, OGG, FLAC, voice note WhatsApp (.opus), dan audio dari video MP4 atau WebM. Hasilnya disimpan sebagai MP3 128, 192, atau 320 kbps, atau WAV.' },
       ],
     },
     extractor: {
@@ -221,6 +282,13 @@ const id: Locale = {
           'Sebelum ekspor, kamu bisa memotong bagian yang dibutuhkan saja atau memperkeras volume kalau suara video kecil.',
         ],
       },
+      details: {
+        heading: 'Bagaimana audio diambil dari video',
+        paragraphs: [
+          'File video sebenarnya berisi dua bagian: gambar dan trek audio. Saat kamu membuka video di sini, browser hanya membaca trek audionya, lalu menampilkannya sebagai gelombang suara. Gambarnya tidak diproses dan tidak disimpan. Video MP4 dan WebM bisa dibuka di browser modern, sedangkan MOV, AVI, dan MKV bergantung pada codec yang dipakai; Chrome dan Edge biasanya mendukung paling banyak. Karena semuanya terjadi di perangkatmu, video berukuran besar pun tidak perlu di-upload.',
+          'Alat ini bekerja dengan file yang sudah ada di perangkatmu, bukan dengan link YouTube atau situs lain. Setelah audio terbaca, kamu bisa langsung ekspor ke MP3 atau WAV, atau merapikannya dulu: potong bagian pembuka, perkeras suara yang kecil, atau ubah ke Mono untuk rekaman ucapan. Ingat, kualitas hasil tidak bisa melebihi audio asli di dalam video. Memilih 320 kbps tidak membuat suara yang buruk menjadi lebih jernih, hanya membuat file lebih besar.',
+        ],
+      },
       steps: [
         { title: 'Tambahkan video', body: 'Letakkan file MP4, WebM, atau MOV di kotak di atas.' },
         { title: 'Potong jika perlu', body: 'Tarik tepi oranye untuk mengambil sebagian saja.' },
@@ -234,11 +302,19 @@ const id: Locale = {
         'Mengubah video WhatsApp menjadi audio',
         'Mengarsipkan wawancara dalam bentuk audio',
       ],
+      tips: [
+        { title: 'Kuliah dan seminar', body: 'Pilih MP3 128 kbps dan Mono. Ukurannya sekitar 1 MB per menit, cukup kecil untuk disimpan di HP dan didengarkan sambil di jalan.' },
+        { title: 'Musik dari video sendiri', body: 'Pilih 192 atau 320 kbps dan biarkan Stereo supaya kesan ruang pada musiknya tetap terjaga. Tambahkan fade in dan fade out kalau lagunya dipotong di tengah.' },
+        { title: 'Ambil bagian tertentu saja', body: 'Untuk video panjang, putar sampai bagian yang dibutuhkan lalu pakai preset “30 dtk dari posisi putar”, atau ketik waktu Mulai dan Akhir. File hasilnya jadi lebih kecil.' },
+        { title: 'Video WhatsApp dan rekaman layar', body: 'Simpan dulu videonya ke galeri atau folder unduhan, lalu ambil lewat tombol Pilih file. Rekaman layar di HP biasanya berformat MP4, jadi mudah dibaca browser.' },
+      ],
       faqs: [
         { q: 'Bisa ekstrak audio dari link YouTube?', a: 'Alat ini bekerja dengan file yang ada di perangkatmu. Mengunduh video YouTube biasanya melanggar ketentuan mereka; pakai video milikmu sendiri atau fitur unduh resmi tiap platform.' },
         { q: 'Kualitas berapa yang dipilih?', a: '128 kbps cukup untuk suara, 192 kbps bagus untuk musik, 320 kbps adalah kualitas MP3 tertinggi.' },
         { q: 'Kenapa file MOV saya tidak bisa?', a: 'Beberapa file MOV, AVI, dan MKV memakai codec yang tidak bisa dibaca browser. Coba di Chrome atau Edge, atau simpan videonya sebagai MP4.' },
         { q: 'Apakah video saya di-upload?', a: 'Tidak. Audio diekstrak di perangkatmu.' },
+        { q: 'Apakah video aslinya ikut berubah?', a: 'Tidak. Video asli tetap utuh di perangkatmu. Alat ini hanya membuat file audio baru, MP3 atau WAV, dari trek suaranya.' },
+        { q: 'Bisa dipakai di iPhone?', a: 'Bisa, di Safari maupun Chrome. Ketuk Pilih file lalu ambil video dari galeri atau aplikasi File. Kalau file MOV tidak bisa dibaca, coba video berformat MP4.' },
       ],
     },
     converter: {
@@ -255,6 +331,13 @@ const id: Locale = {
           'Konversi dilakukan di browser dengan encoder MP3 asli. Tidak ada yang di-upload ke server, jadi aman juga untuk rekaman pribadi.',
         ],
       },
+      details: {
+        heading: 'Apa yang terjadi saat file dikonversi',
+        paragraphs: [
+          'Konversi berlangsung dalam dua langkah. Pertama, browser membuka file aslinya, entah WAV, M4A, FLAC, OGG, atau voice note WhatsApp, lalu mengubahnya menjadi audio mentah. Kedua, audio itu dienkode menjadi MP3 dengan encoder berbasis LAME. Hasilnya MP3 standar pada 44,1 kHz yang bisa diputar di HP, mobil, TV, maupun speaker Bluetooth. Kalau kamu butuh file tanpa kompresi, misalnya untuk diedit lagi, pilih WAV 16-bit di bagian Format.',
+          'MP3 adalah format terkompresi, jadi memilih kualitas berarti memilih antara ukuran dan detail. 128 kbps (sekitar 1 MB per menit) cukup untuk suara, 192 kbps (sekitar 1,4 MB per menit) pilihan aman untuk musik, dan 320 kbps (sekitar 2,4 MB per menit) untuk kualitas tertinggi. Mengonversi MP3 ke MP3 lagi menurunkan sedikit kualitas satu kali, dan mengubah MP3 128 kbps menjadi 320 kbps tidak mengembalikan detail yang sudah hilang.',
+        ],
+      },
       steps: [
         { title: 'Tambahkan file', body: 'WAV, M4A, AAC, OGG, Opus, FLAC, atau video MP4/WebM.' },
         { title: 'Pilih kualitas', body: '192 kbps pilihan terbaik umumnya; 128 kbps untuk suara; 320 kbps untuk musik.' },
@@ -268,11 +351,19 @@ const id: Locale = {
         'Upload audio ke situs yang hanya menerima MP3',
         'Mengambil MP3 dari video',
       ],
+      tips: [
+        { title: 'Voice note WhatsApp', body: 'Buka file .opus di Chrome, Edge, atau Firefox. Pilih MP3 128 kbps dan Mono: suara tetap jelas dan ukurannya kecil, pas untuk diarsipkan atau dikirim lewat email.' },
+        { title: 'WAV atau FLAC untuk mobil', body: 'Pilih 192 atau 320 kbps. WAV stereo memakan sekitar 10 MB per menit, sedangkan MP3 320 kbps sekitar 2,4 MB per menit, jauh lebih hemat ruang di flashdisk.' },
+        { title: 'Voice memo M4A dari iPhone', body: 'Bagikan rekaman dari aplikasi Memo Suara ke aplikasi File, lalu buka di sini. Sekalian potong jeda hening di awal sebelum ekspor ke MP3.' },
+        { title: 'Situs dengan batas ukuran', body: 'Kalau situs hanya menerima MP3 dan membatasi ukuran upload, pakai 128 kbps: rekaman 10 menit jadi sekitar 10 MB. Kalau batasnya longgar, 192 kbps memberi kualitas lebih baik.' },
+      ],
       faqs: [
         { q: 'Apakah hasilnya benar-benar MP3?', a: 'Ya. File dienkode dengan encoder berbasis LAME pada kualitas yang kamu pilih, jadi bisa diputar di pemutar mana pun.' },
         { q: 'Bisa mengubah voice note WhatsApp?', a: 'Bisa. File .opus dan .ogg dari WhatsApp bisa diubah ke MP3 di Chrome, Edge, dan Firefox.' },
         { q: 'Kualitas berapa yang dipilih?', a: '128 kbps untuk suara (sekitar 1 MB per menit), 192 kbps untuk musik (1,4 MB per menit), dan 320 kbps untuk kualitas tertinggi.' },
         { q: 'Apakah file saya di-upload?', a: 'Tidak. Semua dikonversi di perangkatmu.' },
+        { q: 'Bisa konversi MP3 ke WAV?', a: 'Bisa. Buka file MP3 lalu pilih WAV di bagian Format. Hasilnya WAV 16-bit pada 44,1 kHz, jauh lebih besar tetapi cocok untuk aplikasi edit yang meminta WAV. Detail yang sudah hilang di MP3 tidak kembali.' },
+        { q: 'Apakah ada batas ukuran file?', a: 'Tidak ada batas tetap. Ukuran yang bisa diproses bergantung pada memori perangkatmu. File yang sangat panjang, misalnya lebih dari satu jam, bisa terasa lambat saat dikonversi di HP.' },
       ],
     },
   },

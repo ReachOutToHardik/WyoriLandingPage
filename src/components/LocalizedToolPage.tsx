@@ -72,6 +72,15 @@ export default function LocalizedToolPage({ lang, toolId }: { lang: Lang; toolId
           </section>
 
           <section>
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-4">{c.details.heading}</h2>
+            <div className="space-y-4 text-[15px] leading-relaxed text-gray-600 dark:text-neutral-300">
+              {c.details.paragraphs.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+          </section>
+
+          <section>
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-6">{L.page.howTo}</h2>
             <ol className="grid md:grid-cols-3 gap-4">
               {c.steps.map((s, i) => (
@@ -94,6 +103,18 @@ export default function LocalizedToolPage({ lang, toolId }: { lang: Lang; toolId
                 </li>
               ))}
             </ul>
+          </section>
+
+          <section>
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-6">{L.page.tips}</h2>
+            <div className="grid sm:grid-cols-2 gap-4">
+              {c.tips.map((t) => (
+                <div key={t.title} className="bg-white dark:bg-neutral-900 border border-gray-100 dark:border-neutral-800 rounded-2xl p-6">
+                  <h3 className="font-bold text-gray-900 dark:text-white mb-1.5 text-[15px]">{t.title}</h3>
+                  <p className="text-sm text-gray-500 dark:text-neutral-400 leading-relaxed">{t.body}</p>
+                </div>
+              ))}
+            </div>
           </section>
 
           <section>

@@ -19,9 +19,16 @@ export default function LocalizedHub({ lang }: { lang: Lang }) {
     inLanguage: L.htmlLang,
     itemListElement: LOCAL_TOOLS.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: L.tools[t.id].name, url: `${SITE}/${lang}/${t.slugs[lang]}` })),
   }
+  const faq = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: L.htmlLang,
+    mainEntity: L.hub.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  }
   return (
     <div lang={L.htmlLang}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(list) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faq) }} />
       <section className="px-6 pt-14 md:pt-20 pb-12 text-center relative">
         <div className="absolute inset-x-0 top-0 h-[380px] -z-10 bg-[radial-gradient(ellipse_at_top,rgba(255,90,0,0.10),transparent_60%)]" />
         <div className="max-w-3xl mx-auto">
@@ -67,6 +74,27 @@ export default function LocalizedHub({ lang }: { lang: Lang }) {
               </div>
             ))}
           </div>
+
+          <h2 className="text-2xl font-serif font-extrabold text-charcoal dark:text-white mt-14 mb-4">{L.hub.details.heading}</h2>
+          <div className="space-y-4 text-[15px] leading-relaxed text-medium-gray max-w-3xl">
+            {L.hub.details.paragraphs.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
+
+          <h2 className="text-2xl font-serif font-extrabold text-charcoal dark:text-white mt-14 mb-6">{L.page.faq}</h2>
+          <div className="divide-y divide-border dark:divide-neutral-800 border border-border dark:border-neutral-800 rounded-2xl overflow-hidden bg-white dark:bg-neutral-950 max-w-3xl">
+            {L.hub.faqs.map((f) => (
+              <details key={f.q} className="group">
+                <summary className="flex items-center justify-between cursor-pointer list-none gap-4 px-6 py-5">
+                  <h3 className="text-sm font-semibold text-charcoal dark:text-white">{f.q}</h3>
+                  <span aria-hidden className="text-medium-gray group-open:rotate-180 transition-transform">▾</span>
+                </summary>
+                <p className="px-6 pb-5 text-sm text-medium-gray leading-relaxed">{f.a}</p>
+              </details>
+            ))}
+          </div>
+
           <p className="mt-10 text-sm text-medium-gray flex flex-wrap items-center gap-x-3 gap-y-1">
             <Languages className="w-4 h-4" aria-hidden />
             {L.page.otherLanguages}:

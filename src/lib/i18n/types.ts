@@ -9,8 +9,12 @@ export interface LocalToolContent {
   title: string
   subtitle: string
   intro: { heading: string; paragraphs: string[] }
+  /** second explanatory section: how it works, formats, quality */
+  details: { heading: string; paragraphs: string[] }
   steps: { title: string; body: string }[]
   useCases: string[]
+  /** practical tips with recommended settings */
+  tips: { title: string; body: string }[]
   faqs: { q: string; a: string }[]
 }
 
@@ -25,12 +29,16 @@ export interface Locale {
     toolsHeading: string
     whyHeading: string
     why: { title: string; body: string }[]
+    /** longer explanation shown under the tool grid */
+    details: { heading: string; paragraphs: string[] }
+    faqs: { q: string; a: string }[]
   }
   page: {
     howTo: string
     useCases: string
     faq: string
     moreTools: string
+    tips: string
     otherLanguages: string
   }
   ui: Partial<StudioStrings>

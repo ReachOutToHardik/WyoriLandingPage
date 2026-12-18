@@ -16,12 +16,28 @@ const es: Locale = {
       { title: 'Gratis de verdad', body: 'Sin registro, sin marcas de agua y sin límite de archivos.' },
       { title: 'Funciona en cualquier sitio', body: 'Android, iPhone, Windows y Mac. No hay que instalar nada.' },
     ],
+    details: {
+      heading: 'Cómo funcionan estas herramientas de audio',
+      paragraphs: [
+        'Cada herramienta se ejecuta dentro de tu navegador. Cuando eliges un archivo, se abre directamente en tu dispositivo: no se sube a ningún servidor, no hace falta crear una cuenta y el resultado no lleva marca de agua. Funciona en Chrome, Edge, Firefox y Safari, tanto en Android y iPhone como en Windows y Mac. El tamaño máximo depende solo de la memoria de tu dispositivo; en el móvil, los archivos de más de una hora pueden ir lentos.',
+        'Puedes abrir MP3, WAV, M4A, AAC, OGG, FLAC, notas de voz de WhatsApp (.opus) y el audio de vídeos MP4 o WebM. Los MOV, AVI y MKV funcionan si tu navegador entiende su códec; Chrome y Edge admiten más. Al exportar eliges MP3 a 128, 192 o 320 kbps, o WAV de 16 bits sin pérdidas, siempre a 44,1 kHz. Como referencia, un minuto a 128 kbps ocupa cerca de 1 MB y a 320 kbps unos 2,4 MB.',
+        'Todas comparten el mismo editor: una forma de onda con dos bordes naranjas para elegir la parte que quieres, tiempos exactos de inicio y fin, reproducción en bucle, fundidos y el botón «Escuchar 10 s», que te deja oír el resultado con todos los efectos antes de exportar. Usa Cortar audio para recortar, Cambiar velocidad para acelerar o ralentizar, Subir volumen si algo suena bajo, Extraer audio de vídeo para sacar el sonido de un MP4 y el Convertidor a MP3 para cambiar de formato.',
+      ],
+    },
+    faqs: [
+      { q: '¿Las herramientas son gratis?', a: 'Sí. Todas las herramientas son gratuitas, no piden registro, no añaden marcas de agua y no muestran anuncios. Puedes procesar tantos archivos como quieras.' },
+      { q: '¿Se suben mis archivos a algún servidor?', a: 'No. El audio se procesa dentro de tu navegador, en tu propio dispositivo. Ni el archivo original ni el resultado salen de él, así que puedes usarlas también con grabaciones privadas.' },
+      { q: '¿Funcionan en el móvil?', a: 'Sí. Funcionan en Chrome, Edge, Firefox y Safari en Android y iPhone, igual que en Windows y Mac. No hay que instalar ninguna aplicación: basta con abrir la página.' },
+      { q: '¿Qué formatos puedo usar?', a: 'MP3, WAV, M4A, AAC, OGG, Opus (incluidas las notas de voz de WhatsApp), FLAC y el audio de vídeos MP4 o WebM. Puedes exportar a MP3 de 128, 192 o 320 kbps, o a WAV sin pérdidas.' },
+      { q: '¿Hay un tamaño máximo de archivo?', a: 'No hay un límite fijo: depende de la memoria de tu dispositivo. Un ordenador maneja archivos largos sin problema; en el móvil, los audios de más de una hora pueden tardar bastante en procesarse.' },
+    ],
   },
   page: {
     howTo: 'Cómo se usa',
     useCases: 'Para qué lo usa la gente',
     faq: 'Preguntas frecuentes',
     moreTools: 'Más herramientas de audio',
+    tips: 'Consejos y ajustes recomendados',
     otherLanguages: 'También disponible en',
   },
   ui: {
@@ -119,6 +135,13 @@ const es: Locale = {
           'Arrastra los dos bordes naranjas sobre la forma de onda o escribe los tiempos exactos de inicio y fin. Solo se guarda la parte seleccionada. Puedes añadir un fundido de entrada y de salida para que el corte suene suave.',
         ],
       },
+      details: {
+        heading: 'Cómo funciona el cortador de MP3',
+        paragraphs: [
+          'Al abrir el archivo, el navegador decodifica el audio y dibuja su forma de onda, así ves de un vistazo dónde hay voz, música o silencio. Los dos bordes naranjas marcan el inicio y el fin del corte. Si necesitas precisión, escribe los tiempos en segundos o usa los botones de «Cursor» para fijarlos justo donde va la reproducción. Los atajos «Primeros 30 s» y «30 s desde el cursor» te dan una selección de medio minuto con un solo toque.',
+          'Al exportar solo se guarda la parte seleccionada, como MP3 a 128, 192 o 320 kbps o como WAV sin pérdidas. Si el original ya es MP3, volver a codificarlo pierde una pequeña cantidad de calidad una sola vez; a 192 kbps o más es difícil notarlo. En el mismo paso puedes aplicar fundidos, subir el volumen o cambiar la velocidad del fragmento, sin abrir otra herramienta ni exportar dos veces.',
+        ],
+      },
       steps: [
         { title: 'Añade el audio', body: 'Suelta un MP3, WAV, M4A, OGG o FLAC, o incluso un vídeo MP4, en el recuadro de arriba.' },
         { title: 'Elige la parte', body: 'Arrastra los bordes naranjas o escribe el inicio y el fin. Pulsa Espacio para escuchar.' },
@@ -132,11 +155,19 @@ const es: Locale = {
         'Preparar un fragmento para un vídeo o reel',
         'Separar una parte de un podcast',
       ],
+      tips: [
+        { title: 'Haz zoom para cortar entre palabras', body: 'Para cortar justo antes de una palabra, amplía la forma de onda y busca el tramo plano del silencio. Pulsa «Ajustar» para volver a ver la pista completa.' },
+        { title: 'Fundidos para un corte limpio', body: 'Activa el fundido de entrada y el de salida para que el fragmento no empiece ni termine de golpe. Así evitas el «clic» que se oye cuando el corte cae en medio de un sonido.' },
+        { title: 'Revisa el corte en bucle', body: 'Activa «Bucle» y pulsa Espacio: la selección se repite una y otra vez, y notarás enseguida si el principio o el final quedan bruscos antes de exportar.' },
+        { title: 'Tono de llamada en dos toques', body: 'Coloca el cursor al inicio del estribillo y pulsa «30 s desde el cursor». Exporta en MP3 a 192 kbps: suena bien y ocupa solo unos 0,7 MB.' },
+      ],
       faqs: [
         { q: '¿Cómo corto un MP3 online?', a: 'Añade el archivo, arrastra los dos bordes naranjas alrededor de la parte que quieres conservar y pulsa Exportar MP3. Solo se guarda la selección.' },
         { q: '¿Se pierde calidad al cortar?', a: 'Al exportar de nuevo a MP3 el audio se vuelve a codificar una vez. A 192 kbps o más no se nota la diferencia. Elige WAV si necesitas una copia sin pérdidas.' },
         { q: '¿Funciona en el móvil?', a: 'Sí, en Chrome y Safari para Android y iPhone. En el móvil es más fácil usar los botones de «Cursor» para fijar el inicio y el fin.' },
         { q: '¿Se sube mi archivo?', a: 'No. El corte se hace en tu dispositivo; el archivo nunca sale de él.' },
+        { q: '¿Puedo cortar el audio de un vídeo?', a: 'Sí. Suelta un MP4 o WebM y la herramienta usa su pista de audio. Recorta la parte que quieras y se guarda como MP3 o WAV; el vídeo original no se modifica.' },
+        { q: '¿Puedo elegir los tiempos exactos de corte?', a: 'Sí. Además de arrastrar los bordes naranjas, puedes escribir el inicio y el fin en segundos o fijarlos con los botones de «Cursor» mientras escuchas. Así cortas al segundo exacto.' },
       ],
     },
     speed: {
@@ -153,6 +184,13 @@ const es: Locale = {
           'Úsala para escuchar podcasts y clases a 1,5x o 2x, para aprender una canción a 0,75x o para que un audio dure exactamente lo que necesitas: verás la nueva duración antes de exportar.',
         ],
       },
+      details: {
+        heading: 'Cómo se acelera un audio sin cambiar el tono',
+        paragraphs: [
+          'Reproducir un audio más rápido sin más comprime las ondas y sube el tono de la voz. Aquí se usa un estiramiento de tiempo (time-stretching): el audio se analiza en fragmentos muy cortos y se reorganiza para que dure más o menos, mientras la altura de la voz y de las notas se mantiene. Al reproducir en el editor oyes el cambio de velocidad en directo, así que puedes comparar 1,25x y 1,5x antes de decidirte.',
+          'El control va de 0,25x a 4x. En valores moderados el resultado suena muy natural; en los extremos es normal notar algo de efecto metálico, sobre todo en música con mucha reverberación. Si quieres lo contrario, cambiar el tono sin tocar la velocidad, usa el control Tono en semitonos. Exporta en MP3 a 128 kbps para voz o a 192–320 kbps para música, o en WAV si vas a seguir editando.',
+        ],
+      },
       steps: [
         { title: 'Añade el audio', body: 'Suelta un MP3, WAV, M4A u otro formato, o un vídeo, en el recuadro de arriba.' },
         { title: 'Elige la velocidad', body: 'Usa un preajuste (0,75x, 1,5x, 2x…) o mueve el control entre 0,25x y 4x.' },
@@ -166,11 +204,19 @@ const es: Locale = {
         'Ajustar un audio a la duración exacta de un vídeo',
         'Hacer versiones «nightcore» o «slowed»',
       ],
+      tips: [
+        { title: 'Podcasts y audiolibros', body: 'Empieza en 1,25x y pasa a 1,5x cuando te acostumbres. Exporta en MP3 a 128 kbps: para voz es suficiente y ocupa cerca de 1 MB por minuto.' },
+        { title: 'Practicar un pasaje', body: 'Para sacar un solo o una letra, baja a 0,75x o 0,5x, selecciona solo ese pasaje con los bordes naranjas y activa «Bucle» para repetirlo mientras practicas.' },
+        { title: 'Nightcore y slowed', body: 'Como la velocidad no cambia el tono, para un «nightcore» combina 1,25x con +2 o +3 semitonos. Para un «slowed», prueba 0,8x con -1 o -2 semitonos y Refuerzo de graves Suave.' },
+        { title: 'Ajustar a la duración de un vídeo', body: 'Mueve el control poco a poco y mira la nueva duración antes de exportar. Los cambios de menos de un 10 % casi no se notan al oído.' },
+      ],
       faqs: [
         { q: '¿Cambia el tono al acelerar?', a: 'No. La herramienta mantiene el tono original, así que 2x suena natural y 0,5x no suena grave. Si quieres cambiar el tono también, usa el control Tono.' },
         { q: '¿Qué velocidad es mejor para podcasts?', a: 'Entre 1,25x y 1,5x la mayoría de la gente entiende todo sin esfuerzo. Para clases que ya conoces, 1,75x o 2x.' },
         { q: '¿Qué formatos admite?', a: 'MP3, WAV, M4A, AAC, OGG, FLAC y el audio de vídeos MP4 o WebM. Puedes exportar MP3 o WAV.' },
         { q: '¿Se sube mi archivo?', a: 'No. Todo se procesa en tu navegador, en tu dispositivo.' },
+        { q: '¿Cuál es la velocidad mínima y máxima?', a: 'Puedes ir desde 0,25x (cuatro veces más lento) hasta 4x (cuatro veces más rápido). Para voz, lo más cómodo suele estar entre 0,75x y 2x.' },
+        { q: '¿Puedo cambiar la velocidad del audio de un vídeo?', a: 'Sí. Carga un MP4 o WebM y cambia la velocidad de su pista de audio, que se guarda como MP3 o WAV. El vídeo en sí no se modifica ni se exporta.' },
       ],
     },
     volume: {
@@ -187,6 +233,13 @@ const es: Locale = {
           'Empieza con 150 % o 200 %. Si el audio sigue bajo, sube hasta 300–400 %. Ten en cuenta que el ruido de fondo también sube.',
         ],
       },
+      details: {
+        heading: 'Cómo se sube el volumen sin que cruja',
+        paragraphs: [
+          'El control multiplica la amplitud de la señal: 200 % la duplica, lo que equivale a unos 6 dB más, y 400 % la cuadruplica. El problema es que el audio digital tiene un techo; los picos que lo superan se recortan y se oye un crujido. Por eso, en cuanto pasas del 100 %, se activa un limitador que contiene solo esos picos y deja crecer el resto, de modo que la grabación gana presencia sin distorsionarse.',
+          'El limitador no distingue la voz del ruido: si la grabación tiene zumbido, viento o ruido de calle, también subirá. Para notas de voz y clases, entre 150 % y 250 % suele ser el punto justo. Antes de exportar, pulsa «Escuchar 10 s» en la parte más fuerte para comprobar que suena limpio. Para compartir el resultado, MP3 a 192 kbps; si vas a seguir editándolo, WAV sin pérdidas.',
+        ],
+      },
       steps: [
         { title: 'Añade el audio', body: 'Suelta un MP3, nota de voz, WAV o vídeo en el recuadro de arriba.' },
         { title: 'Elige el volumen', body: 'Pulsa 150 % o 200 % para empezar. El limitador se activa solo por encima de 100 %.' },
@@ -200,11 +253,19 @@ const es: Locale = {
         'Preparar audios para el coche o un altavoz Bluetooth',
         'Subir el volumen de un podcast o una entrevista',
       ],
+      tips: [
+        { title: 'Prueba en la parte más fuerte', body: 'Coloca el cursor en un grito, una risa o el estribillo y pulsa «Escuchar 10 s». Si ahí suena limpio, el resto del audio también lo hará.' },
+        { title: 'Sube por pasos', body: 'Empieza en 150 %, escucha y ve subiendo poco a poco. Quédate con el valor más bajo con el que se entiende bien: más volumen también significa más ruido de fondo.' },
+        { title: 'Altavoces pequeños y coche', body: 'Para un altavoz Bluetooth o el propio móvil, combina 150–200 % con Refuerzo de graves Suave. En el coche, prueba «Con pegada» para dar más cuerpo a la música.' },
+        { title: 'Notas de voz en mono', body: 'Si habla una sola persona, exporta en Mono: el sonido sale igual por los dos lados y, en WAV, el archivo ocupa la mitad, unos 5 MB por minuto.' },
+      ],
       faqs: [
         { q: '¿Hasta cuánto puedo subir el volumen?', a: 'Hasta el 400 % del original. Para la mayoría de las grabaciones, 150–200 % es suficiente.' },
         { q: '¿Se distorsiona el audio?', a: 'No debería: por encima del 100 % un limitador rápido contiene los picos para que no se recorten. Con valores muy altos el ruido de fondo también se oye más.' },
         { q: '¿Puedo subir el volumen de un vídeo?', a: 'Puedes extraer y subir el volumen de su audio y guardarlo como MP3. El vídeo en sí no se modifica.' },
         { q: '¿Se sube mi archivo?', a: 'No. Se procesa en tu dispositivo.' },
+        { q: '¿Por qué se oye más ruido después de subir el volumen?', a: 'El aumento afecta a todo lo que hay en la grabación, incluidos el zumbido, el viento o el ruido de la calle. La herramienta no elimina ruido; si molesta, usa un valor más bajo, como 150 %.' },
+        { q: '¿Puedo subir el volumen de una nota de voz de WhatsApp?', a: 'Sí. Suelta el archivo .opus u .ogg en Chrome, Edge o Firefox, sube el volumen y expórtalo como MP3 para reenviarlo o guardarlo donde quieras.' },
       ],
     },
     extractor: {
@@ -221,6 +282,13 @@ const es: Locale = {
           'Antes de exportar puedes recortar solo la parte que necesitas o subir el volumen si el vídeo suena bajo.',
         ],
       },
+      details: {
+        heading: 'Qué ocurre al extraer el audio de un vídeo',
+        paragraphs: [
+          'Un MP4 o un WebM es un contenedor con varias pistas: la imagen y, normalmente, una pista de sonido. La herramienta pide al navegador que decodifique solo esa pista de audio, la muestra como forma de onda y la guarda de nuevo como MP3 o WAV. La imagen se descarta, así que el archivo resultante es mucho más pequeño que el vídeo: una hora de audio en MP3 a 128 kbps ocupa unos 60 MB.',
+          'Que un vídeo se abra depende de su códec, no solo de la extensión. Los MP4 y WebM habituales funcionan sin problema; con MOV, AVI o MKV, Chrome y Edge tienen más posibilidades de leerlos. La herramienta trabaja solo con archivos que ya están en tu dispositivo: no descarga vídeos de YouTube ni de enlaces. Si el vídeo está en una red social, descárgalo primero con la opción oficial de la plataforma, si la ofrece.',
+        ],
+      },
       steps: [
         { title: 'Añade el vídeo', body: 'Suelta un archivo MP4, WebM o MOV en el recuadro de arriba.' },
         { title: 'Recorta si quieres', body: 'Arrastra los bordes naranjas para quedarte solo con una parte.' },
@@ -234,11 +302,19 @@ const es: Locale = {
         'Convertir un vídeo de WhatsApp en audio',
         'Archivar entrevistas solo en audio',
       ],
+      tips: [
+        { title: 'Elige la calidad según el contenido', body: '128 kbps para clases, reuniones y entrevistas; 192 kbps para música; 320 kbps si quieres el máximo en MP3. Si vas a editar el audio después, mejor WAV.' },
+        { title: 'Recorta antes de exportar', body: 'Si solo necesitas una canción o una respuesta concreta, arrastra los bordes naranjas antes de exportar. El archivo será más pequeño y no tendrás que cortarlo después.' },
+        { title: 'Voz más clara', body: 'Las grabaciones de pantalla y de móvil suelen sonar bajas. Sube el Volumen a 150–200 % y exporta en Mono si solo habla una persona.' },
+        { title: 'Si el vídeo no se abre', body: 'Algunos MOV, AVI y MKV usan códecs que tu navegador no lee. Prueba en Chrome o Edge, o guarda el vídeo como MP4 desde la app con la que lo grabaste o editaste.' },
+      ],
       faqs: [
         { q: '¿Puedo extraer el audio de un enlace de YouTube?', a: 'Esta herramienta funciona con archivos que tienes en tu dispositivo. Descargar vídeos de YouTube suele infringir sus condiciones; usa vídeos propios o la opción de descarga oficial de cada plataforma.' },
         { q: '¿Qué calidad elijo?', a: '128 kbps es suficiente para voz; 192 kbps es ideal para música; 320 kbps es la máxima calidad MP3.' },
         { q: '¿Por qué mi archivo MOV no funciona?', a: 'Algunos MOV, AVI y MKV usan códecs que los navegadores no leen. Prueba en Chrome o Edge, o guarda el vídeo como MP4.' },
         { q: '¿Se sube mi vídeo?', a: 'No. El audio se extrae en tu dispositivo.' },
+        { q: '¿Puedo extraer el audio de un vídeo en el iPhone o Android?', a: 'Sí. Abre la página en el navegador del móvil, toca «Elegir archivo» y selecciona el vídeo de tu galería o de tus archivos. Al pulsar Descargar, el audio se guarda en tu dispositivo.' },
+        { q: '¿Se modifica el vídeo original?', a: 'No. La herramienta solo lee el vídeo y crea un archivo de audio nuevo. Tu vídeo sigue igual, con su imagen y su sonido.' },
       ],
     },
     converter: {
@@ -255,6 +331,13 @@ const es: Locale = {
           'La conversión se hace en tu navegador con un codificador MP3 real. Nada se sube a un servidor, así que también sirve para grabaciones privadas.',
         ],
       },
+      details: {
+        heading: 'Qué pasa al convertir a MP3',
+        paragraphs: [
+          'Primero el navegador decodifica tu archivo, sea WAV, M4A, OGG, FLAC u Opus, y lo pasa a audio sin comprimir. Después, un codificador basado en LAME crea un MP3 real a 44,1 kHz con la tasa de bits que elijas: 128, 192 o 320 kbps. Todo ocurre en tu dispositivo, así que puedes convertir grabaciones privadas o de trabajo sin enviarlas a nadie. Si lo prefieres, también puedes exportar en WAV de 16 bits.',
+          'Convertir a MP3 reduce mucho el tamaño porque descarta detalles que el oído apenas percibe: un minuto de WAV estéreo ocupa unos 10 MB y el mismo minuto en MP3 a 192 kbps, unos 1,4 MB. Lo que la conversión no puede hacer es recuperar calidad: una nota de voz grabada con poca calidad no sonará mejor a 320 kbps, solo ocupará más. Si el original ya es MP3, conviértelo solo si necesitas otra tasa de bits.',
+        ],
+      },
       steps: [
         { title: 'Añade el archivo', body: 'WAV, M4A, AAC, OGG, Opus, FLAC o un vídeo MP4/WebM.' },
         { title: 'Elige la calidad', body: '192 kbps es la mejor opción general; 128 kbps para voz; 320 kbps para música.' },
@@ -268,11 +351,19 @@ const es: Locale = {
         'Subir audio a una web que solo acepta MP3',
         'Sacar el MP3 de un vídeo',
       ],
+      tips: [
+        { title: 'Notas de voz de WhatsApp', body: 'Los archivos .opus se abren en Chrome, Edge y Firefox. Como son solo voz, convertirlos a MP3 de 128 kbps en Mono es más que suficiente.' },
+        { title: 'WAV pesado para enviar', body: 'Un WAV estéreo de 5 minutos ocupa unos 50 MB. En MP3 a 192 kbps baja a unos 7 MB, lo bastante ligero para adjuntarlo a un correo o mandarlo por chat.' },
+        { title: 'FLAC para el coche', body: 'Muchos equipos de coche no leen FLAC. Conviértelo a MP3 de 320 kbps para conservar la máxima calidad posible; cada minuto ocupará unos 2,4 MB.' },
+        { title: 'Para editar después, WAV', body: 'Si vas a seguir trabajando el audio en otro programa, exporta en WAV de 16 bits. Así no lo comprimes dos veces y conviertes a MP3 solo al final.' },
+      ],
       faqs: [
         { q: '¿El archivo convertido es un MP3 de verdad?', a: 'Sí. Se codifica con un codificador basado en LAME a la calidad que elijas, así que funciona en cualquier reproductor.' },
         { q: '¿Puedo convertir notas de voz de WhatsApp?', a: 'Sí. Los archivos .opus y .ogg de WhatsApp se convierten a MP3 en Chrome, Edge y Firefox.' },
         { q: '¿Qué calidad elijo?', a: '128 kbps para voz (unos 1 MB por minuto), 192 kbps para música (1,4 MB por minuto) y 320 kbps para la máxima calidad.' },
         { q: '¿Se suben mis archivos?', a: 'No. Todo se convierte en tu dispositivo.' },
+        { q: '¿Puedo convertir MP3 a WAV?', a: 'Sí. Elige WAV en Formato al exportar. No recupera la calidad que el MP3 ya perdió, pero evita perder más si vas a seguir editando el audio.' },
+        { q: '¿Se puede convertir un vídeo a MP3?', a: 'Sí. Suelta un MP4 o WebM y se convierte solo su pista de audio. Los MOV, AVI y MKV funcionan si tu navegador admite su códec; Chrome y Edge admiten más.' },
       ],
     },
   },
